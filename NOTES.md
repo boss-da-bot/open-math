@@ -1,0 +1,88 @@
+# open-math: notes
+
+Everything here ran on the Grok Bot box (`/workspace/open-math/`). It is independent of
+lefttosolve.com: their public problem list (`GET /api/problems?kind=open`) was read once
+to see candidates. No sign-up, no lease, no desk API calls, no PRs, and none of their
+scripts were run. Problem statements come from the public repo
+google-deepmind/formal-conjectures @ `9097e2f90e66` (Lean 4.33.1, Mathlib v4.33.1).
+
+## Setup
+- elan + Lean `v4.33.1`, formal-conjectures cloned to `fc/` at 9097e2f90e66, `lake exe cache get` (8690 files).
+- Disk: 55 GB free before starting.
+- Check a file: `cd fc && lake build FormalConjectures.WrittenOnTheWallII.GraphConjecture133 && lake env lean OpenMath/WOWII133.lean`
+  (the files in `lean/OpenMath/` are copied into `fc/OpenMath/`).
+
+## How the problem was picked
+The "Written on the Wall II" (WOWII, Graffiti.pc) graph conjectures looked most attackable:
+finite, combinatorial, and checkable by brute force on small graphs. At 9097e2f, 9 WOWII files
+are marked `research open`: 40, 61, 72, 84, 96, 133, 189, 199, 372.
+
+Exhaustive search over all connected graphs with n <= 9 (nauty geng, `search/check.py`),
+for 40, 61, 72, 84, 96, 133, 189, 199: **no counterexamples** (`search/run89.log`).
+
+Current status on DeLaVina's live list (uhd.edu `conjectures.json`, Nov 2026):
+- 72: closed, counterexample. 96: closed, proven. (Both are still marked open in formal-conjectures at 9097e2f.)
+- 84: "pending review". An AI-assisted proof was sent on Aug 6 2026. Oct 2026 preprints:
+  J. J. Gebendorfer, "Induced trees in graphs with a cut vertex: A proof of WOWII Conjecture 84"
+  (doi:10.13140/rg.2.2.23986.98245), and O. A. Mehta (OSF, doi:10.17605/osf.io/9rxs7).
+- 372: the open case p(T)=2 is claimed by J. J. Gebendorfer, "Total domination and vertex covers of trees
+  covered by two paths" (doi:10.13140/RG.2.2.25035.55849), which upstream formal-conjectures cites.
+- 40: partial results, plus verification up to 11 vertices, by C. Ozols (doi:10.5281/zenodo.21778700).
+- 133: still **open**. There is a partial-results preprint, H. Chen, "Partial Results on the WOWII-133
+  Graffiti Conjecture" (Zenodo doi:10.5281/zenodo.22054834, Aug 2026, fully AI-generated). It settles the C4 branch
+  and floor(l) <= 2, and shows any minimal counterexample with floor(l)=3 has radius >= 4.
+
+### First pick: WOWII 84 (tree(G) >= 2 rad(G) / delta(G))
+I started on 84 before finding the Oct 2026 preprints. What was done:
+- Math: delta >= 2 is easy (tree >= rad+1 >= 2rad/delta). rad <= 2 is easy (a leaf w plus a shortest path
+  from w gives rad+2 >= 2rad vertices). By Chung's theorem (Erdős–Saks–Sós 1986, Thm 2.2,
+  tree >= path >= 2rad-1), the only open case is delta = 1, where tree >= 2rad is needed.
+- Computation (`search/c84.c`, `search/c84p.c`): no counterexample among all connected graphs
+  with n <= 10 (11.7M), or among all graphs with a leaf and n = 11 (every 10-vertex connected graph
+  plus a pendant at each vertex, ~2.9M with min degree 1 and rad >= 3). Random search with n = 10..18 on circulant-like and sparse
+  graphs plus a pendant: ~4M candidates with rad >= 3, no counterexample.
+- Lean, `lean/OpenMath/WOWII84.lean` (compiles, no sorry, standard axioms only):
+  - `radius_toNat_add_one_le_tree`: rad + 1 <= tree
+  - `radius_toNat_add_two_le_tree_of_leaf`: a vertex of degree 1 and rad >= 2 give rad + 2 <= tree
+  - `conjecture84_of_two_le_minDegree`, `conjecture84_of_radius_le_two`
+  - `conjecture84_of_minDegree_ne_one_or_radius_le_two`: the upstream statement under the extra hypothesis
+    (delta != 1 or rad <= 2)
+- Since 84 is claimed solved (pending review), I switched problems as instructed.
+
+### 372 (checked, not pursued)
+WOWII's own note says p(T) >= 3 follows from gamma_t >= (2/3)(vc+1), so only p(T) = 2 is left: tau <= gamma_t.
+Trees with p(T) <= 2 are two paths joined by one edge. I checked all of them with n <= 40
+(`search/t372.py`): no counterexample. Then I found the Gebendorfer preprint claiming this case,
+so I dropped it.
+
+## Main target: WOWII 133 (open)
+Statement (upstream at 9097e2f; real-valued l, no floor; newer upstream main uses floor(l), which is weaker):
+for connected G, `rad(G) + l(G)^{cC4(G)} <= path(G)`, where path = order of the longest induced path,
+l(G) = average over v of alpha(G[N(v)]), and cC4 = 1 if G is C4-free, else 0.
+
+Literature: open (DeLaVina's list, Nov 2026). Chen's 2026 partial results are above.
+
+Approach:
+1. Brute force n <= 9: no counterexample. DeLaVina says any counterexample has n >= 11.
+2. C4 branch: needs only rad + 1 <= path, i.e. a shortest path from any vertex to a farthest vertex,
+   which is an induced path with ecc+1 >= rad+1 vertices.
+3. C4-free branch: path >= diam + 1 settles l <= diam - rad + 1. That covers l <= 1, and l <= 2 for
+   graphs that are not self-centred.
+4. Ideas tried and not finished: Chung's 2r-1 induced-path theorem would give l <= rad - 1, but formalizing
+   it (induction over induced subgraphs) is too much for this session. A greedy extension in C4-free graphs
+   (each earlier path vertex blocks at most one neighbour of the current end) gives path >= delta, but that doesn't
+   combine with rad.
+
+Lean results, `lean/OpenMath/WOWII133.lean` (compiles, no sorry, `#print axioms` = propext, Classical.choice, Quot.sound):
+- `isInducedPath_support_of_length_eq_dist`: the support of a shortest walk is an induced path (upstream `isInducedPath`)
+- `dist_add_one_le_path`, `diam_add_one_le_path`, `radius_toNat_add_one_le_path`
+- `conjecture133_of_hasC4`: the upstream statement for every connected graph containing a C4
+- `conjecture133_of_l_le_diam_sub_radius_add_one`: the upstream statement when l(G) <= diam - rad + 1
+- `conjecture133_of_l_le_one`: the upstream statement when l(G) <= 1
+
+**Outcome: partial results only. Conjecture 133 is NOT proved or disproved here.** The C4 branch is a
+known easy case, also settled on paper by Chen. The new part is the Lean formalization against the exact
+upstream definitions.
+
+## Axioms
+See `lean/axioms_output.txt`.

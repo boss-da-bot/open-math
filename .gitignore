@@ -1,0 +1,13 @@
+fc/
+venv/
+*.html
+*.json
+*.txt
+!lean/axioms_output.txt
+elan-init.sh
+setup.log
+search/__pycache__/
+search/c84
+search/c84p
+search/rnd84
+wscript.js

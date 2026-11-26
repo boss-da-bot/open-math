@@ -1,0 +1,9 @@
+'OpenMath.WOWII84.conjecture84_of_minDegree_ne_one_or_radius_le_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OpenMath.WOWII84.radius_toNat_add_two_le_tree_of_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMath.WOWII133.conjecture133_of_hasC4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMath.WOWII133.conjecture133_of_l_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMath.WOWII133.conjecture133_of_l_le_diam_sub_radius_add_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
