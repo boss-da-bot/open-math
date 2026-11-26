@@ -9,6 +9,7 @@ google-deepmind/formal-conjectures @ `9097e2f90e66` (Lean 4.33.1, Mathlib v4.33.
 ## Setup
 - elan + Lean `v4.33.1`, formal-conjectures cloned to `fc/` at 9097e2f90e66, `lake exe cache get` (8690 files).
 - Disk: 55 GB free before starting.
+- `fc/lakefile.toml` gets an extra `[[lean_lib]] name = "OpenMath"` (copy in `lean/lakefile.toml.patched`), so the OpenMath files can import each other.
 - Check a file: `cd fc && lake build FormalConjectures.WrittenOnTheWallII.GraphConjecture133 && lake env lean OpenMath/WOWII133.lean`
   (the files in `lean/OpenMath/` are copied into `fc/OpenMath/`).
 
@@ -83,6 +84,34 @@ Lean results, `lean/OpenMath/WOWII133.lean` (compiles, no sorry, `#print axioms`
 **Outcome: partial results only. Conjecture 133 is NOT proved or disproved here.** The C4 branch is a
 known easy case, also settled on paper by Chen. The new part is the Lean formalization against the exact
 upstream definitions.
+
+## Overnight session (Nov 27, from 00:21 CET)
+
+### Chung's theorem, formalized (`lean/OpenMath/Chung.lean`)
+`OpenMath.Chung.two_mul_radius_le_path_add_one : G.Connected → 2 * G.radius.toNat ≤ path G + 1`
+This is Erdős–Saks–Sós 1986 Thm 2.2 (proof by F. Chung), checked against the upstream `path` definition.
+Proof route:
+- Lemma 4 of "Induced paths in twin-free graphs" (EJC 15, N17): given a shortest v0–vt walk of length
+  t ≥ 2 and z with d(v0,z) ≤ t-1 and d(v2,z) ≥ t, there is an induced path on ≥ 2t-1 vertices.
+- Strong induction on |V|, deleting a vertex farthest from some vertex (never a cut vertex).
+Axioms: propext, Classical.choice, Quot.sound.
+
+### WOWII 133, extended
+- `conjecture133_of_l_le_radius_sub_one`: holds when l(G) ≤ rad(G) - 1 (uses Chung).
+- `radius_add_two_le_path_of_C4free`: C4-free and l(G) > 1 imply path ≥ rad + 2.
+  The cases: rad ≥ 3 uses Chung, diam > rad uses a geodesic, rad = diam = 1 is complete so l ≤ 1, and
+  rad = diam = 2 uses a new elementary lemma `exists_IP_four`: a C4-free graph where non-adjacent
+  vertices share a neighbour and no vertex dominates has an induced P4.
+- **`conjecture133_of_l_le_two`**: the pinned upstream (real-valued) statement holds whenever l(G) ≤ 2.
+- **`conjecture133_floor_of_l_lt_three`**: the floor form (newer upstream main) holds whenever l(G) < 3.
+  On paper this matches what Chen's preprint claims for floor(l) ≤ 2; here it is machine-checked.
+- Still open: l(G) > 2 (real form) or l(G) ≥ 3 (floor form), C4-free graphs.
+
+### WOWII 84: note on the Mehta OSF preprint (osf.io/9rxs7, paper.tex)
+Its δ = 1 "Case 2b" is not a valid proof. It applies ESS to G − L, which has radius R' ≥ R − 1, and that gives
+an induced tree of ≥ 2R − 3 vertices, not the 2R − 2 it claims. The tree also need not contain p, so the leaf L
+cannot always be attached. The Gebendorfer preprint (ResearchGate) could not be downloaded, so I have
+not checked it.
 
 ## Axioms
 See `lean/axioms_output.txt`.

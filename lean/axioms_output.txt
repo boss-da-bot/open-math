@@ -1,3 +1,4 @@
+'OpenMath.Chung.two_mul_radius_le_path_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OpenMath.WOWII84.conjecture84_of_minDegree_ne_one_or_radius_le_two' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -7,3 +8,6 @@
 'OpenMath.WOWII133.conjecture133_of_l_le_diam_sub_radius_add_one' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'OpenMath.WOWII133.conjecture133_of_l_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMath.WOWII133.conjecture133_floor_of_l_lt_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMath.WOWII133.conjecture133_of_l_le_radius_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
