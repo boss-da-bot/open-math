@@ -281,4 +281,154 @@ theorem lemma4 (hG : G.Connected) {v₀ vt z : α} (S : G.Walk v₀ vt)
 
 end Walks
 
+section Main
+
+universe u
+
+variable {α : Type u} [Fintype α] [DecidableEq α] {G : SimpleGraph α}
+
+omit [DecidableEq α] in
+lemma eccent_ne_top (hG : G.Connected) (v : α) : G.eccent v ≠ ⊤ := by
+  obtain ⟨w, hw⟩ := G.exists_edist_eq_eccent_of_finite v
+  rw [← hw]
+  exact edist_ne_top_iff_reachable.mpr (hG.preconnected v w)
+
+omit [DecidableEq α] in
+lemma exists_dist_eq_eccent (hG : G.Connected) (v : α) :
+    ∃ w, G.dist v w = (G.eccent v).toNat := by
+  obtain ⟨w, hw⟩ := G.exists_edist_eq_eccent_of_finite v
+  refine ⟨w, ?_⟩
+  rw [← hw, ← (hG.preconnected v w).coe_dist_eq_edist]
+  rfl
+
+omit [DecidableEq α] in
+lemma dist_le_eccent_toNat (hG : G.Connected) (v w : α) :
+    G.dist v w ≤ (G.eccent v).toNat := by
+  have h : G.edist v w ≤ G.eccent v := G.edist_le_eccent
+  rw [← (hG.preconnected v w).coe_dist_eq_edist] at h
+  have := ENat.toNat_le_toNat h (eccent_ne_top hG v)
+  simpa using this
+
+omit [DecidableEq α] in
+lemma radius_toNat_le_eccent_toNat (hG : G.Connected) (v : α) :
+    G.radius.toNat ≤ (G.eccent v).toNat :=
+  ENat.toNat_le_toNat G.radius_le_eccent (eccent_ne_top hG v)
+
+omit [Fintype α] [DecidableEq α] in
+/-- Removing a vertex farthest from `u` keeps the graph connected. -/
+lemma connected_induce_ne_of_farthest (hG : G.Connected) {u y : α} (hyu : y ≠ u)
+    (hfar : ∀ w, G.dist u w ≤ G.dist u y) :
+    (G.induce {v | v ≠ y}).Connected := by
+  have hu : u ∈ {v | v ≠ y} := hyu.symm
+  have key : ∀ w (hw : w ∈ {v | v ≠ y}),
+      (G.induce {v | v ≠ y}).Reachable ⟨u, hu⟩ ⟨w, hw⟩ := by
+    intro w hw
+    obtain ⟨p, hp⟩ := hG.exists_walk_length_eq_dist u w
+    have hsupp : ∀ x ∈ p.support, x ∈ {v | v ≠ y} := by
+      intro x hx hxy
+      obtain ⟨k, hk, hkl⟩ := Walk.mem_support_iff_exists_getVert.mp hx
+      have h1 := dist_start_getVert_of_shortest hG p hp hkl
+      rw [hk, hxy] at h1
+      have h2 := hfar w
+      have hk' : k = p.length := by omega
+      subst hk'
+      rw [Walk.getVert_length] at hk
+      exact hw (hk.trans hxy)
+    exact ⟨p.induce _ hsupp⟩
+  have : Nonempty ↥{v | v ≠ y} := ⟨⟨u, hu⟩⟩
+  refine Connected.mk ?_
+  intro a b
+  exact (key a.1 a.2).symm.trans (key b.1 b.2)
+
+omit [Fintype α] [DecidableEq α] in
+/-- Distances do not shrink when passing to an induced subgraph. -/
+lemma dist_le_dist_induce {s : Set α} (hs : (G.induce s).Connected) (a b : s) :
+    G.dist a b ≤ (G.induce s).dist a b := by
+  obtain ⟨p, hp⟩ := hs.exists_walk_length_eq_dist a b
+  have h1 := G.dist_le (p.map (Embedding.induce s).toHom)
+  rw [Walk.length_map] at h1
+  have h2 : G.dist (a : α) b ≤ p.length := h1
+  omega
+
+theorem chung_aux : ∀ n : ℕ, ∀ {β : Type u} [Fintype β] [DecidableEq β] (H : SimpleGraph β),
+    Fintype.card β = n → H.Connected → ∃ l : List β, IP H l ∧ 2 * H.radius.toNat ≤ l.length + 1 := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+  intro β _ _ H hcard hH
+  have : Nonempty β := hH.nonempty
+  by_cases hr : H.radius.toNat ≤ 1
+  · exact ⟨[Classical.arbitrary β], IP.singleton _, by simp; omega⟩
+  push Not at hr
+  let u : β := Classical.arbitrary β
+  obtain ⟨y, hy⟩ := exists_dist_eq_eccent hH u
+  have hfar : ∀ w, H.dist u w ≤ H.dist u y := fun w => hy ▸ dist_le_eccent_toNat hH u w
+  have hru := radius_toNat_le_eccent_toNat hH u
+  have hyu : y ≠ u := by
+    rintro rfl
+    rw [SimpleGraph.dist_self] at hy
+    omega
+  have hH' := connected_induce_ne_of_farthest hH hyu hfar
+  have hcard' : Fintype.card ↥{v | v ≠ y} < n := by
+    rw [← hcard]
+    exact Fintype.card_subtype_lt (p := fun v => v ≠ y) (x := y) (by simp)
+  by_cases hrad : H.radius.toNat ≤ (H.induce {v | v ≠ y}).radius.toNat
+  · obtain ⟨l', hl', hlen⟩ := ih _ hcard' (H.induce {v | v ≠ y}) rfl hH'
+    refine ⟨l'.map Subtype.val, hl'.map Subtype.val_injective (fun a b => Iff.rfl), ?_⟩
+    rw [List.length_map]
+    omega
+  push Not at hrad
+  -- a centre of `H'` is within `H.radius.toNat - 1` of every vertex except `y`
+  have : Nonempty ↥{v | v ≠ y} := hH'.nonempty
+  obtain ⟨c', hc'⟩ := (H.induce {v | v ≠ y}).exists_eccent_eq_radius
+  have hcw : ∀ w, w ≠ y → H.dist c'.1 w ≤ H.radius.toNat - 1 := by
+    intro w hw
+    have h1 := dist_le_dist_induce hH' c' ⟨w, hw⟩
+    have h2 := dist_le_eccent_toNat hH' c' ⟨w, hw⟩
+    rw [hc'] at h2
+    simp only at h1
+    omega
+  have hcy_ge : H.radius.toNat ≤ H.dist c'.1 y := by
+    obtain ⟨w, hw⟩ := exists_dist_eq_eccent hH c'.1
+    have h1 := radius_toNat_le_eccent_toNat hH c'.1
+    by_cases hwy : w = y
+    · subst hwy; omega
+    · have := hcw w hwy; omega
+  -- a neighbour of `y`
+  obtain ⟨q, hq⟩ := hH.exists_walk_length_eq_dist y u
+  have hqlen : 1 ≤ q.length := by
+    rw [hq]
+    exact Nat.pos_of_ne_zero (fun h => hyu ((hH.preconnected y u).dist_eq_zero_iff.mp h))
+  have hy1 : H.Adj y (q.getVert 1) := by
+    have := q.adj_getVert_succ (i := 0) (by omega)
+    rwa [Walk.getVert_zero] at this
+  have hcy_le : H.dist c'.1 y ≤ H.radius.toNat := by
+    have t : H.dist c'.1 y ≤ H.dist c'.1 (q.getVert 1) + H.dist (q.getVert 1) y := hH.dist_triangle
+    have e1 : H.dist (q.getVert 1) y = 1 := dist_eq_one_iff_adj.mpr hy1.symm
+    have e2 := hcw (q.getVert 1) hy1.ne.symm
+    omega
+  obtain ⟨S, hS⟩ := hH.exists_walk_length_eq_dist c'.1 y
+  have hSlen : S.length = H.radius.toNat := by omega
+  obtain ⟨z, hz⟩ := exists_dist_eq_eccent hH (S.getVert 2)
+  have h2r := radius_toNat_le_eccent_toNat hH (S.getVert 2)
+  have hzy : z ≠ y := by
+    rintro rfl
+    have := dist_getVert_end_of_shortest hH S hS (i := 2) (by omega)
+    omega
+  have hcz := hcw z hzy
+  obtain ⟨l, hl, hlen⟩ := lemma4 hH S hS (z := z) (by omega) (by omega) (by omega)
+  exact ⟨l, hl, by omega⟩
+
+/-- **Chung's theorem** (Erdős–Saks–Sós 1986, Thm 2.2): every connected finite graph has an
+induced path on at least `2 rad(G) - 1` vertices. -/
+theorem two_mul_radius_le_path_add_one (hG : G.Connected) :
+    2 * G.radius.toNat ≤ path G + 1 := by
+  obtain ⟨l, hl, hlen⟩ := chung_aux _ G rfl hG
+  have := length_le_path_of_isInducedPath G l (isInducedPath_of_IP hl)
+  omega
+
+end Main
+
 end OpenMath.Chung
+
+#print axioms OpenMath.Chung.two_mul_radius_le_path_add_one
