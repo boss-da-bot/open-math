@@ -107,11 +107,33 @@ Axioms: propext, Classical.choice, Quot.sound.
   On paper this matches what Chen's preprint claims for floor(l) ≤ 2; here it is machine-checked.
 - Still open: l(G) > 2 (real form) or l(G) ≥ 3 (floor form), C4-free graphs.
 
+### New lemma: C4-free + induced-P5-free implies l(G) <= 2 (`lean/OpenMath/P5Free.lean`)
+- **`OpenMath.P5Free.l_le_two`**: if G has no C4 subgraph and no induced path on 5 vertices, then
+  sum_v alpha(G[N(v)]) <= 2|V|, i.e. l(G) <= 2. This is tight: C5 has l = 2.
+  Proof by strong induction on a vertex subset S, with the independence numbers of N(v) ∩ S:
+  - If G[S] contains an induced C5, no other vertex of S is adjacent to it, since that would give a C4 or an
+    induced P5. Each cycle vertex then contributes <= 2, and the 5 cycle vertices are removed.
+  - Otherwise let p1 be an endpoint of a longest induced path p1..pk (k <= 4) in G[S]. Every neighbour of p1
+    other than p2 is adjacent to p2; otherwise there would be a longer path, a C4 or an induced C5. Also p1
+    and p2 have at most one common neighbour. Deleting p1 lowers the sum by <= 2: the swap lemma
+    `A_erase_le_swap` handles the triangle case.
+- Corollary `five_le_path`: C4-free and l(G) > 2 imply path(G) >= 5.
+- **`conjecture133_of_l_le_three`**: WOWII 133 (real form) holds whenever l(G) <= 3 and rad(G) != 3.
+  - rad <= 2 is covered by `five_le_path`, and rad >= 4 by Chung (2 rad - 1 >= rad + 3).
+- **`conjecture133_floor_of_l_lt_four`**: the floor form holds whenever l(G) < 4 and rad(G) != 3.
+- The remaining gap for l in (2,3]: C4-free graphs with rad = 3, where an induced P6 is needed.
+  - Data (all C4-free connected graphs with n <= 13): r = 3 with path = 5 occurs only for C6 (l = 2).
+- The same data, C4-free with n <= 13, suggests the stronger statement path >= l + 2. Petersen is tight: l = 3, path = 5.
+
 ### WOWII 84: note on the Mehta OSF preprint (osf.io/9rxs7, paper.tex)
 Its δ = 1 "Case 2b" is not a valid proof. It applies ESS to G − L, which has radius R' ≥ R − 1, and that gives
 an induced tree of ≥ 2R − 3 vertices, not the 2R − 2 it claims. The tree also need not contain p, so the leaf L
 cannot always be attached. The Gebendorfer preprint (ResearchGate) could not be downloaded, so I have
 not checked it.
+
+### Exhaustive search, n = 10 (and n = 11 running)
+`search/wow.c` (C, checked against `search/check.py` on all n = 6 graphs) checks 40, 61, 133, 189 and 199
+on every connected graph. n = 10: 11,716,571 graphs, no counterexample to any of them.
 
 ## Axioms
 See `lean/axioms_output.txt`.
