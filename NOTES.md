@@ -316,3 +316,7 @@ the core lemma holds for all graphs up to 16 vertices, but the generated case an
 - 04:26 CET: fast run at 236k nodes, no depth failure yet (MAXV 60).
 - 04:40 CET: pypy fast generator at 296k nodes (no failures); splitfiles.py added to chain the output into several Lean modules.
 - 05:22 CET: fast generator at 482k nodes, still running, no failures (box tools were unreachable ~04:58 to 05:22).
+- 05:22 CET: fast generator FINISHED with no failure: 485,545 nodes, 829,179 lines, 1,672 sub-lemmas + core7t_A4
+  (sha256 of body 0e6e878c...8759, stored as search/corelemma/core7t_A4.body.gz). Split by splitdag.py into 73 modules
+  (P7TC_k, imports only the chunks they use) + P7TCore; lake build started 05:35 CET. The n=17 C4-free search (t133) is
+  paused with SIGSTOP to free cores. Not yet a Lean result until the build is clean.
