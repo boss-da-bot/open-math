@@ -297,7 +297,8 @@ Connected triangle-free C4-free graphs with 2e > 3n (needed for l > 3), via `gen
 - n = 16: 155,159 graphs, rad 2 and 3 only, no counterexample.
 - n = 17: 9,740,930 graphs, no counterexample. First rad-4 examples with l > 3 appear (l = 52/17); their longest
   induced path is 10 to 12, far above the needed 8.
-- n = 18, 19 running.
+- n = 18: 136,752,711 graphs, no counterexample; rad-4 graphs with l > 3 have longest induced path 9 to 14 (needed 8).
+- n = 19 stopped at 04:00 CET (would not finish overnight).
 
 ## Reduction with triangles (`P7TCount.lean`, 03:15 CET)
 `OpenMath.P7TCount.sum_A_le_three_of_core`: for C4-free graphs, sum_v A(S, v) <= 3|S| follows from a core lemma
