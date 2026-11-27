@@ -298,3 +298,11 @@ Connected triangle-free C4-free graphs with 2e > 3n (needed for l > 3), via `gen
 - n = 17: 9,740,930 graphs, no counterexample. First rad-4 examples with l > 3 appear (l = 52/17); their longest
   induced path is 10 to 12, far above the needed 8.
 - n = 18, 19 running.
+
+## Reduction with triangles (`P7TCount.lean`, 03:30 CET)
+`OpenMath.P7TCount.sum_A_le_three_of_core`: for C4-free graphs, sum_v A(S, v) <= 3|S| follows from a core lemma
+"if no configuration NC1..NC5 is cheap in S then every A(S, v) <= 3". NC5 is the new 3-vertex rule found from the
+11-vertex graph J (delete a, b, w at cost 4 + 4 + 1). Clean axioms. With the core lemma for P7-free graphs this would
+give "C4-free + no induced P7 implies l <= 3" and close the rad-3 slice of WOWII 133; the data (`core3`, n <= 16) says
+the core lemma holds for all graphs up to 16 vertices, but the generated case analysis does not close yet
+(`search/corelemma/coregen7t*.py`, runs `t60.err`, `tt60.err`).
