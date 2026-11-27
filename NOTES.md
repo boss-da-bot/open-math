@@ -315,3 +315,4 @@ the core lemma holds for all graphs up to 16 vertices, but the generated case an
   112k nodes but its deepest branches now reach 40 explored vertices, where each node is slow.
 - 04:26 CET: fast run at 236k nodes, no depth failure yet (MAXV 60).
 - 04:40 CET: pypy fast generator at 296k nodes (no failures); splitfiles.py added to chain the output into several Lean modules.
+- 05:22 CET: fast generator at 482k nodes, still running, no failures (box tools were unreachable ~04:58 to 05:22).
