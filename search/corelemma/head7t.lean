@@ -6,6 +6,7 @@ In a set `S` with no cheap configuration (NC1..NC5), no vertex has 4 independent
 
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000
+set_option linter.unusedVariables false
 
 namespace OpenMath.P7TCore
 

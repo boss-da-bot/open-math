@@ -307,3 +307,7 @@ Connected triangle-free C4-free graphs with 2e > 3n (needed for l > 3), via `gen
 give "C4-free + no induced P7 implies l <= 3" and close the rad-3 slice of WOWII 133; the data (`core3`, n <= 16) says
 the core lemma holds for all graphs up to 16 vertices, but the generated case analysis does not close yet
 (`search/corelemma/coregen7t*.py`, runs `t60.err`, `tt60.err`).
+- 04:20 CET: added lemma splitting to the generator (`coregen7t_split.py`: every 6 new vertices the subtree becomes a
+  separate theorem whose hypotheses are the explored facts). Validated on the triangle-free core: the split version
+  (85 theorems, 6388 lines) checks cleanly in under 2 minutes. The triangle core run (`t60split.err`) is in progress;
+  a Knuth random-probe estimate puts its tree at roughly 1e5 to 3e5 nodes (`probe_*.err`).
