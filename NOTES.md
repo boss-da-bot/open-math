@@ -248,3 +248,24 @@ See `lean/axioms_output.txt`.
 `OpenMath.WOWII133Summary.conjecture133_proved_cases`: one statement combining every proven region
 (hasC4, l<=3, l<=4 with rad not in {3,4}, rad+l<=6, l<=rad-1, triangle-free with rad+l<=7 or l<=4 with rad!=4).
 Clean axioms. lean/axioms_output.txt refreshed from a full verify.sh run (0 errors, 0 sorry).
+
+## Rad 3/4 attack, 02:30-02:50 CET (no new theorem; data and negative results)
+- Counting identity behind everything: in a C4-free graph sum_v A(v) = 2e - 3T, so deleting a vertex set D lowers
+  the sum by 2e(D) - 3T(D) (edges/triangles touching D). l <= 3 iff 2e - 3T <= 3n.
+- `search/tri/core3.c`: C4-free, P7-free, connected, min degree >= 2 graphs with no "cheap" connected set of size <= 3
+  (cost <= 3|D|). Results (`search/tri/core3_*.log`):
+  - n = 11..16: **zero** such graphs (n=16: 369,575,341 graphs checked; n=15: 25,757,799).
+  - With sets of size <= 2 only, the 11-vertex J (`J??E@egTG]?`) survives; it dies to the 3-set {x, a, b}: x of degree 4
+    in one triangle, a, b its two degree-2 non-triangle neighbours (cost 12 - 3 = 9).
+  - Consequence: a smallest C4-free P7-free graph with l > 3 (if any) has at least 17 vertices.
+- Generator attempt `search/corelemma/coregen7t.py` (rules NC1..NC4 plus the new 3-set rule NC5, start from a vertex with
+  4 independent neighbours, or from a triangle; also a variant assuming every vertex is in at most one triangle):
+  the case analysis does not close within 22 explored vertices (windmill-like local structures keep growing without an
+  induced P7). So the vertex-local core method does not extend to C4-free graphs with triangles in this form.
+- **Negative result for rad 4**: girth-5 graphs without an induced P8 can have l > 3. Example `L??E@agXAoQ_Bo`
+  (13 vertices, 20 edges, girth 5, degrees 3^12 4^1, l = 40/13, longest induced path 7, rad 2). So "no induced P8
+  implies l <= 3" is false even for girth >= 5; any proof of the rad-4 slice must use the radius, not just l.
+  (This is why the earlier girth-5 P8 explorer could not terminate.) Triangle-free C4-free P8-free cores up to
+  n = 17 were listed with `core3 2 8`; this graph is the only one with f = 2e - 3n > 0 found.
+- Simulated annealing (`search/anneal/sa_p7.log`): C4-free graphs with longest induced path <= 6, maximizing
+  sum A - 3n: best found is negative for every n in 12..32 (best -2 at n = 12), consistent with the P7 lemma.

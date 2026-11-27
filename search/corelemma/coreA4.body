@@ -1,0 +1,112 @@
+theorem core_A4 (hC4 : C4free G) (hP6 : ∀ L, IP G L → L.length ≤ 5) (n1 : NC1 G S) (n2 : NC2 G S)
+    (n3 : NC3 G S) (noTri : ∀ {a b c : α}, a ∈ S → b ∈ S → c ∈ S → G.Adj a b → G.Adj a c → G.Adj b c → False)
+    {v0 v1 v2 v3 v4 : α} (m0 : v0 ∈ S) (m1 : v1 ∈ S) (m2 : v2 ∈ S) (m3 : v3 ∈ S) (m4 : v4 ∈ S)
+    (a01 : G.Adj v0 v1) (a02 : G.Adj v0 v2) (a03 : G.Adj v0 v3) (a04 : G.Adj v0 v4)
+    (n12 : ¬ G.Adj v1 v2) (n13 : ¬ G.Adj v1 v3) (n14 : ¬ G.Adj v1 v4) (n23 : ¬ G.Adj v2 v3)
+    (n24 : ¬ G.Adj v2 v4) (n34 : ¬ G.Adj v3 v4) (d12 : v1 ≠ v2) (d13 : v1 ≠ v3) (d14 : v1 ≠ v4)
+    (d23 : v2 ≠ v3) (d24 : v2 ≠ v4) (d34 : v3 ≠ v4) : False := by
+  obtain ⟨v5, mm1, aa2, ee3⟩ := n1 v4 m4 v0
+  by_cases kk4 : G.Adj v0 v5
+  · exact noTri m0 m4 mm1 a04 kk4 aa2
+  · by_cases kk5 : G.Adj v1 v5
+    · exact hC4 ⟨v0, v1, v5, v4, (a01).ne, (Ne.symm ee3), (a04).ne, (kk5).ne, d14, ((aa2).symm).ne, a01, kk5, (aa2).symm, (a04).symm⟩
+    · by_cases kk6 : G.Adj v2 v5
+      · exact hC4 ⟨v0, v2, v5, v4, (a02).ne, (Ne.symm ee3), (a04).ne, (kk6).ne, d24, ((aa2).symm).ne, a02, kk6, (aa2).symm, (a04).symm⟩
+      · by_cases kk7 : G.Adj v3 v5
+        · exact hC4 ⟨v0, v3, v5, v4, (a03).ne, (Ne.symm ee3), (a04).ne, (kk7).ne, d34, ((aa2).symm).ne, a03, kk7, (aa2).symm, (a04).symm⟩
+        · obtain ⟨v6, mm8, aa9, ee10⟩ := n1 v5 mm1 v4
+          by_cases kk11 : G.Adj v0 v6
+          · exact hC4 ⟨v0, v4, v5, v6, (a04).ne, (Ne.symm ee3), (kk11).ne, (aa2).ne, (Ne.symm ee10), (aa9).ne, a04, aa2, aa9, (kk11).symm⟩
+          · by_cases kk12 : G.Adj v4 v6
+            · exact noTri m4 mm1 mm8 aa2 kk12 aa9
+            · by_cases kk13 : G.Adj v1 v6
+              · by_cases kk14 : G.Adj v2 v6
+                · exact hC4 ⟨v0, v1, v6, v2, (a01).ne, (Ne.symm (fun e => (fun h : G.Adj v5 v0 => kk4 h.symm) (e ▸ aa9))), (a02).ne, (kk13).ne, d12, ((kk14).symm).ne, a01, kk13, (kk14).symm, (a02).symm⟩
+                · by_cases kk15 : G.Adj v3 v6
+                  · exact hC4 ⟨v0, v1, v6, v3, (a01).ne, (Ne.symm (fun e => (fun h : G.Adj v5 v0 => kk4 h.symm) (e ▸ aa9))), (a03).ne, (kk13).ne, d13, ((kk15).symm).ne, a01, kk13, (kk15).symm, (a03).symm⟩
+                  · obtain ⟨v7, mm16, aa17, ee18⟩ := n1 v3 m3 v0
+                    by_cases kk19 : G.Adj v0 v7
+                    · exact noTri m0 m3 mm16 a03 kk19 aa17
+                    · by_cases kk20 : G.Adj v1 v7
+                      · exact hC4 ⟨v0, v1, v7, v3, (a01).ne, (Ne.symm ee18), (a03).ne, (kk20).ne, d13, ((aa17).symm).ne, a01, kk20, (aa17).symm, (a03).symm⟩
+                      · by_cases kk21 : G.Adj v2 v7
+                        · exact hC4 ⟨v0, v2, v7, v3, (a02).ne, (Ne.symm ee18), (a03).ne, (kk21).ne, d23, ((aa17).symm).ne, a02, kk21, (aa17).symm, (a03).symm⟩
+                        · by_cases kk22 : G.Adj v4 v7
+                          · exact hC4 ⟨v0, v3, v7, v4, (a03).ne, (Ne.symm ee18), (a04).ne, (aa17).ne, d34, ((kk22).symm).ne, a03, aa17, (kk22).symm, (a04).symm⟩
+                          · obtain ⟨v8, mm23, aa24, ee25⟩ := n1 v2 m2 v0
+                            by_cases kk26 : G.Adj v0 v8
+                            · exact noTri m0 m2 mm23 a02 kk26 aa24
+                            · by_cases kk27 : G.Adj v1 v8
+                              · exact hC4 ⟨v0, v1, v8, v2, (a01).ne, (Ne.symm ee25), (a02).ne, (kk27).ne, d12, ((aa24).symm).ne, a01, kk27, (aa24).symm, (a02).symm⟩
+                              · by_cases kk28 : G.Adj v3 v8
+                                · exact hC4 ⟨v0, v2, v8, v3, (a02).ne, (Ne.symm ee25), (a03).ne, (aa24).ne, d23, ((kk28).symm).ne, a02, aa24, (kk28).symm, (a03).symm⟩
+                                · by_cases kk29 : G.Adj v4 v8
+                                  · exact hC4 ⟨v0, v2, v8, v4, (a02).ne, (Ne.symm ee25), (a04).ne, (aa24).ne, d24, ((kk29).symm).ne, a02, aa24, (kk29).symm, (a04).symm⟩
+                                  · by_cases kk30 : G.Adj v5 v7
+                                    · by_cases kk31 : G.Adj v6 v7
+                                      · exact noTri mm1 mm8 mm16 aa9 kk30 kk31
+                                      · exact absurd (hP6 _ (IP_six (a02).symm a01 kk13 (aa9).symm kk30 (fun h : G.Adj v2 v1 => n12 h.symm) kk14 kk6 kk21 kk11 kk4 kk19 kk5 kk20 kk31)) (by simp)
+                                    · by_cases kk32 : G.Adj v6 v7
+                                      · exact absurd (hP6 _ (IP_six (a02).symm a03 aa17 (kk32).symm (aa9).symm n23 kk21 kk14 kk6 kk19 kk11 kk4 kk15 kk7 (fun h : G.Adj v7 v5 => kk30 h.symm))) (by simp)
+                                      · exact absurd (hP6 _ (IP_six aa9 (kk13).symm (a01).symm a03 aa17 (fun h : G.Adj v5 v1 => kk5 h.symm) (fun h : G.Adj v5 v0 => kk4 h.symm) (fun h : G.Adj v5 v3 => kk7 h.symm) kk30 (fun h : G.Adj v6 v0 => kk11 h.symm) (fun h : G.Adj v6 v3 => kk15 h.symm) kk32 n13 kk20 kk19)) (by simp)
+              · obtain ⟨v7, mm33, aa34, ee35⟩ := n1 v1 m1 v0
+                by_cases kk36 : G.Adj v0 v7
+                · exact noTri m0 m1 mm33 a01 kk36 aa34
+                · by_cases kk37 : G.Adj v2 v7
+                  · exact hC4 ⟨v0, v1, v7, v2, (a01).ne, (Ne.symm ee35), (a02).ne, (aa34).ne, d12, ((kk37).symm).ne, a01, aa34, (kk37).symm, (a02).symm⟩
+                  · by_cases kk38 : G.Adj v3 v7
+                    · exact hC4 ⟨v0, v1, v7, v3, (a01).ne, (Ne.symm ee35), (a03).ne, (aa34).ne, d13, ((kk38).symm).ne, a01, aa34, (kk38).symm, (a03).symm⟩
+                    · by_cases kk39 : G.Adj v4 v7
+                      · exact hC4 ⟨v0, v1, v7, v4, (a01).ne, (Ne.symm ee35), (a04).ne, (aa34).ne, d14, ((kk39).symm).ne, a01, aa34, (kk39).symm, (a04).symm⟩
+                      · by_cases kk40 : G.Adj v2 v6
+                        · by_cases kk41 : G.Adj v3 v6
+                          · exact hC4 ⟨v0, v2, v6, v3, (a02).ne, (Ne.symm (fun e => (fun h : G.Adj v5 v0 => kk4 h.symm) (e ▸ aa9))), (a03).ne, (kk40).ne, d23, ((kk41).symm).ne, a02, kk40, (kk41).symm, (a03).symm⟩
+                          · obtain ⟨v8, mm42, aa43, ee44⟩ := n1 v3 m3 v0
+                            by_cases kk45 : G.Adj v0 v8
+                            · exact noTri m0 m3 mm42 a03 kk45 aa43
+                            · by_cases kk46 : G.Adj v1 v8
+                              · exact hC4 ⟨v0, v1, v8, v3, (a01).ne, (Ne.symm ee44), (a03).ne, (kk46).ne, d13, ((aa43).symm).ne, a01, kk46, (aa43).symm, (a03).symm⟩
+                              · by_cases kk47 : G.Adj v2 v8
+                                · exact hC4 ⟨v0, v2, v8, v3, (a02).ne, (Ne.symm ee44), (a03).ne, (kk47).ne, d23, ((aa43).symm).ne, a02, kk47, (aa43).symm, (a03).symm⟩
+                                · by_cases kk48 : G.Adj v4 v8
+                                  · exact hC4 ⟨v0, v3, v8, v4, (a03).ne, (Ne.symm ee44), (a04).ne, (aa43).ne, d34, ((kk48).symm).ne, a03, aa43, (kk48).symm, (a04).symm⟩
+                                  · by_cases kk49 : G.Adj v5 v7
+                                    · by_cases kk50 : G.Adj v6 v7
+                                      · exact noTri mm1 mm8 mm33 aa9 kk49 kk50
+                                      · exact absurd (hP6 _ (IP_six (a03).symm a01 aa34 (kk49).symm aa9 (fun h : G.Adj v3 v1 => n13 h.symm) kk38 kk7 kk41 kk36 kk4 kk11 kk5 kk13 (fun h : G.Adj v7 v6 => kk50 h.symm))) (by simp)
+                                    · by_cases kk51 : G.Adj v6 v7
+                                      · exact absurd (hP6 _ (IP_six (a03).symm a01 aa34 (kk51).symm (aa9).symm (fun h : G.Adj v3 v1 => n13 h.symm) kk38 kk41 kk7 kk36 kk11 kk4 kk13 kk5 (fun h : G.Adj v7 v5 => kk49 h.symm))) (by simp)
+                                      · exact absurd (hP6 _ (IP_six aa9 (kk40).symm (a02).symm a01 aa34 (fun h : G.Adj v5 v2 => kk6 h.symm) (fun h : G.Adj v5 v0 => kk4 h.symm) (fun h : G.Adj v5 v1 => kk5 h.symm) kk49 (fun h : G.Adj v6 v0 => kk11 h.symm) (fun h : G.Adj v6 v1 => kk13 h.symm) kk51 (fun h : G.Adj v2 v1 => n12 h.symm) kk37 kk36)) (by simp)
+                        · obtain ⟨v8, mm52, aa53, ee54⟩ := n1 v2 m2 v0
+                          by_cases kk55 : G.Adj v0 v8
+                          · exact noTri m0 m2 mm52 a02 kk55 aa53
+                          · by_cases kk56 : G.Adj v1 v8
+                            · exact hC4 ⟨v0, v1, v8, v2, (a01).ne, (Ne.symm ee54), (a02).ne, (kk56).ne, d12, ((aa53).symm).ne, a01, kk56, (aa53).symm, (a02).symm⟩
+                            · by_cases kk57 : G.Adj v3 v8
+                              · exact hC4 ⟨v0, v2, v8, v3, (a02).ne, (Ne.symm ee54), (a03).ne, (aa53).ne, d23, ((kk57).symm).ne, a02, aa53, (kk57).symm, (a03).symm⟩
+                              · by_cases kk58 : G.Adj v4 v8
+                                · exact hC4 ⟨v0, v2, v8, v4, (a02).ne, (Ne.symm ee54), (a04).ne, (aa53).ne, d24, ((kk58).symm).ne, a02, aa53, (kk58).symm, (a04).symm⟩
+                                · by_cases kk59 : G.Adj v3 v6
+                                  · by_cases kk60 : G.Adj v5 v7
+                                    · by_cases kk61 : G.Adj v6 v7
+                                      · exact noTri mm1 mm8 mm33 aa9 kk60 kk61
+                                      · exact absurd (hP6 _ (IP_six (a02).symm a01 aa34 (kk60).symm aa9 (fun h : G.Adj v2 v1 => n12 h.symm) kk37 kk6 kk40 kk36 kk4 kk11 kk5 kk13 (fun h : G.Adj v7 v6 => kk61 h.symm))) (by simp)
+                                    · by_cases kk62 : G.Adj v6 v7
+                                      · exact absurd (hP6 _ (IP_six (a02).symm a01 aa34 (kk62).symm (aa9).symm (fun h : G.Adj v2 v1 => n12 h.symm) kk37 kk40 kk6 kk36 kk11 kk4 kk13 kk5 (fun h : G.Adj v7 v5 => kk60 h.symm))) (by simp)
+                                      · exact absurd (hP6 _ (IP_six aa9 (kk59).symm (a03).symm a01 aa34 (fun h : G.Adj v5 v3 => kk7 h.symm) (fun h : G.Adj v5 v0 => kk4 h.symm) (fun h : G.Adj v5 v1 => kk5 h.symm) kk60 (fun h : G.Adj v6 v0 => kk11 h.symm) (fun h : G.Adj v6 v1 => kk13 h.symm) kk62 (fun h : G.Adj v3 v1 => n13 h.symm) kk38 kk36)) (by simp)
+                                  · obtain ⟨v9, mm63, aa64, ee65⟩ := n1 v3 m3 v0
+                                    by_cases kk66 : G.Adj v0 v9
+                                    · exact noTri m0 m3 mm63 a03 kk66 aa64
+                                    · by_cases kk67 : G.Adj v1 v9
+                                      · exact hC4 ⟨v0, v1, v9, v3, (a01).ne, (Ne.symm ee65), (a03).ne, (kk67).ne, d13, ((aa64).symm).ne, a01, kk67, (aa64).symm, (a03).symm⟩
+                                      · by_cases kk68 : G.Adj v2 v9
+                                        · exact hC4 ⟨v0, v2, v9, v3, (a02).ne, (Ne.symm ee65), (a03).ne, (kk68).ne, d23, ((aa64).symm).ne, a02, kk68, (aa64).symm, (a03).symm⟩
+                                        · by_cases kk69 : G.Adj v4 v9
+                                          · exact hC4 ⟨v0, v3, v9, v4, (a03).ne, (Ne.symm ee65), (a04).ne, (aa64).ne, d34, ((kk69).symm).ne, a03, aa64, (kk69).symm, (a04).symm⟩
+                                          · by_cases kk70 : G.Adj v5 v7
+                                            · by_cases kk71 : G.Adj v6 v7
+                                              · exact noTri mm1 mm8 mm33 aa9 kk70 kk71
+                                              · exact absurd (hP6 _ (IP_six (a02).symm a01 aa34 (kk70).symm aa9 (fun h : G.Adj v2 v1 => n12 h.symm) kk37 kk6 kk40 kk36 kk4 kk11 kk5 kk13 (fun h : G.Adj v7 v6 => kk71 h.symm))) (by simp)
+                                            · by_cases kk72 : G.Adj v6 v7
+                                              · exact absurd (hP6 _ (IP_six (a02).symm a01 aa34 (kk72).symm (aa9).symm (fun h : G.Adj v2 v1 => n12 h.symm) kk37 kk40 kk6 kk36 kk11 kk4 kk13 kk5 (fun h : G.Adj v7 v5 => kk70 h.symm))) (by simp)
+                                              · exact absurd (hP6 _ (IP_six (aa9).symm (aa2).symm (a04).symm a01 aa34 (fun h : G.Adj v6 v4 => kk12 h.symm) (fun h : G.Adj v6 v0 => kk11 h.symm) (fun h : G.Adj v6 v1 => kk13 h.symm) kk72 (fun h : G.Adj v5 v0 => kk4 h.symm) (fun h : G.Adj v5 v1 => kk5 h.symm) kk70 (fun h : G.Adj v4 v1 => n14 h.symm) kk39 kk36)) (by simp)
