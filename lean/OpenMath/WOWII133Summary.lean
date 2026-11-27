@@ -87,8 +87,54 @@ theorem conjecture133_proved_cases [Nontrivial α] (G : SimpleGraph α) [Decidab
   · exact conjecture133_triangleFree_of_radius_add_l_le_seven G h hT hl
   · exact OpenMath.P7Count.conjecture133_triangleFree_of_l_le_four G h hT hl h4
 
+/-- The real-valued form implies the floor form (`⌊l⌋ ≤ l`, and with a `C4` both sides use exponent 0). -/
+theorem floor_of_real [Nontrivial α] (G : SimpleGraph α) [DecidableRel G.Adj]
+    (hr : let rad := G.radius.toNat
+      let hasC4 := ∃ a b c d : α, a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧
+        G.Adj a b ∧ G.Adj b c ∧ G.Adj c d ∧ G.Adj d a
+      let cC4 : ℕ := if hasC4 then 0 else 1
+      (rad : ℝ) + l G ^ cC4 ≤ (path G : ℝ)) :
+    let rad := G.radius.toNat
+    let hasC4 := ∃ a b c d : α, a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧
+      G.Adj a b ∧ G.Adj b c ∧ G.Adj c d ∧ G.Adj d a
+    let cC4 : ℕ := if hasC4 then 0 else 1
+    (rad : ℝ) + (⌊l G⌋ : ℝ) ^ cC4 ≤ (path G : ℝ) := by
+  dsimp only at hr ⊢
+  split_ifs at hr ⊢ with hc
+  · simpa using hr
+  · have := Int.floor_le (l G)
+    simp only [pow_one] at hr ⊢
+    linarith
+
+/-- **Floor form, everything proved here in one statement.** -/
+theorem conjecture133_floor_proved_cases [Nontrivial α] (G : SimpleGraph α) [DecidableRel G.Adj]
+    (h : G.Connected)
+    (hcase : (∃ a b c d : α, a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧
+        G.Adj a b ∧ G.Adj b c ∧ G.Adj c d ∧ G.Adj d a) ∨
+      l G < 4 ∨
+      (l G < 5 ∧ G.radius.toNat ≠ 3 ∧ G.radius.toNat ≠ 4) ∨
+      (G.radius.toNat : ℝ) + l G ≤ 6 ∨
+      l G ≤ (G.radius.toNat : ℝ) - 1 ∨
+      ((∀ {a b c : α}, G.Adj a b → G.Adj a c → G.Adj b c → False) ∧
+        ((G.radius.toNat : ℝ) + l G ≤ 7 ∨ (l G < 5 ∧ G.radius.toNat ≠ 4)))) :
+    let rad := G.radius.toNat
+    let hasC4 := ∃ a b c d : α, a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧
+      G.Adj a b ∧ G.Adj b c ∧ G.Adj c d ∧ G.Adj d a
+    let cC4 : ℕ := if hasC4 then 0 else 1
+    (rad : ℝ) + (⌊l G⌋ : ℝ) ^ cC4 ≤ (path G : ℝ) := by
+  rcases hcase with hC | hl | ⟨hl, h3, h4⟩ | hl | hl | ⟨hT, hl | ⟨hl, h4⟩⟩
+  · exact floor_of_real G (conjecture133_proved_cases G h (Or.inl hC))
+  · exact OpenMath.WOWII133L3.conjecture133_floor_of_l_lt_four G h hl
+  · exact OpenMath.WOWII133L4.conjecture133_floor_of_l_lt_five G h hl h3 h4
+  · exact floor_of_real G (conjecture133_proved_cases G h (Or.inr (Or.inr (Or.inr (Or.inl hl)))))
+  · exact floor_of_real G (conjecture133_proved_cases G h (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl hl))))))
+  · exact floor_of_real G (conjecture133_proved_cases G h
+      (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨hT, Or.inl hl⟩))))))
+  · exact OpenMath.P7Count.conjecture133_floor_triangleFree_of_l_lt_five G h hT hl h4
+
 end OpenMath.WOWII133Summary
 
 #print axioms OpenMath.WOWII133Summary.conjecture133_of_radius_add_l_le_six
 #print axioms OpenMath.WOWII133Summary.conjecture133_triangleFree_of_radius_add_l_le_seven
 #print axioms OpenMath.WOWII133Summary.conjecture133_proved_cases
+#print axioms OpenMath.WOWII133Summary.conjecture133_floor_proved_cases

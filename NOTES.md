@@ -269,3 +269,8 @@ Clean axioms. lean/axioms_output.txt refreshed from a full verify.sh run (0 erro
   n = 17 were listed with `core3 2 8`; this graph is the only one with f = 2e - 3n > 0 found.
 - Simulated annealing (`search/anneal/sa_p7.log`): C4-free graphs with longest induced path <= 6, maximizing
   sum A - 3n: best found is negative for every n in 12..32 (best -2 at n = 12), consistent with the P7 lemma.
+
+## Floor-form umbrella (03:00 CET)
+`OpenMath.WOWII133Summary.conjecture133_floor_proved_cases` (plus helper `floor_of_real`: the real form implies the
+floor form). Regions: hasC4, l < 4, l < 5 with rad not in {3,4}, rad + l <= 6, l <= rad - 1, triangle-free with
+rad + l <= 7 or l < 5 with rad != 4. Clean axioms.
