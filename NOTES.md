@@ -327,3 +327,19 @@ the core lemma holds for all graphs up to 16 vertices, but the generated case an
   Progress log: /tmp/p7tc_sched.log, per-module logs /tmp/p7tc_logs. t133 n=17 search resumed (SIGCONT).
 - 06:12 CET: certificate build 11/170 modules OK, 0 failures (~1 module per 2 min overall; full build ETA around 11:00-12:00 CET). finish_p7t.sh waits for it and then compiles P7TMain, writing /tmp/p7tmain.log.
 - 06:30 CET: certificate build 30/170 modules OK, 0 failures.
+
+## Final status of the overnight run (06:55 CET, Nov 27)
+- WOWII 133 remains OPEN. Proved in Lean (clean axioms, no sorry): see `conjecture133_proved_cases` and
+  `conjecture133_floor_proved_cases` in `WOWII133Summary.lean`.
+- Rad 3 slice (3 < l <= 4, rad = 3, triangles allowed): the counting reduction `P7TCount.lean` is clean and the
+  generated core certificate exists (485,545 nodes, 1,672 lemmas, 829k lines, `search/corelemma/core7t_A4.body.gz`).
+  It is NOT yet a Lean result: at 06:53 CET 48/170 modules had compiled with 0 failures. The build
+  (`buildchunks.py 3.5`, logs in /tmp/p7tc_sched.log, /tmp/p7tc_logs) and `finish_p7t.sh` (compiles P7TMain,
+  writes /tmp/p7tmain.log) were left running and stop on their own, expected around 09:00-10:00 CET. Nothing is
+  committed automatically. To finish: if /tmp/p7tmain.log shows only the three standard axioms, regenerate the
+  modules with splitdag.py into lean/OpenMath, copy P7TMain.lean.tmpl to lean/OpenMath/P7TMain.lean, add to
+  verify.sh (the build needs <= 3 lean processes at a time, about 4-5 GB each) and commit.
+- Rad 4 slice (3 < l <= 4, rad = 4) has no approach yet: an induced-P8-free lemma is false (girth-5 example
+  L??E@agXAoQ_Bo with l = 40/13), so it must use the radius.
+- The C4-free n=17 WOWII 133 search (t133, started 01:41) was stopped at 06:55 unfinished; it printed nothing
+  (no counterexample in the part it covered, but n=17 is not complete).
