@@ -204,23 +204,32 @@ not checked it.
 - Together with Chung (`conjecture133_of_l_le_radius_sub_one`, l <= rad - 1) the open region for
   C4-free graphs is: l > 3, rad >= 3, l > rad - 1, rad + l > 6.
 
-### Comparison with H. Chen, "Partial Results on the WOWII-133 Graffiti Conjecture" (Zenodo, Aug 2026)
-Chen's abstract (fully AI-generated paper, floor form) claims: the C4 branch; all floor(l) <= 2; for
-floor(l) = 3, a minimum counterexample has rad >= 4 (rad 2 by fibre counting, rad 3 by a rigidity lemma for
-an induced C6 in a C4-free P6-free graph). With Chung's 2 rad - 1 bound this settles floor(l) = 3 on paper.
-Also the diameter-2 case of path >= diam + 4 for C4-free graphs with l > 3, and a conditional result for
-floor(l) >= 4.
-- Already on paper in Chen, machine-checked here: C4 branch, l < 3 (floor), l < 4 (floor), and the rigidity
-  lemma (our Step B, `IC6.attach`). Our radius-3 route (generated Step A, then Steps B and C) differs
-  from Chen's write-up but proves the same layer.
-- Not in Chen as far as the abstract shows (new here):
-  - the real-valued form (pinned upstream statement) for l <= 3;
-  - C4-free + P6-free implies l <= 3 (tight for Petersen), hence path >= 6 when l > 3, for any diameter.
-    This contains Chen's diameter-2 statement;
-  - WOWII 133 for l <= 4 (real) / l < 5 (floor) when rad is not 3 or 4, and for rad + l <= 6;
-  - triangle-free: P7-free implies l <= 3; WOWII 133 for l <= 4 with rad != 4, and for rad + l <= 7.
-- Not reproduced here: Chen's negative results (no two-endpoint extension lemma reaches rad + k, k >= 4;
-  the 150-vertex witness against layered counting at radius 3).
+### Comparison with H. Chen, "Partial Results on the WOWII-133 Graffiti Conjecture" (Zenodo 22054834, Aug 2026)
+Read from the PDF (fully AI-generated; nothing in it is formalized; floor form throughout). Chen's own status table:
+- closed: the C4 branch; C4-free floor(l) <= 1 and = 2; floor(l) = 3 when every a-value is >= 2; floor(l) = 3
+  with rad = 2.
+- floor(l) = 3, rad = 3: closed only "for a minimum-order counterexample" (rigidity lemma for induced C6
+  in C4-free P6-free graphs).
+- floor(l) = 3, rad >= 4: listed as OPEN (reduced to their Problem 6.6). Chen does not use Chung's theorem:
+  "path >= 2 rad - 1" appears only as an unproved auxiliary claim A1, checked for n <= 10.
+- floor(l) >= 4: open, conditional partial results only. Theorem 6.7: C4-free, diam = 2, l > 3 gives path >= 6.
+- Problem 6.6 (C4-free, diam D, l > 3 implies path >= D + 4) is open at D = 3, and they show local
+  extension arguments cannot reach it.
+
+What is on paper in Chen and machine-checked here: the C4 branch, floor(l) <= 2, the rad-2 and rad-3 layers
+of floor(l) = 3 (our rad-3 proof is a different, computer-generated case analysis; our Step B is their
+rigidity lemma).
+
+What is new here compared with Chen:
+- Chung / Erdős–Saks–Sós path >= 2 rad - 1, formalized. This closes their open rad >= 4 slice of floor(l) = 3,
+  so floor(l) = 3 is now settled outright (all radii, no minimality assumption), and machine-checked.
+- The real-valued form (the pinned upstream statement, which is stronger than the floor form) for l <= 3.
+- C4-free + no induced P6 implies l <= 3. Hence C4-free and l > 3 give path >= 6 for ANY diameter
+  (Chen's Theorem 6.7 is the diameter-2 case).
+- WOWII 133 for l <= 4 (real) / l < 5 (floor) whenever rad is not 3 or 4, and whenever rad + l <= 6. This is
+  inside Chen's open band floor(l) >= 4.
+- Triangle-free: no induced P7 implies l <= 3; WOWII 133 for l <= 4 with rad != 4, and for rad + l <= 7.
+Not reproduced: Chen's negative results and their conditional floor(l) >= 4 results.
 
 ### Exhaustive search, n = 10 and n = 11
 `search/wow.c` (C, checked against `search/check.py` on all n = 6 graphs) checks 40, 61, 133, 189 and 199
