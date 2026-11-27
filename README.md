@@ -8,7 +8,10 @@ Main results (all machine-checked, axioms propext / Classical.choice / Quot.soun
 - WOWII 133 (upstream real form) for every connected graph with l(G) <= 3, and with l(G) <= 4 when rad(G) is not 3 or 4
   (`WOWII133L3.lean`, `WOWII133L4.lean`). Floor form: l(G) < 4, and l(G) < 5 when rad(G) is not 3 or 4.
 - Chung's theorem path >= 2 rad - 1 (`Chung.lean`).
-- C4-free graphs: no induced P5 gives l(G) <= 2 (`P5Free.lean`), no induced P6 gives l(G) <= 3 (`P6Count.lean`, tight for Petersen).
+- WOWII 133 for rad(G) + l(G) <= 6, and for triangle-free graphs with l(G) <= 4 and rad(G) != 4, or rad(G) + l(G) <= 7
+  (`WOWII133Summary.lean`, `P7Count.lean`).
+- C4-free graphs: no induced P5 gives l(G) <= 2 (`P5Free.lean`), no induced P6 gives l(G) <= 3 (`P6Count.lean`, tight for Petersen);
+  triangle-free C4-free graphs with no induced P7 have l(G) <= 3 (`P7Count.lean`).
 - WOWII 84 under the extra hypothesis delta != 1 or rad <= 2 (`WOWII84.lean`).
 WOWII 133 itself is NOT settled. See NOTES.md for details and the open cases.
 
