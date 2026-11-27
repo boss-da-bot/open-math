@@ -325,3 +325,4 @@ the core lemma holds for all graphs up to 16 vertices, but the generated case an
   a memory-weighted scheduler (budget 3.5, weight max(1, lines/5000)) that writes .olean files directly via
   `lake env lean -o`. A 5000-line module takes ~2 min and ~4-5 GB; full build estimate ~3 h (finishing after 07:30).
   Progress log: /tmp/p7tc_sched.log, per-module logs /tmp/p7tc_logs. t133 n=17 search resumed (SIGCONT).
+- 06:12 CET: certificate build 11/170 modules OK, 0 failures (~1 module per 2 min overall; full build ETA around 11:00-12:00 CET). finish_p7t.sh waits for it and then compiles P7TMain, writing /tmp/p7tmain.log.
