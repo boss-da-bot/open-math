@@ -275,7 +275,7 @@ Clean axioms. lean/axioms_output.txt refreshed from a full verify.sh run (0 erro
 floor form). Regions: hasC4, l < 4, l < 5 with rad not in {3,4}, rad + l <= 6, l <= rad - 1, triangle-free with
 rad + l <= 7 or l < 5 with rad != 4. Clean axioms.
 
-## WOWII 72 (open): easy partial results (`WOWII72.lean`, 03:10 CET)
+## WOWII 72: easy partial results (`WOWII72.lean`, 02:55 CET)
 Conjecture: tree(G) >= ceil(ecc_avg(G) + lambda_max / 3), lambda(v) = independence number of N(v).
 - `averageEccentricity_le_tree_sub_one`: ecc_avg <= tree - 1 (shortest path to a farthest vertex is an induced tree).
 - **`conjecture72_of_maxL_le_three`**: WOWII 72 holds for every connected graph with lambda_max <= 3, i.e. every
@@ -299,7 +299,7 @@ Connected triangle-free C4-free graphs with 2e > 3n (needed for l > 3), via `gen
   induced path is 10 to 12, far above the needed 8.
 - n = 18, 19 running.
 
-## Reduction with triangles (`P7TCount.lean`, 03:30 CET)
+## Reduction with triangles (`P7TCount.lean`, 03:15 CET)
 `OpenMath.P7TCount.sum_A_le_three_of_core`: for C4-free graphs, sum_v A(S, v) <= 3|S| follows from a core lemma
 "if no configuration NC1..NC5 is cheap in S then every A(S, v) <= 3". NC5 is the new 3-vertex rule found from the
 11-vertex graph J (delete a, b, w at cost 4 + 4 + 1). Clean axioms. With the core lemma for P7-free graphs this would
