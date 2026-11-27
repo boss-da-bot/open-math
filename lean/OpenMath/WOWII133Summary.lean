@@ -1,0 +1,65 @@
+import OpenMath.P7Count
+
+/-!
+# WOWII 133: combined ranges
+
+* `conjecture133_of_radius_add_l_le_six`: every connected graph with `rad(G) + l(G) ≤ 6`.
+* `conjecture133_triangleFree_of_radius_add_l_le_seven`: every connected triangle-free graph with
+  `rad(G) + l(G) ≤ 7`.
+(Together with `WOWII133.conjecture133_of_l_le_radius_sub_one`, `WOWII133L3` and `WOWII133L4`.)
+-/
+
+namespace OpenMath.WOWII133Summary
+
+open SimpleGraph OpenMath.P5Free
+
+variable {α : Type*} [Fintype α] [DecidableEq α]
+
+/-- **WOWII 133 holds for every connected graph with `rad(G) + l(G) ≤ 6`.** -/
+theorem conjecture133_of_radius_add_l_le_six [Nontrivial α] (G : SimpleGraph α)
+    [DecidableRel G.Adj] (h : G.Connected) (hl : (G.radius.toNat : ℝ) + l G ≤ 6) :
+    let rad := G.radius.toNat
+    let hasC4 := ∃ a b c d : α, a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧
+      G.Adj a b ∧ G.Adj b c ∧ G.Adj c d ∧ G.Adj d a
+    let cC4 : ℕ := if hasC4 then 0 else 1
+    (rad : ℝ) + l G ^ cC4 ≤ (path G : ℝ) := by
+  intro rad hasC4 cC4
+  by_cases hl3 : l G ≤ 3
+  · exact OpenMath.WOWII133L3.conjecture133_of_l_le_three G h hl3
+  push Not at hl3
+  by_cases hC : hasC4
+  · exact OpenMath.WOWII133.conjecture133_of_hasC4 G h hC
+  have hc : cC4 = 1 := if_neg hC
+  rw [hc, pow_one]
+  have h6 := OpenMath.P6Count.six_le_path_of_three_lt_l hC hl3
+  have h6' : (6 : ℝ) ≤ path G := by exact_mod_cast h6
+  have : (rad : ℝ) = (G.radius.toNat : ℝ) := rfl
+  linarith
+
+/-- **WOWII 133 holds for every connected triangle-free graph with `rad(G) + l(G) ≤ 7`.** -/
+theorem conjecture133_triangleFree_of_radius_add_l_le_seven [Nontrivial α] (G : SimpleGraph α)
+    [DecidableRel G.Adj] (h : G.Connected)
+    (hT : ∀ {a b c : α}, G.Adj a b → G.Adj a c → G.Adj b c → False)
+    (hl : (G.radius.toNat : ℝ) + l G ≤ 7) :
+    let rad := G.radius.toNat
+    let hasC4 := ∃ a b c d : α, a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧
+      G.Adj a b ∧ G.Adj b c ∧ G.Adj c d ∧ G.Adj d a
+    let cC4 : ℕ := if hasC4 then 0 else 1
+    (rad : ℝ) + l G ^ cC4 ≤ (path G : ℝ) := by
+  intro rad hasC4 cC4
+  by_cases hl3 : l G ≤ 3
+  · exact OpenMath.WOWII133L3.conjecture133_of_l_le_three G h hl3
+  push Not at hl3
+  by_cases hC : hasC4
+  · exact OpenMath.WOWII133.conjecture133_of_hasC4 G h hC
+  have hc : cC4 = 1 := if_neg hC
+  rw [hc, pow_one]
+  have h7 := OpenMath.P7Count.seven_le_path hC hT hl3
+  have h7' : (7 : ℝ) ≤ path G := by exact_mod_cast h7
+  have : (rad : ℝ) = (G.radius.toNat : ℝ) := rfl
+  linarith
+
+end OpenMath.WOWII133Summary
+
+#print axioms OpenMath.WOWII133Summary.conjecture133_of_radius_add_l_le_six
+#print axioms OpenMath.WOWII133Summary.conjecture133_triangleFree_of_radius_add_l_le_seven
