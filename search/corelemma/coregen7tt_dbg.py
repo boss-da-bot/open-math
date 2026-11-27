@@ -109,6 +109,7 @@ nodes=[0]
 class Fail(Exception): pass
 def explore(st,ind):
     nodes[0]+=1
+    if nodes[0]%2000==0: print('nodes',nodes[0],'n',st.n,file=sys.stderr,flush=True)
     w=find_bad(st)
     if w: leaf(st,w,ind); return
     unknown=[(u,v) for u in range(st.n) for v in range(u+1,st.n) if (u,v) not in st.k]

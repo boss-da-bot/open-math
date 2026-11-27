@@ -291,3 +291,10 @@ These are elementary; the open part is lambda_max >= 4 with large average eccent
   follows from the same two observations (VibeMathed, Aug 2026). So our WOWII 72 results are only correct special
   cases of a statement that fails in general (the counterexamples have lambda_max = 4 and ecc_avg > 2 lambda_max/3 + 1,
   consistent with our hypotheses). Not new mathematics; kept as machine-checked boundary cases.
+
+## Girth >= 5 search for WOWII 133 (`search/run_tf.sh`, logs `search/tf133_*.log`)
+Connected triangle-free C4-free graphs with 2e > 3n (needed for l > 3), via `geng -ctf`:
+- n = 16: 155,159 graphs, rad 2 and 3 only, no counterexample.
+- n = 17: 9,740,930 graphs, no counterexample. First rad-4 examples with l > 3 appear (l = 52/17); their longest
+  induced path is 10 to 12, far above the needed 8.
+- n = 18, 19 running.
