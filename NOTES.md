@@ -320,3 +320,8 @@ the core lemma holds for all graphs up to 16 vertices, but the generated case an
   (sha256 of body 0e6e878c...8759, stored as search/corelemma/core7t_A4.body.gz). Split by splitdag.py into 73 modules
   (P7TC_k, imports only the chunks they use) + P7TCore; lake build started 05:35 CET. The n=17 C4-free search (t133) is
   paused with SIGSTOP to free cores. Not yet a Lean result until the build is clean.
+- 05:55 CET: lake build of 73 x 12k-line modules hit the OOM killer (each lean process grows past 4 GB). Re-split into
+  169 modules of <= 5000 lines (biggest single lemmas 18-23k lines) and compile with search/corelemma/buildchunks.py,
+  a memory-weighted scheduler (budget 3.5, weight max(1, lines/5000)) that writes .olean files directly via
+  `lake env lean -o`. A 5000-line module takes ~2 min and ~4-5 GB; full build estimate ~3 h (finishing after 07:30).
+  Progress log: /tmp/p7tc_sched.log, per-module logs /tmp/p7tc_logs. t133 n=17 search resumed (SIGCONT).
