@@ -151,12 +151,47 @@ not checked it.
   connected graph with l(G) <= 3.
 - **`OpenMath.WOWII133L3.conjecture133_floor_of_l_lt_four`**: the floor form holds for every connected graph
   with l(G) < 4. This machine-checks the floor(l) = 3 case that Chen's preprint claims on paper.
-- Still open: l(G) > 3 (C4-free; then rad >= 3 is needed for a counterexample, since rad <= 2 would need
-  an induced P6 from l > 3, which is not proved yet).
+- Still open after this step: l(G) > 3, C4-free.
+
+### New lemma: C4-free + induced-P6-free implies l(G) <= 3 (`P6Core.lean`, `P6Count.lean`)
+- **`OpenMath.P6Count.l_le_three`**: if G has no C4 subgraph and no induced P6, then
+  sum_v alpha(G[N(v)]) <= 3|V|. The Petersen graph (l = 3, longest induced path 5) shows it is tight.
+- Proof: strong induction on a vertex set S, as in P5Free. A vertex s of S is *cheap* if deleting it lowers
+  the sum by at most 3:
+  - s has at most one S-neighbour (cost <= 2), or
+  - s is in a triangle s a b and has at most one more S-neighbour (cost <= 3; a and b lose nothing,
+    by the swap lemma), or
+  - s is in two triangles and has no other S-neighbour (cost <= 2).
+- If no vertex is cheap, two generated case analyses finish the job (`search/corelemma/coregen.py`,
+  output checked by Lean):
+  - `core_tri` (720 search nodes, about 1300 lines): G[S] has no triangle.
+  - `core_A4` (64 nodes): no vertex of S has 4 pairwise non-adjacent S-neighbours, so every A <= 3.
+  The explorer only adds a vertex when a "not cheap" hypothesis forces a new neighbour, and splits on
+  adjacencies. Every leaf is a C4, an induced P6, or (in `core_A4`) a triangle.
+- Data that guided it (`search/core.c`, `search/core2.c`): among connected C4-free P6-free graphs with
+  n <= 15, the only ones without a cheap vertex are induced subgraphs of the Petersen graph.
+- Corollary `six_le_path_of_three_lt_l`: C4-free and l(G) > 3 imply path(G) >= 6.
+
+### WOWII 133 for l(G) <= 4 outside radius 3 and 4 (`WOWII133L4.lean`)
+- **`OpenMath.WOWII133L4.conjecture133_of_l_le_four`**: the upstream real-valued statement holds for every
+  connected graph with l(G) <= 4 and rad(G) not in {3, 4}.
+  - rad <= 2 uses `six_le_path_of_three_lt_l`, rad >= 5 uses Chung (2 rad - 1 >= rad + 4).
+- **`OpenMath.WOWII133L4.conjecture133_floor_of_l_lt_five`**: the floor form, l(G) < 5, same radius condition.
+- Still open for l in (3, 4]: rad = 3 needs an induced P7, rad = 4 needs an induced P8.
+  - Data: for C4-free graphs, no l > 3 with path <= 7 was found (all C4-free graphs n <= 13; C4-free
+    with e >= 3n/2 + 1 for n = 14, 15).
+  - rad 4 with path 7 is rare: C8 and C6 with a pendant at every vertex (n <= 12), both l = 2.
+  - C4-free P7-free graphs have more "core" graphs (`search/core7.c`, `core7b.c`), including one on 11
+    vertices with a vertex of A = 4, so the same method needs a stronger reduction there.
 
 ### Exhaustive search, n = 10 (and n = 11 running)
 `search/wow.c` (C, checked against `search/check.py` on all n = 6 graphs) checks 40, 61, 133, 189 and 199
 on every connected graph. n = 10: 11,716,571 graphs, no counterexample to any of them.
+
+### WOWII 133, C4-free search for n = 14, 15 (16, 17 running)
+Only C4-free graphs with l > 3 are left, and l > 3 needs average degree > 3, so `search/run133.sh` checks
+all connected C4-free graphs with e >= floor(3n/2) + 1 (`nauty-geng -cf`, `search/t133.c`).
+n = 14: 607,356 graphs; n = 15: 21,417,369 graphs. No counterexample. The logs also give max l per (rad, path).
 
 ## Axioms
 See `lean/axioms_output.txt`.
