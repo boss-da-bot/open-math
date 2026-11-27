@@ -284,3 +284,10 @@ Conjecture: tree(G) >= ceil(ecc_avg(G) + lambda_max / 3), lambda(v) = independen
   already in formal-conjectures as `indepNeighborsCard_add_one_le_largestInducedTreeSize`).
 - `conjecture72_of_maxL_le_three_or_avg_le`: the disjunction. All clean axioms.
 These are elementary; the open part is lambda_max >= 4 with large average eccentricity.
+- **Caveat found after writing this (literature check, 03:00 CET):** the formal-conjectures reading of WOWII 72
+  (L/3 inside the ceiling, as pinned upstream) is reported FALSE: J. J. Gebendorfer (manuscript, 28 Oct 2026) gives a
+  31-vertex counterexample, and an AI-assisted project reported a 19-vertex one on 26 Nov 2026 (tree = 5,
+  bound ceil(70/19 + 4/3) = 6; lambda_max = 4), per aiproofwatch.com. The weaker reading ceil((A + L)/3) <= tree
+  follows from the same two observations (VibeMathed, Aug 2026). So our WOWII 72 results are only correct special
+  cases of a statement that fails in general (the counterexamples have lambda_max = 4 and ecc_avg > 2 lambda_max/3 + 1,
+  consistent with our hypotheses). Not new mathematics; kept as machine-checked boundary cases.
