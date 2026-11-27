@@ -243,3 +243,8 @@ n = 14: 607,356 graphs; n = 15: 21,417,369 graphs; n = 16: 311,858,283 graphs. N
 
 ## Axioms
 See `lean/axioms_output.txt`.
+
+## Umbrella theorem (02:30 CET)
+`OpenMath.WOWII133Summary.conjecture133_proved_cases`: one statement combining every proven region
+(hasC4, l<=3, l<=4 with rad not in {3,4}, rad+l<=6, l<=rad-1, triangle-free with rad+l<=7 or l<=4 with rad!=4).
+Clean axioms. lean/axioms_output.txt refreshed from a full verify.sh run (0 errors, 0 sorry).

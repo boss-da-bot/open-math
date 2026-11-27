@@ -59,7 +59,36 @@ theorem conjecture133_triangleFree_of_radius_add_l_le_seven [Nontrivial α] (G :
   have : (rad : ℝ) = (G.radius.toNat : ℝ) := rfl
   linarith
 
+/-- **Everything proved here about WOWII 133 (upstream real-valued form), in one statement.**
+The conjecture holds for a connected graph `G` if `G` contains a `C4`, or `l ≤ 3`, or `l ≤ 4` with
+`rad ∉ {3, 4}`, or `rad + l ≤ 6`, or `l ≤ rad - 1`, or `G` is triangle-free with `rad + l ≤ 7` or
+with `l ≤ 4` and `rad ≠ 4`. -/
+theorem conjecture133_proved_cases [Nontrivial α] (G : SimpleGraph α) [DecidableRel G.Adj]
+    (h : G.Connected)
+    (hcase : (∃ a b c d : α, a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧
+        G.Adj a b ∧ G.Adj b c ∧ G.Adj c d ∧ G.Adj d a) ∨
+      l G ≤ 3 ∨
+      (l G ≤ 4 ∧ G.radius.toNat ≠ 3 ∧ G.radius.toNat ≠ 4) ∨
+      (G.radius.toNat : ℝ) + l G ≤ 6 ∨
+      l G ≤ (G.radius.toNat : ℝ) - 1 ∨
+      ((∀ {a b c : α}, G.Adj a b → G.Adj a c → G.Adj b c → False) ∧
+        ((G.radius.toNat : ℝ) + l G ≤ 7 ∨ (l G ≤ 4 ∧ G.radius.toNat ≠ 4)))) :
+    let rad := G.radius.toNat
+    let hasC4 := ∃ a b c d : α, a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧
+      G.Adj a b ∧ G.Adj b c ∧ G.Adj c d ∧ G.Adj d a
+    let cC4 : ℕ := if hasC4 then 0 else 1
+    (rad : ℝ) + l G ^ cC4 ≤ (path G : ℝ) := by
+  rcases hcase with hC | hl | ⟨hl, h3, h4⟩ | hl | hl | ⟨hT, hl | ⟨hl, h4⟩⟩
+  · exact OpenMath.WOWII133.conjecture133_of_hasC4 G h hC
+  · exact OpenMath.WOWII133L3.conjecture133_of_l_le_three G h hl
+  · exact OpenMath.WOWII133L4.conjecture133_of_l_le_four G h hl h3 h4
+  · exact conjecture133_of_radius_add_l_le_six G h hl
+  · exact OpenMath.WOWII133.conjecture133_of_l_le_radius_sub_one G h hl
+  · exact conjecture133_triangleFree_of_radius_add_l_le_seven G h hT hl
+  · exact OpenMath.P7Count.conjecture133_triangleFree_of_l_le_four G h hT hl h4
+
 end OpenMath.WOWII133Summary
 
 #print axioms OpenMath.WOWII133Summary.conjecture133_of_radius_add_l_le_six
 #print axioms OpenMath.WOWII133Summary.conjecture133_triangleFree_of_radius_add_l_le_seven
+#print axioms OpenMath.WOWII133Summary.conjecture133_proved_cases

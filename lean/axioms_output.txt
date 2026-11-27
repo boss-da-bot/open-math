@@ -24,3 +24,16 @@
 'OpenMath.P6Count.six_le_path_of_three_lt_l' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OpenMath.WOWII133L4.conjecture133_of_l_le_four' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OpenMath.WOWII133L4.conjecture133_floor_of_l_lt_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMath.P7Core.core7_A4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMath.P7Count.l_le_three_of_P7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMath.P7Count.conjecture133_triangleFree_of_l_le_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMath.P7Count.conjecture133_floor_triangleFree_of_l_lt_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OpenMath.WOWII133Summary.conjecture133_of_radius_add_l_le_six' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OpenMath.WOWII133Summary.conjecture133_triangleFree_of_radius_add_l_le_seven' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OpenMath.WOWII133Summary.conjecture133_proved_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
