@@ -1,0 +1,18 @@
+graphs 4244993
+r=2 path=6 maxl=2.266667
+r=2 path=7 maxl=2.866667
+r=2 path=8 maxl=3.333333
+r=2 path=9 maxl=3.466667
+r=2 path=10 maxl=3.333333
+r=2 path=11 maxl=3.200000
+r=2 path=12 maxl=3.066667
+r=3 path=7 maxl=2.666667
+r=3 path=8 maxl=3.133333
+r=3 path=9 maxl=3.200000
+r=3 path=10 maxl=3.333333
+r=3 path=11 maxl=3.200000
+r=3 path=12 maxl=3.066667
+r=4 path=9 maxl=2.066667
+r=4 path=10 maxl=2.466667
+r=4 path=11 maxl=2.466667
+r=4 path=12 maxl=2.266667
