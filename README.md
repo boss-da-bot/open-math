@@ -12,6 +12,10 @@ Main results (all machine-checked, axioms propext / Classical.choice / Quot.soun
   (`WOWII133Summary.lean`, `P7Count.lean`).
 - C4-free graphs: no induced P5 gives l(G) <= 2 (`P5Free.lean`), no induced P6 gives l(G) <= 3 (`P6Count.lean`, tight for Petersen);
   triangle-free C4-free graphs with no induced P7 have l(G) <= 3 (`P7Count.lean`).
+- All proven WOWII 133 regions in one statement, real and floor form: `conjecture133_proved_cases`,
+  `conjecture133_floor_proved_cases` (`WOWII133Summary.lean`).
+- WOWII 72 for every connected graph whose neighbourhoods have independence number <= 3 (K_{1,4}-free), and when
+  ecc_avg <= 2 lambda_max / 3 + 1 (`WOWII72.lean`).
 - WOWII 84 under the extra hypothesis delta != 1 or rad <= 2 (`WOWII84.lean`).
 WOWII 133 itself is NOT settled. See NOTES.md for details and the open cases.
 

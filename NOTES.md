@@ -274,3 +274,13 @@ Clean axioms. lean/axioms_output.txt refreshed from a full verify.sh run (0 erro
 `OpenMath.WOWII133Summary.conjecture133_floor_proved_cases` (plus helper `floor_of_real`: the real form implies the
 floor form). Regions: hasC4, l < 4, l < 5 with rad not in {3,4}, rad + l <= 6, l <= rad - 1, triangle-free with
 rad + l <= 7 or l < 5 with rad != 4. Clean axioms.
+
+## WOWII 72 (open): easy partial results (`WOWII72.lean`, 03:10 CET)
+Conjecture: tree(G) >= ceil(ecc_avg(G) + lambda_max / 3), lambda(v) = independence number of N(v).
+- `averageEccentricity_le_tree_sub_one`: ecc_avg <= tree - 1 (shortest path to a farthest vertex is an induced tree).
+- **`conjecture72_of_maxL_le_three`**: WOWII 72 holds for every connected graph with lambda_max <= 3, i.e. every
+  connected K_{1,4}-free graph (claw-free graphs included).
+- `conjecture72_of_avg_le`: holds when ecc_avg <= 2 lambda_max / 3 + 1 (star bound tree >= lambda_max + 1, which is
+  already in formal-conjectures as `indepNeighborsCard_add_one_le_largestInducedTreeSize`).
+- `conjecture72_of_maxL_le_three_or_avg_le`: the disjunction. All clean axioms.
+These are elementary; the open part is lambda_max >= 4 with large average eccentricity.
