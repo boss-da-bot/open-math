@@ -1,0 +1,1633 @@
+nodes 2000 n 12
+nodes 4000 n 25
+nodes 6000 n 26
+nodes 8000 n 26
+DEPTH [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (0, 6), (0, 7), (0, 8), (1, 5), (1, 9), (1, 18), (1, 19), (2, 6), (2, 27), (2, 28), (3, 7), (3, 29), (3, 30), (4, 8), (4, 31), (4, 32), (5, 11), (5, 12), (6, 33), (6, 34), (7, 35), (9, 10), (9, 13), (9, 18), (9, 20), (9, 21), (10, 13), (10, 14), (10, 15), (11, 12), (13, 16), (13, 17), (18, 26), (20, 21), (20, 22), (20, 23), (21, 24), (21, 25)] demand 7 h2
+Traceback (most recent call last):
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 275, in <module>
+    explore(st,1)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 231, in explore
+    explore(s2,ind); return
+    ^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 138, in explore
+    explore(ns,1)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 231, in explore
+    explore(s2,ind); return
+    ^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 231, in explore
+    explore(s2,ind); return
+    ^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 231, in explore
+    explore(s2,ind); return
+    ^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 241, in explore
+    explore(sa,ind+1); merge(i0)
+    ^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 231, in explore
+    explore(s2,ind); return
+    ^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 243, in explore
+    explore(sb,ind+1); merge(i1)
+    ^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 243, in explore
+    explore(sb,ind+1); merge(i1)
+    ^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 243, in explore
+    explore(sb,ind+1); merge(i1)
+    ^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 231, in explore
+    explore(s2,ind); return
+    ^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 243, in explore
+    explore(sb,ind+1); merge(i1)
+    ^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 243, in explore
+    explore(sb,ind+1); merge(i1)
+    ^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 243, in explore
+    explore(sb,ind+1); merge(i1)
+    ^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 231, in explore
+    explore(s2,ind); return
+    ^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 138, in explore
+    explore(ns,1)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 243, in explore
+    explore(sb,ind+1); merge(i1)
+    ^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 243, in explore
+    explore(sb,ind+1); merge(i1)
+    ^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 243, in explore
+    explore(sb,ind+1); merge(i1)
+    ^^^^^^^^^^^^^^^^^
+  [Previous line repeated 1 more time]
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 231, in explore
+    explore(s2,ind); return
+    ^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 243, in explore
+    explore(sb,ind+1); merge(i1)
+    ^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 243, in explore
+    explore(sb,ind+1); merge(i1)
+    ^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 243, in explore
+    explore(sb,ind+1); merge(i1)
+    ^^^^^^^^^^^^^^^^^
+  [Previous line repeated 2 more times]
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 231, in explore
+    explore(s2,ind); return
+    ^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 243, in explore
+    explore(sb,ind+1); merge(i1)
+    ^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 243, in explore
+    explore(sb,ind+1); merge(i1)
+    ^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 243, in explore
+    explore(sb,ind+1); merge(i1)
+    ^^^^^^^^^^^^^^^^^
+  [Previous line repeated 1 more time]
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 241, in explore
+    explore(sa,ind+1); merge(i0)
+    ^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 231, in explore
+    explore(s2,ind); return
+    ^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 231, in explore
+    explore(s2,ind); return
+    ^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 231, in explore
+    explore(s2,ind); return
+    ^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 231, in explore
+    explore(s2,ind); return
+    ^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 138, in explore
+    explore(ns,1)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 243, in explore
+    explore(sb,ind+1); merge(i1)
+    ^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 243, in explore
+    explore(sb,ind+1); merge(i1)
+    ^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 243, in explore
+    explore(sb,ind+1); merge(i1)
+    ^^^^^^^^^^^^^^^^^
+  [Previous line repeated 13 more times]
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 231, in explore
+    explore(s2,ind); return
+    ^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 241, in explore
+    explore(sa,ind+1); merge(i0)
+    ^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 231, in explore
+    explore(s2,ind); return
+    ^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 231, in explore
+    explore(s2,ind); return
+    ^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 243, in explore
+    explore(sb,ind+1); merge(i1)
+    ^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 231, in explore
+    explore(s2,ind); return
+    ^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 243, in explore
+    explore(sb,ind+1); merge(i1)
+    ^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 243, in explore
+    explore(sb,ind+1); merge(i1)
+    ^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 243, in explore
+    explore(sb,ind+1); merge(i1)
+    ^^^^^^^^^^^^^^^^^
+  [Previous line repeated 1 more time]
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 241, in explore
+    explore(sa,ind+1); merge(i0)
+    ^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 231, in explore
+    explore(s2,ind); return
+    ^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 231, in explore
+    explore(s2,ind); return
+    ^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 138, in explore
+    explore(ns,1)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 231, in explore
+    explore(s2,ind); return
+    ^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 231, in explore
+    explore(s2,ind); return
+    ^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 243, in explore
+    explore(sb,ind+1); merge(i1)
+    ^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 243, in explore
+    explore(sb,ind+1); merge(i1)
+    ^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 243, in explore
+    explore(sb,ind+1); merge(i1)
+    ^^^^^^^^^^^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 231, in explore
+    explore(s2,ind); return
+    ^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 243, in explore
+    explore(sb,ind+1); merge(i1)
+    ^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 254, in emit_branch
+    emit(ind,'·'); i0=len(out)-1; explore(st_rest,ind+1); merge(i0)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 254, in emit_branch
+    emit(ind,'·'); i0=len(out)-1; explore(st_rest,ind+1); merge(i0)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 254, in emit_branch
+    emit(ind,'·'); i0=len(out)-1; explore(st_rest,ind+1); merge(i0)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 254, in emit_branch
+    emit(ind,'·'); i0=len(out)-1; explore(st_rest,ind+1); merge(i0)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 231, in explore
+    explore(s2,ind); return
+    ^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 231, in explore
+    explore(s2,ind); return
+    ^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 231, in explore
+    explore(s2,ind); return
+    ^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 138, in explore
+    explore(ns,1)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 231, in explore
+    explore(s2,ind); return
+    ^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 231, in explore
+    explore(s2,ind); return
+    ^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 231, in explore
+    explore(s2,ind); return
+    ^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 243, in explore
+    explore(sb,ind+1); merge(i1)
+    ^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 243, in explore
+    explore(sb,ind+1); merge(i1)
+    ^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 243, in explore
+    explore(sb,ind+1); merge(i1)
+    ^^^^^^^^^^^^^^^^^
+  [Previous line repeated 1 more time]
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 231, in explore
+    explore(s2,ind); return
+    ^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 231, in explore
+    explore(s2,ind); return
+    ^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 243, in explore
+    explore(sb,ind+1); merge(i1)
+    ^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 243, in explore
+    explore(sb,ind+1); merge(i1)
+    ^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 243, in explore
+    explore(sb,ind+1); merge(i1)
+    ^^^^^^^^^^^^^^^^^
+  [Previous line repeated 1 more time]
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 231, in explore
+    explore(s2,ind); return
+    ^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 138, in explore
+    explore(ns,1)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 155, in explore
+    emit_branch(None, ind, leafbranch=val, st_leaf=leafst, st_rest=rest)
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 252, in emit_branch
+    emit(ind,'·'); i1=len(out)-1; explore(st_rest,ind+1); merge(i1)
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/open-math/search/corelemma/coregen7t_fast.py", line 168, in explore
+    print('DEPTH', [(u,v) for (u,v),val in st.k.items() if val], 'demand', w, d[0], file=sys.stderr); raise Fail('depth')
+                                                                                                      ^^^^^^^^^^^^^^^^^^^
+Fail: depth

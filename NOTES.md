@@ -313,3 +313,4 @@ the core lemma holds for all graphs up to 16 vertices, but the generated case an
   a Knuth random-probe estimate puts its tree at roughly 1e5 to 3e5 nodes (`probe_*.err`).
 - 04:15 CET: bitmask `find_bad` plus PyPy (`coregen7t_fast.py`) is about 17x faster on shallow nodes; the run passed
   112k nodes but its deepest branches now reach 40 explored vertices, where each node is slow.
+- 04:26 CET: fast run at 236k nodes, no depth failure yet (MAXV 60).
