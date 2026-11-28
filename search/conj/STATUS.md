@@ -702,7 +702,7 @@ Annealing (sa2.py) at n = 24 did not find l > 4 at rad 2 (small n caps l); the c
 
 PROVEN this chunk: nothing new in Lean (no solid sub-step found that widens coverage beyond what is committed).
 
-## 2026-11-28 23:15 CET: radius-2 structure (overnight, no Gemini)
+## 2026-11-28 23:03 CET: radius-2 structure (overnight, no Gemini)
 
 STRUCTURE (paper, C4-free, centre c with ecc 2; N1 = N(c), N2 = the rest, e2 = edges inside N2):
 - every y in N2 has exactly one neighbour (its parent) in N1; N1 induces a matching; children of one parent
@@ -712,7 +712,7 @@ STRUCTURE (paper, C4-free, centre c with ecc 2; N1 = N(c), N2 = the rest, e2 = e
   Checked on every rad-2 C4-free graph n = 10, 12, 13, 14 (search/rad2/r2c.c): min of 2 + 2e2/n - l over the
   best centre is 0.143 (n = 14), never negative.
 - Hence 133 at rad 2 would follow from path >= 4 + 2 e2 / n, but that is FALSE in general
-  (min path - 4 - 2e2/n = -0.46 at n = 13 with the best centre), so the reduction loses a bit.
+  (min path - 4 - 2e2/n = -0.429 at n = 14 with the best centre, -0.714 with the worst; 665531 graphs), so the reduction loses a bit.
 - The induced subgraph on N2 is an arbitrary C4-free graph apart from the parent constraints, and an induced path
   of G[N2] extends by at most 2 (parent, then c). So rad 2 reduces again to an average-degree bound
   (path(G[N2]) about avgdeg(G[N2]) * |N2| / n + 2) and hits the same factor-2 wall as before: the core bound
