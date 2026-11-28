@@ -69,3 +69,30 @@ Nothing new refuted. Earlier dead ends still stand (gemini/SUMMARY.md).
   Quot.sound. WOWII133Summary got conjecture133_minDeg3_noTriVertex_of_l_le_four, the floor version, and
   new umbrella disjuncts.
 - n = 17 update: 4 of 6 parts done, 10,047,807,138 graphs, 0 violations; parts 1/6 and 5/6 still running.
+
+## All-triangle case, multi-centre game (started 12:20 CET)
+search/allTri/gameK.py: centres q0, q4, q2 and r (dist(q2, r) = 4), every vertex labelled with its 4 distances.
+Rules: degree >= 3, parents, all distances <= 4 (dist-5 lemma), L2 at every distance-4 pair (EndTriP8), every
+vertex in a triangle (EndTriP8 corollary + rad >= 4). FIRST RESULT: all 25 initial label patterns are won at
+depth 4 (841k nodes, 19 s). If confirmed, C4-free + min degree >= 3 + rad >= 4 => induced P8 (case (A) for
+min degree >= 3). Cross-check and Lean certificate pending.
+- n = 17 FINISHED: all 6 parts, 17,992,683,043 connected C4-free graphs, 0 violations of (D), (D_r), (S), (W).
+- All-triangle game update (12:35): the triangle rules are not even needed. With only degree >= 3, parent
+  moves and all distances <= 4, gameK.py (NO_H3=1 NO_H4=1) wins all 25 initial states at depth 4. The independent
+  brute-force checker search/allTri/check2.py (own C4 test, own label enumeration, no shared code) is
+  confirming state by state (running, check2_d4.txt). Greedy strategy tree: 7,433 reveals, 39,388 P8 leaves,
+  too large for a direct Lean certificate; working on a smaller strategy.
+- Greedy smaller strategy (search/allTri/greedy.py): 883 reveals, 2,487 P8 leaves at depth 4. Plan: Lean
+  certificate split into one lemma per initial label state (25), labels as `G.dist c v = k` facts.
+
+## 2026-11-28 13:20 CET: radius-4, min degree 3 Lean certificate (building)
+- Box rebooted once at about 12:45 CET (a 4-way parallel build of 13 MB files ran out of memory); some
+  files were lost and recreated. Lesson: one Lean file per <= 300 KB, at most 3 builds at once.
+- lean/OpenMath/RadFourBase.lean (exists_parent, lip, pos, tri): builds.
+- search/allTri/gen_rad4.py: one lemma per strategy node (memoised), gen_split.py: chains of files
+  RadFourC{idx}P{p}.lean (<= 300 KB) + RadFourC{idx}.lean (theorem case_{idx}), 25 cases.
+- search/allTri/gen_main.py + main_tail.lean: RadFourP8.lean with eight_le_path_of_labels (dispatcher),
+  eight_le_path_of_rad4, conjecture133_rad4_minDeg3. Dispatcher compiles against stubbed cases.
+- Builds run in background: search/allTri/lean/build_chain.sh via xargs -P 3, log build_status.txt.
+  Cases 0 and 1 built OK (no errors).
+- n = 17 parts 1 and 5: finished earlier (see above), 0 violations; total 17,992,683,043 graphs.
