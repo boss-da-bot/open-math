@@ -125,3 +125,30 @@ min degree >= 3). Cross-check and Lean certificate pending.
   lemmas are only sketched (Lemma 1: two heavy vertices at distance 3 give P8) and not checked. Next step:
   test those lemmas by computer, then make them reveal-game lemmas.
 - Gemini total: $14.3820 conservative ($5.62 left).
+
+## 2026-11-28 13:50 CET: discharging lemmas tested on all rad >= 4, P8-free, C4-free graphs (exploration)
+- chk4.c (= chk3.c that prints every graph of the class with ALL=1). Class sizes (connected, C4-free,
+  rad >= 4, no induced P8): n = 8: 1 (C8), 9..11: 0, 12: 1, 13: 3, 14: 20, 15: 93, 16: 380
+  (n = 16: all 1,201,732,437 C4-free connected graphs scanned, 6 parts, a few minutes each).
+- Conjecture (R) l <= 2 still holds through n = 16 (max l = 2.000; C8 and others attain 2).
+- search/conj/lemtest.py on all 497 graphs with 12 <= n <= 16: after Rule 1 of r9_g5 (leaves take 2 from their
+  neighbour, degree-2 vertices in a triangle take 1 from each neighbour) NO vertex has positive charge
+  (max ch1 = 0). So Gemini's Lemmas 1 to 3 hold, but only because they are vacuous: Rule 2 is never needed.
+- Stronger local statement found, true for every graph in the data: for every vertex v, the neighbours u of
+  v with a(u) >= 2 contain at most 2 pairwise non-adjacent ones. Call (K_m): "C4-free, rad >= 4, no induced
+  P8 => no vertex has m pairwise non-adjacent neighbours with a >= 2". Data: (K_3) holds for n <= 16.
+- (K_4) implies l <= 3 for the class, which closes the last l <= 4 gap: with I a maximum independent set of
+  N(v), a(v) <= alpha(N_{a>=2}(v)) + L(v) + P(v) (L = leaf neighbours, P = pendant-triangle neighbours), so
+  ch1(v) = a(v) - 3 - 2L(v) - P(v) <= 0 for a(v) >= 2, ch1 = 0 for a = 1, and sum ch1 = sum (a - 3) <= 0.
+- (K_4) is not local in v alone: the spider with legs 2, 2, 2, 2, 4 is C4-free, P8-free, ecc(v) = 4, and v has
+  4 such neighbours (but rad = 3). So the case analysis must use rad >= 4 at a second vertex.
+- search/lowdeg/gameH.py (centres v, x) cannot win for that reason. search/lowdeg/gameH4.py (centres v, x,
+  p = neighbour of v towards x, y = far vertex from p) has 69,235 initial label states; Python is too slow
+  (random sample of 100: 86 unsolved at depth 3). Needs a C port and probably more centres. Not done.
+- No Gemini spend this chunk (total $14.38 conservative, $5.62 left).
+- 13:48 CET: gameH4 random sample of 100 initial states (NU = 4): all solved by depth 6 (2.67M nodes).
+  Full run started in background: 6 shards (SHARD=i/6, NU=4, max depth 7), logs search/lowdeg/shard_nu4_*.log.
+  If all 69,235 states close, (K_4) is computer-proved (pending an independent check), which with the
+  discharging count above gives l <= 3 for the class, i.e. the last l <= 4 gap. Nothing in Lean yet.
+- Gemini r10_g6 ($0.2111, low thinking, asked for a hand proof of (K_4)): all 14,000 output tokens went into
+  thinking, empty answer. Total now $14.5931 conservative ($5.41 left); this chunk $0.2111.
