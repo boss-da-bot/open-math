@@ -1,0 +1,24 @@
+rad 1 graphs 7: [path-rad-avgdeg] -0.769 [path-rad-minDegAboveAvg] -10.000 [path-rad-ceil(avgdeg)] -1.000
+   ex path-rad-avgdeg L??CA?_C?O?_~~
+   ex path-rad-minDegAboveAvg L???????????~~
+   ex path-rad-ceil(avgdeg) L???????C?G?~~
+rad 2 graphs 112184: [path-rad-avgdeg] -0.769 [path-rad-minDegAboveAvg] -9.000 [path-rad-ceil(avgdeg)] -1.000
+   ex path-rad-avgdeg L??CA?_C?OOo^^
+   ex path-rad-minDegAboveAvg L??????_A?C?~}
+   ex path-rad-ceil(avgdeg) L???????C?K?v~
+rad 3 graphs 774904: [path-rad-avgdeg] 0.077 [path-rad-minDegAboveAvg] -6.000 [path-rad-ceil(avgdeg)] 0.000
+   ex path-rad-avgdeg L???C@_EAHEEbu
+   ex path-rad-minDegAboveAvg L??????_B?I?n{
+   ex path-rad-ceil(avgdeg) L???????F?R?T}
+rad 4 graphs 43948: [path-rad-avgdeg] 0.846 [path-rad-minDegAboveAvg] -3.000 [path-rad-ceil(avgdeg)] 0.000
+   ex path-rad-avgdeg L???C@?KCOw_Wc
+   ex path-rad-minDegAboveAvg L????A?WA_D?fw
+   ex path-rad-ceil(avgdeg) L???C@?KCOw_Wc
+rad 5 graphs 1202: [path-rad-avgdeg] 2.538 [path-rad-minDegAboveAvg] 0.000 [path-rad-ceil(avgdeg)] 2.000
+   ex path-rad-avgdeg L??CE?oB@PIO`O
+   ex path-rad-minDegAboveAvg L???C@_S@OA_bo
+   ex path-rad-ceil(avgdeg) L???CB?W@_B?bo
+rad 6 graphs 15: [path-rad-avgdeg] 3.846 [path-rad-minDegAboveAvg] 3.000 [path-rad-ceil(avgdeg)] 3.000
+   ex path-rad-avgdeg L??CE@_K?o@_`_
+   ex path-rad-minDegAboveAvg L??CE@_K?o@_`_
+   ex path-rad-ceil(avgdeg) L??CE@_K?o@_`_

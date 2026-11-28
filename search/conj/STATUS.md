@@ -665,3 +665,39 @@ PROVEN (Lean, `GreedyPath.lean`, standard axioms, no sorry):
 REMAINING: (K) at rad 3, i.e. path >= avgdeg + 3, or 133's own path >= l + 3; both need a genuinely
 average-sensitive argument. The rad 2 case (path >= l + 2) is covered only when l <= max(4, delta, core,
 floor(avgdeg/2) + 1).
+
+## 2026-11-28 23:00 CET: (K) attempts and the radius-2 uncovered family (overnight, no Gemini)
+
+(K) rad >= 3 implies path >= rad + avgdeg: NOT proven. Data (search/lrad/lrad2.c, all connected C4-free
+graphs n = 12, 13, 14; logs lrad2_n*.log), min over graphs per radius:
+- path - rad - avgdeg: rad 3: 0.000 (n = 12, 14), rad 4: >= 0.71, rad 5: >= 2.43, rad 6: >= 3.71; rad 1, 2: -0.77.
+- path - rad - ceil(avgdeg): rad 3, 4: >= 0, rad 5: >= 2. So even the rounded-up (K) holds for rad >= 3, n <= 14.
+- path - rad - (smallest degree that is >= avgdeg): FAILS at every radius (rad 3: -7). Choosing a single
+  "above average" vertex and extending at it does not work; hubs are the problem (as with the spider).
+- Extremal rad-3 graph (n = 14, path 6, avgdeg 3): a hub of degree 8 carrying 4 triangles (13-0-7, 13-1-8,
+  13-5-10, 13-6-11) plus a small gadget on 2, 3, 4, 9, 10, 11, 12; nine vertices of degree 2. The hub inflates
+  the average degree while every induced path can use at most two of its neighbours next to it.
+Attempts that failed (reasons):
+- Maximal-path ends: if an induced path cannot be extended at its end e then |path| >= deg(e) (C4-free count:
+  every other path vertex blocks at most one neighbour of e). So all ends of maximal paths have degree <= path,
+  but vertices of degree > path are simply never ends, and no counting step was found that makes them pay
+  through their low-degree neighbours.
+- Core route: `path_ge_of_core_bound` reduces any average bound to path >= 2 delta - c on dense cores, which
+  is open (literature section above). The proven core bound only gives floor(avgdeg/2) + 3.
+- Two-sided geodesic from v through private outer neighbourhoods A_x (pairwise disjoint in C4-free graphs)
+  gives about 2 ecc(v) + 1 vertices (Chung-like), with no dependence on deg(v).
+
+RADIUS 2 (search/rad2): an explicit family NOT covered by any proven theorem, where 133 holds with huge slack.
+Construction (tree2.py D t seed): centre c, D children, t grandchildren each, then a random girth-5 process
+inside layer 2 (edges only between different parents). Girth 5, rad 2, l = avgdeg.
+  D t    n   delta degen  l      l - max(4, delta, degen, floor(avgdeg/2)+1)   need rad+l   path (lip)
+  6 5    37  3     4      4.92   0.92                                          6.92         21 (exact)
+  8 6    57  4     4      5.68   1.68                                          7.68         30 (exact)
+  10 8   91  5     5      6.90   1.90                                          8.90         >= 41
+  12 10  133 6     6      8.11   2.11                                          10.11        >= 51
+  8 12   105 4     5      7.12   2.12                                          9.12         >= 48
+  15 6   106 5     6      7.34   1.34                                          9.34         >= 43
+  20 5   121 5     6      7.59   1.59                                          9.59         >= 45
+Annealing (sa2.py) at n = 24 did not find l > 4 at rad 2 (small n caps l); the construction does.
+
+PROVEN this chunk: nothing new in Lean (no solid sub-step found that widens coverage beyond what is committed).
