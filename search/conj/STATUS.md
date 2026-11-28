@@ -819,3 +819,41 @@ RADIUS 2 PLUS GIRTH 5 STRUCTURE (paper):
   degree >= avgdeg and it is never such an end), so this alone cannot prove G5.
 
 PROVEN this round: nothing new in Lean. G5 and RC2 remain open.
+
+## 2026-11-29 00:35 CET RC2 closure refuted at large n, girth-5 counting argument refuted at n = 17
+
+RC2 WITH A TWO-PARAMETER INVARIANT (search/g5avg/clos.c, closbig.py, closbig2.py):
+- Candidate F(G, v) = max(ecc(v) + 1, (2m + 2)/n) closes the Lemma-16 step ("F(G, v) <= 1 + max over u in N(v)
+  of F(G_u, u)") on all connected graphs n <= 13, 12,000 random graphs (genx.py) and ce.g6. Shifted versions
+  (2m + 2)/n + theta for cyclic graphs (theta = 0.5, 1) already fail closure on small graphs.
+- REFUTED at large n: closbig2.py builds a random girth-5 graph C (4000 vertices, avgdeg 8), a hub v with 80
+  neighbours u_1..u_80, and joins every vertex of C to one u_i, keeping girth 5 (each vertex of C needs no
+  vertex of the same class within distance 2). Result (seed 3, search/g5avg/closbig2_3.edges): girth 5,
+  n = 4081, F(G, v) = (2m + 2)/n = 9.841, but every branch G_u has ecc(u) = 5 and density 8.029, so
+  1 + max F(G_u, u) = 9.029 < 9.841. The hub edges carry the density, and deleting N(v) minus u throws them away.
+- Consequence: no invariant built only from density and eccentricity can be pushed through this vertex-deletion
+  induction. Any proof of RC2 along these lines needs a hypothesis that "sees" long induced paths inside a
+  sparse-looking G_u (in this graph the real L(u) in G_u is far above 9). Smaller attempts (C of 300 vertices,
+  or sparse C with avgdeg 5 to 6) failed to refute only because ecc(u) in G_u was large (6 to 7).
+
+GIRTH-5 COUNTING ARGUMENT (search/g5avg/endk2.c, endk3.c, endkbig.c):
+- Fact (paper): in girth 5, a neighbour w (not p2) of the end p1 of an induced path p1..pk that cannot extend
+  the path is adjacent to some p_j with j >= 4, and distinct such w hit distinct p_j. So the number of
+  extensions at p1 is at least deg(p1) - k + 2, and N_{k+1} >= N_k (A_k - k + 2), where N_k counts ordered
+  induced k-vertex paths and A_k is the average degree of their end.
+- Claim CC: k1 >= avgdeg + 2, where k1 is the first k with A_k <= k - 2. CC implies G5 directly.
+  Held for all connected girth-5 graphs with min degree >= 2 for n <= 16 (n = 16: 3,085,830 graphs), for
+  25,000 random 2-cores n <= 32. (With leaves allowed it fails already at n = 12, but G5 reduces to min degree
+  >= 2 because deleting a leaf of a cyclic graph does not lower avgdeg.)
+- REFUTED at n = 17: 14 of 36,018,317 graphs violate it, worst P????B?g?o?oGWDCGPBW?coC (search/g5avg/cc_ce.g6):
+  avgdeg 3.059, k1 = 5 < 5.059, while its longest induced path has 12 vertices. The averaged bound loses too
+  much; it would only give the weaker path >= floor(avgdeg) + 2 if a floor version held.
+- Also tested: "A_k >= avgdeg for all k <= avgdeg + 2" fails already at n = 8 (endk.c).
+
+RADIUS-2 ALTERNATION (child, parent, child): with girth 5 every child has exactly one parent, so a path cannot
+alternate child, parent, child, parent; parents can only be used as one-hop connectors between children of the
+same class. Such hop paths give about min degree of G[N2] (previous section), not 2 + avgdeg. No new attempt
+beyond that analysis.
+
+PROVEN this round: nothing new in Lean. RC2 and G5 remain open; two natural proof routes are now ruled out by
+explicit graphs. The exhaustive G5 run at n = 18 (g5_n18.log) is still running in the background.
