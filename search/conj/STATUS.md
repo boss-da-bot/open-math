@@ -701,3 +701,29 @@ inside layer 2 (edges only between different parents). Girth 5, rad 2, l = avgde
 Annealing (sa2.py) at n = 24 did not find l > 4 at rad 2 (small n caps l); the construction does.
 
 PROVEN this chunk: nothing new in Lean (no solid sub-step found that widens coverage beyond what is committed).
+
+## 2026-11-28 23:15 CET: radius-2 structure (overnight, no Gemini)
+
+STRUCTURE (paper, C4-free, centre c with ecc 2; N1 = N(c), N2 = the rest, e2 = edges inside N2):
+- every y in N2 has exactly one neighbour (its parent) in N1; N1 induces a matching; children of one parent
+  have no common neighbour in N2.
+- lambda(c) <= |N1|, lambda(x) <= |C_x| + 1 for x in N1 (c and its matching partner are adjacent),
+  lambda(y) <= deg(y) = 1 + deg_N2(y). Summing: n l <= 2(n - 1) + 2 e2, so l <= 2 + 2 e2 / n.
+  Checked on every rad-2 C4-free graph n = 10, 12, 13, 14 (search/rad2/r2c.c): min of 2 + 2e2/n - l over the
+  best centre is 0.143 (n = 14), never negative.
+- Hence 133 at rad 2 would follow from path >= 4 + 2 e2 / n, but that is FALSE in general
+  (min path - 4 - 2e2/n = -0.46 at n = 13 with the best centre), so the reduction loses a bit.
+- The induced subgraph on N2 is an arbitrary C4-free graph apart from the parent constraints, and an induced path
+  of G[N2] extends by at most 2 (parent, then c). So rad 2 reduces again to an average-degree bound
+  (path(G[N2]) about avgdeg(G[N2]) * |N2| / n + 2) and hits the same factor-2 wall as before: the core bound
+  only gives degeneracy(G[N2]) + 2 >= e2/|N2| + 2.
+- A "path >= degeneracy + 4" type bound would not cover the family either (D 12 t 10 needs 10.11 with
+  degeneracy 6; D 8 t 12 needs 9.12 with degeneracy 5).
+- No proof found that covers the radius-2 family (path there is 21..51, need 7..10).
+
+(K) rad 3: one more negative data point. In the tight 14-vertex graph (degrees 2, 4, 8; avgdeg 3; path 6) no
+vertex v with deg(v) >= avgdeg has path >= rad + deg(v) (degree-4 vertices would need 7). So any proof must mix
+the degree-2 and degree-4 vertices (a genuinely averaging / discharging argument); every "choose one good vertex"
+strategy is ruled out by this graph.
+
+PROVEN this chunk: nothing new in Lean.
