@@ -349,3 +349,16 @@ Nothing new proven in Lean in this chunk. Findings:
   vertex of ecc <= 3 is either a neighbour of v or a w_i, with no single canonical choice. This is why the
   ecc-5 layer argument does not transfer directly.
 REMAINING (NOT PROVEN): (K4) at a centre v (ecc(v) = 4 = rad) of a connected C4-free P8-free graph.
+
+## 2026-11-28 18:00 CET: centre case, far vertex of x1 (Lean, partial)
+VERIFIED (lean/OpenMath/K4Ecc4.lean; axioms propext, Classical.choice, Quot.sound; no sorry). Checked on its
+own; not yet in verify.sh (the full verify.sh run started 17:22 was left untouched; add K4Ecc4 after it ends).
+Setting: connected, C4-free, path G < 8, shortest path v x1 x2 x3 y (d(v,y) = 4), z with d(x1,z) >= 4.
+- `adj_or_adj_of_far_x1_three`: d(v,z) = 3, shortest path v p q z => x3 ~ q or y ~ z.
+- `eight_le_path_of_hex_leg`: x3 ~ q, leg u (good for x1, u != p), w ~ u at distance 2, w missing x2, x3, q, z
+  => induced P8 w u v x1 x2 x3 q z.
+- `eight_le_path_of_oct_leg`: y ~ z, leg u good for x1, w missing x2, x3, z => induced P8 w u v x1 x2 x3 y z.
+- `chords_of_far_x1_four`: d(v,z) = 4, shortest path v p q r z => x2~q or x3~q or x3~r or (x1~p and (y~r or y~z)).
+  (Exhaustive check of all 64 chord sets on these 9 vertices: 14 survive C4/P8, all covered by this disjunction.)
+REMAINING (NOT PROVEN): the legs may attach to the long path (w adjacent to x2, x3, q or z), and the
+distance-4 chord patterns are not closed; the centre case of (K4) stays open.

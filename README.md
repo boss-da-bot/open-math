@@ -42,6 +42,10 @@ Main results (all machine-checked, axioms propext / Classical.choice / Quot.soun
   along a shortest path v x1 .. x5 every vertex is within distance 3 of x2, layer by layer from v, or an
   explicit induced P8 appears. So (K4) can only fail at a centre (eccentricity exactly 4 = radius); that
   case is still open.
+- Centre case, partial (`K4Ecc4.lean`): along a shortest path v x1 x2 x3 y to a distance-4 vertex, a vertex z with
+  d(x1, z) >= 4 at distance 3 from v forces a 6-cycle or 8-cycle through v (`adj_or_adj_of_far_x1_three`), and then
+  a good leg v u w missing the end of the long induced path gives an induced P8 (`eight_le_path_of_hex_leg`,
+  `eight_le_path_of_oct_leg`); at distance 4 only four chord patterns are possible (`chords_of_far_x1_four`).
 - Chung's theorem path >= 2 rad - 1 (`Chung.lean`).
 - WOWII 133 for rad(G) + l(G) <= 6, and for triangle-free graphs with l(G) <= 4 and rad(G) != 4, or rad(G) + l(G) <= 7
   (`WOWII133Summary.lean`, `P7Count.lean`).
