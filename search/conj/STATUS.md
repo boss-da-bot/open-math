@@ -107,3 +107,4 @@ min degree >= 3). Cross-check and Lean certificate pending.
 - 13:25 CET: 24 of 25 cases built, case 21 finishing; files copied into lean/OpenMath (not committed yet).
 - 13:29 CET: all 205 files built; RadFourP8 builds, axioms propext/Classical.choice/Quot.sound only.
 - 13:29 CET: Summary rebuilt with conjecture133_minDeg3_of_l_le_four and floor version (standard axioms). Docs, verify.sh, radfour_order.txt, axioms_output.txt updated. Committing.
+- 13:30 CET: pushed 57d580b + 3e59eb0. Open within l <= 4: rad 4, 3 < l <= 4 with a vertex of degree <= 2. l > 4 open.
