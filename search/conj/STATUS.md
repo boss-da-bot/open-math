@@ -380,3 +380,25 @@ of the hexagon) it claims to rule out a far vertex s of q with d(v,s) = 3, and l
 (R3) distance-4 case with x2 ~ q, x1 !~ p, x3 !~ r, good legs attached to {x2, q, r};
 (R4) distance-4 case with x3 ~ r, x2 !~ q, good legs attached to {x2, x3, r}.
 These would be the next things to check in Lean.
+
+## 2026-11-28 18:40 CET: centre case CLOSED; WOWII 133 for all l <= 4 (Lean)
+VERIFIED in Lean (axioms propext, Classical.choice, Quot.sound; no sorry), each file checked on its own with
+`lake env lean`; not yet in verify.sh (the verify.sh run started 17:22 is still going; add K4Ecc4, K4Centre and
+WOWII133L4All after it ends).
+- lean/OpenMath/K4Centre.lean (Gemini e4d outline R1-R4, every step formalised; one simplification: in R3.3
+  the sub-case b ~ r with a = x1 is impossible directly since x1 b r z would have length 3):
+  - `hex_false`: d(v,z) = 3 (hexagon v x1 x2 x3 q p, z ~ q). s far from q, d(v,s) in {2,3,4}; every branch is an
+    induced P8, or two good legs with w ~ x3 and w ~ q (C4).
+  - `x2q_false`: distance-4 case with x2 ~ q, s far from x2.
+  - `x3r_false`: distance-4 case with x3 ~ r, s far from x2; the last branch (a = x1) applies
+    `x2q_or_x3r` to v x1 b c s and then `x2q_false`.
+  - `false_of_K4_ecc_four`: (K4) cannot fail at an ecc-4 centre.
+  - `k4Prop_of_ecc_ge_four`: (K4) for connected C4-free P8-free graphs with every eccentricity >= 4
+    (with `false_of_K4_ecc_ge_five`).
+  - `conjecture133_of_radius_four_l_le_four`: WOWII 133 for rad = 4, l <= 4, every minimum degree.
+- lean/OpenMath/WOWII133L4All.lean: `conjecture133_of_l_le_four_all`, WOWII 133 for every connected graph
+  with l <= 4 (rad = 4 from K4Centre, rad != 4 from P7TMain).
+- Data check of R1-R4: the regression configs cannot exercise the far-vertex steps (they need s with
+  d(q,s) >= 4 or d(x2,s) >= 4 in a graph with a (K4) configuration, which never happens in the data), so the
+  check was done in Lean instead, which is complete.
+The e4c sketch above is superseded. Still OPEN: WOWII 133 for l > 4 (with l > rad - 1).
