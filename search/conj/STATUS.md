@@ -96,3 +96,14 @@ min degree >= 3). Cross-check and Lean certificate pending.
 - Builds run in background: search/allTri/lean/build_chain.sh via xargs -P 3, log build_status.txt.
   Cases 0 and 1 built OK (no errors).
 - n = 17 parts 1 and 5: finished earlier (see above), 0 violations; total 17,992,683,043 graphs.
+- 13:25 CET: pushed 964ad11 (sources only, WIP). Background build still running (cases 0, 1, 3 OK, no
+  failures so far; gen_split.py still generating cases 14 to 24). To resume: when build_status.txt shows
+  "case N OK" for all 25, copy search/allTri/lean/RadFourP8.lean and RadFourBase.lean into lean/OpenMath
+  (plus gen/*.lean), build RadFourP8, check axioms, then add to verify.sh, Summary, README, NOTES.
+  If any case fails: build_status.txt says "case N FAILED at file", look at log_<file>.txt.
+- 13:10 CET: 6 of 25 cases built, no failures; generator at case 20; check2 rerun on the 6 unconfirmed cases in background (check2_d4b.txt). Summary update staged in search/allTri/stage/.
+- 13:14 CET: 71 of 205 files built (9 cases complete), no failures; 4 build workers; check2 rerun: 3 of 6 remaining states True so far.
+- 13:18 CET: independent checker (check2.py) confirms the remaining 6 states: all 25 initial states True at depth 4 (check2_d4.txt + check2_d4b.txt). Lean: 118 of 205 files built, cases 0-11, 13, 14 complete, no failures.
+- 13:25 CET: 24 of 25 cases built, case 21 finishing; files copied into lean/OpenMath (not committed yet).
+- 13:29 CET: all 205 files built; RadFourP8 builds, axioms propext/Classical.choice/Quot.sound only.
+- 13:29 CET: Summary rebuilt with conjecture133_minDeg3_of_l_le_four and floor version (standard axioms). Docs, verify.sh, radfour_order.txt, axioms_output.txt updated. Committing.

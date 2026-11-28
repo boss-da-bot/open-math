@@ -28,3 +28,6 @@ search/allTri/lean/log_*.txt
 search/allTri/lean/build_status.txt
 search/allTri/lean/gen_split.log
 search/allTri/__pycache__/
+search/allTri/lean/lock_*/
+search/allTri/stage/
+search/allTri/check2_d4b.txt

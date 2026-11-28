@@ -22,6 +22,12 @@ O=.lake/build/lib/lean/OpenMath
 for f in P7TMain Girth5P8 EndTriP8; do
   lake env lean -o $O/$f.olean -i $O/$f.ilean OpenMath/$f.lean 2>&1 | grep -E "depends on axioms|error|sorry" -A2 | grep -v "^--$" || true
 done
+# RadFourP8 (rad >= 4, min degree >= 3 => induced P8): RadFourBase, the generated chains RadFourC*.lean
+# (files <= 300 KB, listed in import order in lean/radfour_order.txt), then RadFourP8. Sequential, about
+# 20 s and 1-2 GB per file on top of the shared imports (about an hour in total).
+while read f; do
+  lake env lean -o $O/$f.olean -i $O/$f.ilean OpenMath/$f.lean 2>&1 | grep -E "depends on axioms|error|sorry" -A2 | grep -v "^--$" || true
+done < ../lean/radfour_order.txt
 for f in P7TCore WOWII133Summary; do
   lake env lean OpenMath/$f.lean 2>&1 | grep -E "depends on axioms|error|sorry" -A2 | grep -v "^--$" || true
 done

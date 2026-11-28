@@ -31,8 +31,8 @@ Current status on DeLaVina's live list (uhd.edu `conjectures.json`, Nov 2026):
 - 40: partial results, plus verification up to 11 vertices, by C. Ozols (doi:10.5281/zenodo.21778700).
 - 133: still **open**. The slice rad = 3 with l <= 4 is now a Lean result (all graphs with l <= 4 and rad != 4,
   including triangles; see the 20:16 CET Nov 27 section below). Within l <= 4 the gap is 3 < l <= 4 with
-  rad = 4 (now only for graphs with a vertex of degree <= 2 or with every vertex in a triangle, see Girth5P8
-  and EndTriP8 below). l > 4 is open.
+  rad = 4 (now only for graphs with a vertex of degree <= 2, see Girth5P8, EndTriP8 and RadFourP8 below).
+  l > 4 is open.
   There is a partial-results preprint, H. Chen, "Partial Results on the WOWII-133
   Graffiti Conjecture" (Zenodo doi:10.5281/zenodo.22054834, Aug 2026, fully AI-generated). It settles the C4 branch
   and floor(l) <= 2, and shows any minimal counterexample with floor(l)=3 has radius >= 4.
@@ -399,3 +399,19 @@ closures, 44 triangle closures, 222 distance closures). The same lemma was also 
 search (search/conj/gamec4.c). The idea of looking at the end triangles came from Gemini 4 Neon (r8_g4).
 Still open in rad 4, 3 < l <= 4: a vertex of degree <= 2, or every vertex in a triangle. Gemini's analysis
 of the all-triangle case suggests also using rad >= 4 at the middle vertex q2 (a second geodesic).
+
+## RadFourP8: rad >= 4 and min degree >= 3 give an induced P8 (Nov 28)
+`lean/OpenMath/RadFourP8.lean` (+ `RadFourBase.lean` and the generated chain `RadFourC*.lean`), axioms
+propext / Classical.choice / Quot.sound only, no sorry:
+- `eight_le_path_of_labels`: diameter <= 4, geodesic v0..v4, v5 at distance 4 from v2 => induced P8.
+- `eight_le_path_of_rad4`: connected, C4-free, min degree >= 3, rad >= 4 => induced P8 (triangles allowed).
+- `conjecture133_rad4_minDeg3`; in `WOWII133Summary.lean` `conjecture133_minDeg3_of_l_le_four` (every radius)
+  and `conjecture133_floor_minDeg3_of_l_lt_five`; both umbrella theorems got a new disjunct.
+How: a multi-centre reveal game (search/allTri/gameK.py). Centres q0, q4, q2 and r with dist(q2, r) = 4;
+every revealed vertex carries its true distances to the four centres (capped at 4, since distance 5 already
+gives a P8 by Girth5P8). Moves: give a vertex with fewer than 3 known neighbours a new neighbour, or give a
+vertex at label d > 0 with no known neighbour at label d - 1 its parent. The game wins all 25 initial
+distance patterns at depth 4 with no triangle assumptions. An independent brute-force checker
+(search/allTri/check2.py) confirmed the 25 states. search/allTri/gen_rad4.py turns the greedy strategy
+(search/allTri/greedy.py) into one Lean lemma per strategy node, split into files of <= 300 KB by gen_split.py.
+Still open in rad 4, 3 < l <= 4: a vertex of degree <= 2. l > 4 is open.

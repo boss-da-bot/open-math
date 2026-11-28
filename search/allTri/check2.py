@@ -74,10 +74,15 @@ if __name__ == "__main__":
     depth = int(sys.argv[1])
     E = ((0, 1), (1, 2), (2, 3), (3, 4))
     tot = 0; bad = 0
+    skip = set()
+    if len(sys.argv) > 2:  # optional file of already confirmed states
+        for line in open(sys.argv[2]):
+            if line.strip().endswith("True"): skip.add(line.rsplit(")", 1)[0] + ")")
     for rq in itertools.product(range(5), repeat=5):
         L = tuple((i, 4 - i, abs(i - 2), rq[i]) for i in range(5)) + ((rq[0], rq[4], 4, 0),)
         if not consistent(6, E, L): continue
         tot += 1
+        if str(rq) in skip: continue
         ok = win(6, E, L, depth)
         if not ok: bad += 1
         print(rq, ok, flush=True)
