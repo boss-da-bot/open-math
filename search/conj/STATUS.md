@@ -216,3 +216,20 @@ min degree >= 3). Cross-check and Lean certificate pending.
 - Conclusion: (K_4) is NOT proven. Next idea needed: a separate structural lemma (for example: in a C4-free,
   P8-free graph, a vertex v with 4 independent neighbours of a >= 2 has a vertex at distance <= 2 with
   ecc <= 3), proved by its own search that starts from the z-geodesic instead of discovering it.
+
+## 2026-11-28 14:55 CET: near-centre lemma search (search/lowdeg/genL.py, gameL.c)
+- Lemma (NC): C4-free, P8-free, v with 4 pairwise non-adjacent nbrs u1..u4 each with a >= 2 => some vertex
+  within distance 2 of v has ecc <= 3. Data (h4real, 1027 configs): a witness always lies in U or N(U).
+- Search: z = u1, geodesic z,g1..g4 (y = g4) pre-placed, centres v, z, y; genL.py gives 711 start states
+  (g1 may be v, g2 may be some u_j). gameL = gameZc + far moves restricted to U and N(U), tried first.
+- Soundness (genL.py real mode, NU = 2, 5,964 states from 497 real rad >= 4 P8-free graphs; 600 sampled):
+  FAR=0 600/600 OPEN at depth 4, FAR=1 600/600 OPEN at depth 4.
+- FAR=0, depth <= 5: 351 of 711 won, 360 open. Running FAR=1 depth <= 4 on the 360.
+- FAR=1 on the 360: no state finished at depth 4 within ~5 minutes per shard. Single-state timing (first open
+  state): depth 2 0.3 s, depth 3 41 s and 63M nodes, still open; depth 4 extrapolates to about an hour per
+  state. Killed. The cost is the far move itself (every revealed vertex's distance to the new centre is
+  enumerated, then a new y with full label vectors).
+- Not verified independently (chkH4 handles only the 4-centre, no-far format), so even the 351 FAR=0 wins
+  are search results only, not claims.
+- Status: lemma (NC) NOT proven. 351/711 lemma start states close without any far move; the other 360 need
+  a second eccentricity argument (a second z), which this search cannot reach. Exploration only.
