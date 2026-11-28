@@ -174,3 +174,23 @@ min degree >= 3). Cross-check and Lean certificate pending.
 - Lean: nothing new, since (K_4) is not settled. The counting step ((K_4) => l <= 3) is written out above
   but not formalised.
 - Gemini: no call this chunk (total $14.5931 conservative, $5.41 left).
+
+## 2026-11-28 14:15 CET: dynamic far centres (search/lowdeg/gameH6c.c)
+- Far move: at a revealed vertex z within distance 2 of v (used once per z), add a centre y with
+  d(z, y) = f in 4..6 (y new, adjacent only to revealed vertices at revealed distance >= f-1 from z, or an
+  existing vertex at revealed distance >= f). Old vertices get unknown labels to y; parent/a2 moves need all
+  revealed neighbours' labels known. With FAR=0 it reproduces gameH4c (first 40 states identical).
+- Running on the 41 open states (init_open41.txt), 6 shards, depth <= 7.
+- Regression set: regress848.py turns each of the 848 rad-3 graphs from chk5 into a start state realised
+  inside the graph (reg848.txt). Soundness check of the old rules (FAR=0, depth 6): 369 of 848 run so far,
+  0 WIN, as required (run continues in background, reg_old.txt).
+- With far moves the search is much heavier (old labels to a new centre are unknown, so new vertices branch
+  over up to 5 values per new coordinate): the first regression graph (K??CA?_cBoPk, v = vertex 10, its
+  eccentricity-3 vertex 11 is at distance 2 from v) is still OPEN at depth 5 (171M nodes, 36 s); depth 6
+  was started with a 15-minute cap (reg1_far_d6.txt). On the 41 open states no state finished at depth <= 7
+  in about 10 minutes x 6 shards; stopped.
+- Conclusion for this chunk: the far-move rule is implemented and sound-by-construction, but it does not win
+  at feasible depths. A contradiction from a fake far vertex needs the far move plus a whole geodesic back
+  (about 4 to 6 more moves). Better next designs: make z a centre as well (labels to z known), or prove a
+  separate lemma "a vertex at distance <= 2 from v with ecc >= 4 forces structure X" and use X directly.
+- (K_4) NOT settled; no Lean; no Gemini this chunk (total $14.5931 conservative, $5.41 left).
