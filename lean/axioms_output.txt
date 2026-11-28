@@ -37,6 +37,10 @@
 'OpenMath.Girth5P8.eight_le_path_of_girth5' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OpenMath.Girth5P8.eight_le_path_of_dist_five' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OpenMath.Girth5P8.conjecture133_triangleFree_rad4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMath.EndTriP8.eight_le_path_of_endTri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMath.EndTriP8.eight_le_path_of_noTri_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMath.EndTriP8.eight_le_path_of_rad4_noTri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMath.EndTriP8.conjecture133_rad4_of_noTri_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OpenMath.WOWII133Summary.conjecture133_of_radius_add_l_le_six' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -47,6 +51,12 @@
  Classical.choice,
  Quot.sound]
 'OpenMath.WOWII133Summary.conjecture133_floor_triangleFree_minDeg3_of_l_lt_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OpenMath.WOWII133Summary.conjecture133_minDeg3_noTriVertex_of_l_le_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OpenMath.WOWII133Summary.conjecture133_floor_minDeg3_noTriVertex_of_l_lt_five' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'OpenMath.WOWII133Summary.conjecture133_proved_cases' depends on axioms: [propext, Classical.choice, Quot.sound]

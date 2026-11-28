@@ -9,13 +9,19 @@ Main results (all machine-checked, axioms propext / Classical.choice / Quot.soun
   (`WOWII133L3.lean`, `P7TMain.lean`). Floor form: l(G) < 4, and l(G) < 5 when rad(G) != 4.
   This includes the slice rad(G) = 3 with l(G) <= 4. It follows from: C4-free graphs with no induced P7 have
   l(G) <= 3 (`P7TCount.lean`, certificate `P7TC_0.lean`..`P7TC_168.lean` + `P7TCore.lean`).
-  Within l(G) <= 4, what remains open is 3 < l(G) <= 4 with rad(G) = 4 for C4-free graphs that have a triangle
-  or a vertex of degree <= 2. Everything with l(G) > 4 (and l(G) > rad(G) - 1) is also open.
+  Within l(G) <= 4, what remains open is 3 < l(G) <= 4 with rad(G) = 4 for C4-free graphs that have a vertex
+  of degree <= 2 or in which every vertex lies in a triangle. Everything with l(G) > 4 (and l(G) > rad(G) - 1) is also open.
   The full conjecture stays OPEN.
 - C4-free, triangle-free graphs with minimum degree >= 3 and two vertices at distance >= 4 have an induced P8;
   C4-free graphs with minimum degree >= 3 and two vertices at distance >= 5 have an induced P8 (`Girth5P8.lean`).
   Consequence: WOWII 133 for triangle-free graphs with minimum degree >= 3 and l(G) <= 4 (every radius), floor
   form for l(G) < 5. Proof idea found with Gemini 4 Neon, checked in Lean.
+- Triangles allowed: a C4-free graph with minimum degree >= 3 and a shortest path v0 v1 v2 v3 v4
+  (dist(v0, v4) = 4) in which every triangle through v0 contains v1 has an induced P8 (`EndTriP8.lean`,
+  a generated case analysis, see `search/endtri/`). Consequences: rad(G) >= 4, minimum degree >= 3 and one
+  vertex in no triangle give an induced P8, so WOWII 133 holds for minimum degree >= 3, l(G) <= 4 and some
+  vertex in no triangle (every radius; floor form for l(G) < 5). Within rad(G) = 4, 3 < l(G) <= 4 it is
+  still open when some vertex has degree <= 2 or every vertex lies in a triangle.
 - Chung's theorem path >= 2 rad - 1 (`Chung.lean`).
 - WOWII 133 for rad(G) + l(G) <= 6, and for triangle-free graphs with l(G) <= 4 and rad(G) != 4, or rad(G) + l(G) <= 7
   (`WOWII133Summary.lean`, `P7Count.lean`).

@@ -1,0 +1,71 @@
+# WOWII 133 conjecture work after commit 55cf5ef (status at 12:05 CET, Nov 28 2026)
+
+Nothing in this folder is committed. The only pushed Lean result is 55cf5ef (Girth5P8 plus the wording fixes).
+Notation: G is connected and C4-free, path = number of vertices of a longest induced path, delta = min degree,
+l = (2e - 3T)/n.
+Conjectures: (D) delta >= 2, G != K3 => path >= 2 delta - 1. (D_r) path >= 2 rad + delta - 3.
+(S) rad >= 2 => path >= 2 rad - 3 + l. (W) WOWII 133 itself: path >= rad + l.
+New conjecture (A'): diam >= 4 and path <= 7 => l <= 3. This would settle case (A) (rad = 4, 3 < l <= 4) completely.
+
+## Counterexample searches (chk.c / chk2.c, checked against gemini/tab10, tab12 rad/path/delta)
+- All connected C4-free graphs, n = 15: 93,762,704 graphs, no violation of (D), (D_r), (S), (W). (A') also clean (chk2).
+- n = 16: 1,201,732,437 graphs, no violation of (D), (D_r), (S), (W). (A') also clean (chk2).
+- n = 17: still running (geng -cf 17 split 6 ways, started 10:43). Parts 3/6 and 4/6 are done:
+  3,485,911,481 graphs, 0 violations. Parts 0, 1, 2 and 5 are unfinished. See err_n17_*.txt / out_n17_*.txt
+  (a violator would be printed in out_n17_*).
+- Random C4-free graphs, n = 15..60 (greedy, band and k-core variants, triangle-free and not): 400,000 graphs
+  (seed 11), 0 violations of (D), (D_r), (S), (W). Batches with seeds 21 and 22 were stopped early, no result.
+- Data for (A'): among C4-free graphs with diam >= 4 and path <= 7, the max l for n = 10..14 is 2.80, 2.73, 2.83,
+  2.92, 2.86. No graph with l > 3 for n <= 16.
+
+## Computer-proved lemmas (reveal-game case analysis, each checked by two independent programs)
+Method: start from a geodesic, repeatedly reveal a new neighbour of a vertex below min degree. The adversary
+picks every C4-free adjacency pattern of the new vertex to the revealed ones, while keeping revealed
+dist(q0,q4) >= 4 (or exact distance labels). The prover wins when an induced path of the target length appears.
+This is sound because the revealed graph is always an induced subgraph of G and every case is enumerated.
+Programs: game_ord*.py (Python, unlabelled) and gamec*.c (C, nauty memo, distance labels).
+1. (D) for delta = 4, triangles allowed: C4-free, delta >= 4 => induced P7. gamec: win at depth 9;
+   game_ord.py: win at depth 9 (4,910 nodes).
+2. Girth 5, delta >= 4 => induced P7 (reproduces Gemini's r6_g1b result). Both programs win at depth 9.
+3. L2a: C4-free, delta >= 3, dist(q0,q4) = 4, q0 in no triangle => induced P8. game_ord2.py (ENDTF=2,
+   depth 6, 101 nodes, tree in strat_q0_notri.txt) and gamec4 (ENDTF=2, depth 6).
+4. L2b (stronger): same, but only assuming that every triangle through q0 contains q1 => induced P8.
+   game_ord3.py (ENDTF=4, depth 7, 383 nodes, tree in strat_q0_tri_only_q1.txt) and gamec4 (ENDTF=4, depth 6).
+   Corollary: in a C4-free graph with delta >= 3 and rad >= 4, if some vertex lies in no triangle, then
+   path >= 8. So case (A) with delta >= 3 is open only when every endpoint of every distance-4 geodesic has a
+   triangle avoiding its geodesic neighbour, which in particular means every vertex lies in a triangle.
+   These are not in Lean yet: they are finite case trees (123 and 737 lines) that could be turned into Lean
+   like Girth5P8.
+
+## Still open
+- (A), triangles allowed, delta >= 3. The plain game does not close it: no win up to depth 10 with labels and
+  the dist-5 lemma (g3_tri_d10.txt, 5.6e9 nodes), and no win up to depth 9 with the "triangle at each end
+  avoiding the geodesic" rule (gamec5, RULE=1). Gemini r8_g4 shows the blocking configuration: every outside
+  neighbour of the end triangles hangs on q2, so everything is within distance 2 of q2. The missing ingredient
+  is to also use rad >= 4 at q2, i.e. a second geodesic from q2. That needs a multi-centre game.
+- (A) with a vertex of degree <= 2, (D) for delta >= 5 (girth 5, delta 5 => P9: no win up to depth 9, 3.9e8
+  nodes; the depth-10 run was stopped), (D_r) and (S) in general, and all of l > 4.
+- Cheap-set deletion for (A): the reduction works for (A') (deleting D keeps C4-free and path <= 7, keeps
+  diam >= 4 if G - D stays connected and keeps a far pair, and does not lower l when 2e(D) - 3T(D) <= 3|D|).
+  So a minimum counterexample to (A') has no cheap deletable set, e.g. no leaf and no non-cut vertex with
+  2 deg - 3 t <= 3. Turning that into a proof needs a P8 certificate search like the P7 one. Not started.
+
+## Refuted
+Nothing new refuted. Earlier dead ends still stand (gemini/SUMMARY.md).
+
+## Gemini spend (gemini/cost.log)
+- Since 55cf5ef: r7_g3 $0.4645 (low thinking, but all 30,000 output tokens went into thinking, so the answer
+  was empty) and r8_g4 $0.2116 (low thinking, max output 14,000, gave a useful partial analysis).
+- Total: measured from usage metadata $6.8987, plus $7.2876 for dropped or unknown calls counted at
+  worst case, so $14.1863 conservative of the $20 cap ($5.81 left).
+
+## Lean formalization of result 3 (DONE, builds, standard axioms only)
+- Generator: search/endtri/gen_endtri.py (uses game_ord3 ENDTF=4 strategy, depth 7) writes the case tree:
+  77 reveals, 292 P8 leaves, 865 C4 closures, 44 triangle closures, 222 distance closures (7,085 lines).
+- Lean file: fc/OpenMath/EndTriP8.lean = search/endtri/head.lean + body7.lean + tail.lean.
+  Theorems: eight_le_path_of_endTri, eight_le_path_of_q0_noTri, eight_le_path_of_noTri_vertex,
+  eight_le_path_of_rad4_noTri, conjecture133_rad4_of_noTri_vertex.
+- Compile: `cd fc && lake env lean OpenMath/EndTriP8.lean`, about 70 s, only propext / Classical.choice /
+  Quot.sound. WOWII133Summary got conjecture133_minDeg3_noTriVertex_of_l_le_four, the floor version, and
+  new umbrella disjuncts.
+- n = 17 update: 4 of 6 parts done, 10,047,807,138 graphs, 0 violations; parts 1/6 and 5/6 still running.
