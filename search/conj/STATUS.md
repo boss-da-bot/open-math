@@ -381,7 +381,7 @@ of the hexagon) it claims to rule out a far vertex s of q with d(v,s) = 3, and l
 (R4) distance-4 case with x3 ~ r, x2 !~ q, good legs attached to {x2, x3, r}.
 These would be the next things to check in Lean.
 
-## 2026-11-28 18:40 CET: centre case CLOSED; WOWII 133 for all l <= 4 (Lean)
+## 2026-11-28 18:35 CET: centre case CLOSED; WOWII 133 for all l <= 4 (Lean)
 VERIFIED in Lean (axioms propext, Classical.choice, Quot.sound; no sorry), each file checked on its own with
 `lake env lean`; not yet in verify.sh (the verify.sh run started 17:22 is still going; add K4Ecc4, K4Centre and
 WOWII133L4All after it ends).
@@ -398,7 +398,6 @@ WOWII133L4All after it ends).
   - `conjecture133_of_radius_four_l_le_four`: WOWII 133 for rad = 4, l <= 4, every minimum degree.
 - lean/OpenMath/WOWII133L4All.lean: `conjecture133_of_l_le_four_all`, WOWII 133 for every connected graph
   with l <= 4 (rad = 4 from K4Centre, rad != 4 from P7TMain).
-- Data check of R1-R4: the regression configs cannot exercise the far-vertex steps (they need s with
-  d(q,s) >= 4 or d(x2,s) >= 4 in a graph with a (K4) configuration, which never happens in the data), so the
-  check was done in Lean instead, which is complete.
+- Data check of R1-R4: not run separately. The regression configs are not C4-free P8-free graphs with all
+  eccentricities >= 4, so they cannot exercise the far-vertex steps; the full Lean proof replaces that check.
 The e4c sketch above is superseded. Still OPEN: WOWII 133 for l > 4 (with l > rad - 1).
