@@ -253,7 +253,7 @@ min degree >= 3). Cross-check and Lean certificate pending.
   rule all stall. Recommendation: write up the l <= 4 gap as open with conjecture (R)/(K_4) and the data,
   rather than spend more compute.
 
-## 2026-11-28 17:25 CET: new-idea chunk ("finish the conjecture")
+## 2026-11-28 17:00 CET: new-idea chunk ("finish the conjecture")
 VERIFIED (Lean, standard axioms only: propext, Classical.choice, Quot.sound; no sorry):
 - lean/OpenMath/K4Reduction.lean: `sum_indepNeighborsCard_le_three_mul`, `l_le_three_of_K4`,
   `conjecture133_of_K4`. Any C4-free graph with (K4) (no vertex with 4 pairwise non-adjacent neighbours that
