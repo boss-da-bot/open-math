@@ -21,6 +21,10 @@ Main results (all machine-checked, axioms propext / Classical.choice / Quot.soun
   then at y, giving path >= minDegree + ceil(D/2) (`GreedyPath.minDegree_add_le_path`); from a centre,
   path >= minDegree + ceil(rad/2) when 2 <= rad <= minDegree, so WOWII 133 holds when l(G) <= minDegree - floor(rad/2)
   (`GreedyPath.conjecture133_of_l_le_minDegree_sub_half_radius`).
+- Exchange argument: every C4-free graph with minimum degree d >= 3 has an induced path on d + 2 vertices
+  (`GreedyPath.add_two_le_path`, tight for Petersen), so WOWII 133 holds when rad + l(G) <= minDegree + 2
+  (`GreedyPath.conjecture133_of_radius_add_l_le_minDegree_add_two`).
+- Statement audit (2026-11-28): the Lean statement matches DeLaVina's original wording; see search/conj/STATUS.md.
 - C4-free, triangle-free graphs with minimum degree >= 3 and two vertices at distance >= 4 have an induced P8;
   C4-free graphs with minimum degree >= 3 and two vertices at distance >= 5 have an induced P8 (`Girth5P8.lean`).
   Consequence: WOWII 133 for triangle-free graphs with minimum degree >= 3 and l(G) <= 4 (every radius), floor

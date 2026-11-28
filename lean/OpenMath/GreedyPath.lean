@@ -558,9 +558,304 @@ theorem conjecture133_of_l_le_minDegree_sub_half_radius [Nontrivial α] (G : Sim
 
 end OpenMath.GreedyPath
 
+namespace OpenMath.GreedyPath
+
+open SimpleGraph OpenMath.Chung OpenMath.P5Free OpenMath.Girth5P8
+
+variable {α : Type*} [Fintype α] [DecidableEq α] {G : SimpleGraph α}
+
+omit [Fintype α] [DecidableEq α] in
+lemma IP.tail' {e : α} {l : List α} (h : IP G (e :: l)) : IP G l :=
+  ⟨(List.nodup_cons.mp h.1).2, fun i j hi hj => by
+    have := h.2 (i + 1) (j + 1) (by simp; omega) (by simp; omega)
+    simpa using this⟩
+
+/-- The greedy induced path on `d + 1` vertices, as a list. -/
+lemma exists_IP_succ [DecidableRel G.Adj] [Nonempty α] (hC4 : C4free G) {d : ℕ}
+    (hd3 : 3 ≤ d) (hd : ∀ v, d ≤ G.degree v) :
+    ∃ e p q : α, ∃ rest : List α, IP G (e :: p :: q :: rest) ∧ rest.length + 3 = d + 1 := by
+  let v : α := Classical.arbitrary α
+  obtain ⟨a, ha⟩ : ∃ a, a ∈ G.neighborFinset v := Finset.card_pos.mp (by
+    rw [card_neighborFinset_eq_degree]; have := hd v; omega)
+  rw [mem_neighborFinset] at ha
+  obtain ⟨b, hb, hbv, nbv⟩ : ∃ b, G.Adj a b ∧ b ≠ v ∧ ¬ G.Adj b v := by
+    have hc := common_card_le_one hC4 (G := G) ha.ne.symm
+    have h1 : ((G.neighborFinset a).erase v).card ≥ 2 := by
+      rw [Finset.card_erase_of_mem (by simpa using ha.symm), card_neighborFinset_eq_degree]
+      have := hd a; omega
+    by_contra hcon
+    push Not at hcon
+    have hsub : (G.neighborFinset a).erase v ⊆ G.neighborFinset a ∩ G.neighborFinset v := by
+      intro x hx
+      simp only [Finset.mem_erase, mem_neighborFinset] at hx
+      simp only [Finset.mem_inter, mem_neighborFinset]
+      exact ⟨hx.2, (hcon x hx.2 hx.1).symm⟩
+    have := Finset.card_le_card hsub
+    omega
+  have h2 : IP G [a, v] := IP.cons' (IP.singleton v) ha.symm (by simp) (by simp)
+  have h3 : IP G [b, a, v] := IP.cons' h2 hb.symm (by simpa using nbv) (by simpa using hbv)
+  have step : ∀ m, 3 ≤ m → m ≤ d + 1 →
+      ∃ e p q : α, ∃ rest : List α, IP G (e :: p :: q :: rest) ∧ rest.length + 3 = m := by
+    intro m hm
+    induction m, hm using Nat.le_induction with
+    | base => intro _; exact ⟨b, a, v, [], h3, rfl⟩
+    | succ m hm ih =>
+      intro hmd
+      obtain ⟨e, p, q, rest, hIP, hlen⟩ := ih (by omega)
+      obtain ⟨w, hw⟩ := extend hC4 hIP (by have := hd e; omega)
+      exact ⟨w, e, p, q :: rest, hw, by simp; omega⟩
+  exact step (d + 1) (by omega) le_rfl
+
+/-- **End structure of a longest induced path.** If no induced path has more than `m` vertices,
+`e p q rest` is induced on `m` vertices and `deg e ≥ m - 1`, then adjacency is a bijection between
+`N(e) \ {p}` and `S = {p} ∪ rest`: no `v₀ ∈ S` has its neighbours in `N(e) \ {p}` covered by the
+other members of `S`. -/
+lemma end_key [DecidableRel G.Adj] (hC4 : C4free G) {m : ℕ}
+    (hmax : ∀ L, IP G L → L.length ≤ m) {e p q : α} {rest : List α}
+    (h : IP G (e :: p :: q :: rest)) (hlen : rest.length + 3 = m) (hdeg : m ≤ G.degree e + 1)
+    {v₀ : α} (hv₀ : v₀ ∈ p :: rest)
+    (hsub : ((G.neighborFinset e).erase p ∩ G.neighborFinset v₀) ⊆
+      (((p :: rest).toFinset.erase v₀).biUnion
+        fun v => (G.neighborFinset e).erase p ∩ G.neighborFinset v)) : False := by
+  have hep : G.Adj e p := IP.adj01 h
+  have hnd := h.1
+  simp only [List.nodup_cons, List.mem_cons, not_or] at hnd
+  obtain ⟨⟨hep', heq', her⟩, ⟨hpq', hpr⟩, hqr, -⟩ := hnd
+  have hpq : G.Adj p q := IP.adj01 (IP.tail' h)
+  have neq : ¬ G.Adj e q := IP.head_nadj h q (by simp)
+  have ner : ∀ y ∈ rest, ¬ G.Adj e y := fun y hy => IP.head_nadj h y (by simp [hy])
+  set N' := (G.neighborFinset e).erase p
+  set S := (p :: rest).toFinset
+  -- every `u ∈ N'` has a neighbour in `S`
+  have block : N' ⊆ S.biUnion fun v => N' ∩ G.neighborFinset v := by
+    intro u hu
+    have hu' := hu
+    simp only [N', Finset.mem_erase, mem_neighborFinset] at hu'
+    obtain ⟨hup, heu⟩ := hu'
+    by_contra hno
+    have nS : ∀ v ∈ p :: rest, ¬ G.Adj u v := by
+      intro v hv huv
+      apply hno
+      simp only [Finset.mem_biUnion, Finset.mem_inter, mem_neighborFinset, S, List.mem_toFinset]
+      exact ⟨v, hv, hu, huv.symm⟩
+    have nq : ¬ G.Adj u q := fun huq => c4 hC4 heu huq hpq.symm hep.symm heq' hup
+    have hIP := IP.cons' h heu.symm (by
+      intro x hx
+      simp only [List.mem_cons] at hx
+      rcases hx with rfl | rfl | hx
+      · exact nS _ (by simp)
+      · exact nq
+      · exact nS x (by simp [hx])) (by
+      simp only [List.mem_cons, not_or]
+      exact ⟨hup, fun h' => neq (h' ▸ heu), fun h' => ner u h' heu⟩)
+    have := hmax _ hIP
+    simp at this
+    omega
+  have hcov : N' ⊆ (S.erase v₀).biUnion fun v => N' ∩ G.neighborFinset v := by
+    intro u hu
+    have := block hu
+    simp only [Finset.mem_biUnion] at this
+    obtain ⟨v, hvS, huv⟩ := this
+    by_cases hv : v = v₀
+    · subst hv; exact hsub huv
+    · simp only [Finset.mem_biUnion]
+      exact ⟨v, Finset.mem_erase.mpr ⟨hv, hvS⟩, huv⟩
+  have hc1 : ((S.erase v₀).biUnion fun v => N' ∩ G.neighborFinset v).card ≤ (S.erase v₀).card := by
+    refine (Finset.card_biUnion_le).trans ?_
+    calc ∑ v ∈ S.erase v₀, (N' ∩ G.neighborFinset v).card
+        ≤ ∑ v ∈ S.erase v₀, 1 := Finset.sum_le_sum fun v hv => by
+          have hvS := (Finset.mem_erase.mp hv).2
+          have hve : e ≠ v := by
+            intro h'
+            subst h'
+            simp only [S, List.mem_toFinset, List.mem_cons] at hvS
+            rcases hvS with h'' | h''
+            · exact hep' h''
+            · exact her h''
+          refine (Finset.card_le_card ?_).trans (common_card_le_one hC4 hve)
+          intro x hx
+          simp only [N', Finset.mem_inter, Finset.mem_erase] at hx ⊢
+          exact ⟨hx.1.2, hx.2⟩
+      _ = (S.erase v₀).card := by simp
+  have hS : S.card ≤ rest.length + 1 := by
+    have := List.toFinset_card_le (p :: rest)
+    simp only [List.length_cons] at this
+    exact this
+  have hv₀S : v₀ ∈ S := by simpa [S] using hv₀
+  have hSe := Finset.card_erase_of_mem hv₀S
+  have hN' : N'.card = G.degree e - 1 := by
+    rw [Finset.card_erase_of_mem (by simpa using hep), card_neighborFinset_eq_degree]
+  have := Finset.card_le_card hcov
+  omega
+
+/-- Surjectivity: every `v ∈ {p} ∪ rest` has a neighbour in `N(e) \ {p}`. -/
+lemma end_surj [DecidableRel G.Adj] (hC4 : C4free G) {m : ℕ}
+    (hmax : ∀ L, IP G L → L.length ≤ m) {e p q : α} {rest : List α}
+    (h : IP G (e :: p :: q :: rest)) (hlen : rest.length + 3 = m) (hdeg : m ≤ G.degree e + 1)
+    {v : α} (hv : v ∈ p :: rest) : ∃ u, G.Adj e u ∧ u ≠ p ∧ G.Adj u v := by
+  by_contra hno
+  push Not at hno
+  refine end_key hC4 hmax h hlen hdeg hv ?_
+  intro u hu
+  simp only [Finset.mem_inter, Finset.mem_erase, mem_neighborFinset] at hu
+  exact absurd hu.2.symm (hno u hu.1.2 hu.1.1)
+
+/-- Injectivity: a vertex of `N(e) \ {p}` has only one neighbour in `{p} ∪ rest`. -/
+lemma end_uniq [DecidableRel G.Adj] (hC4 : C4free G) {m : ℕ}
+    (hmax : ∀ L, IP G L → L.length ≤ m) {e p q : α} {rest : List α}
+    (h : IP G (e :: p :: q :: rest)) (hlen : rest.length + 3 = m) (hdeg : m ≤ G.degree e + 1)
+    {u : α} (heu : G.Adj e u) (hup : u ≠ p) {v₁ v₂ : α} (hv₁ : v₁ ∈ p :: rest)
+    (hv₂ : v₂ ∈ p :: rest) (h₁ : G.Adj u v₁) (h₂ : G.Adj u v₂) : v₁ = v₂ := by
+  by_contra hne
+  have hev₂ : e ≠ v₂ := by
+    intro h'
+    subst h'
+    have hnd := h.1
+    simp only [List.nodup_cons, List.mem_cons, not_or] at hnd
+    simp only [List.mem_cons] at hv₂
+    rcases hv₂ with h'' | h''
+    · exact hnd.1.1 h''
+    · exact hnd.1.2.2 h''
+  refine end_key hC4 hmax h hlen hdeg hv₂ ?_
+  intro u' hu'
+  have hu'' := hu'
+  simp only [Finset.mem_inter, Finset.mem_erase, mem_neighborFinset] at hu''
+  -- `u'` and `u` are both common neighbours of `e` and `v₂`
+  have huu : u' = u := by
+    by_contra hne'
+    exact c4 hC4 hu''.1.2 hu''.2.symm h₂.symm heu.symm hev₂ hne'
+  subst huu
+  simp only [Finset.mem_biUnion, Finset.mem_inter, Finset.mem_erase, mem_neighborFinset,
+    List.mem_toFinset]
+  exact ⟨v₁, ⟨hne, hv₁⟩, ⟨hup, heu⟩, h₁.symm⟩
+
+/-- **Exchange argument: a `C4`-free graph with minimum degree `d ≥ 3` has an induced path on
+`d + 2` vertices.** If every induced path had `≤ d + 1` vertices, take one `p₁ … p_m` with
+`m = d + 1`. At `p₁` the neighbours biject with `{p₂, p₄, …, p_m}`, so a triangle `p₁ p₂ t` exists
+and `t p₂ … p_m` is again longest. At `t` some `x ∈ N(t) \ {p₂}` is adjacent to `p_m` and to
+nothing else of `p₂ … p_{m-1}`. As `p_m` is stuck, `x ∼ p₁`, and `t p₂ p₁ x` is a `C4`.
+(Proof idea from Gemini rd3, checked and formalised.) -/
+theorem add_two_le_path [DecidableRel G.Adj] [Nonempty α] (hC4 : C4free G) {d : ℕ}
+    (hd3 : 3 ≤ d) (hd : ∀ v, d ≤ G.degree v) : d + 2 ≤ path G := by
+  by_contra hlt
+  have hmax : ∀ L, IP G L → L.length ≤ d + 1 := fun L hL => by
+    have := length_le_path_of_isInducedPath G L (isInducedPath_of_IP hL); omega
+  obtain ⟨p1, p2, p3, rest, hP, hlen⟩ := exists_IP_succ hC4 hd3 hd
+  have hne : rest ≠ [] := by intro h'; subst h'; simp at hlen; omega
+  set pm := rest.getLast hne with hpm_def
+  have hpm : pm ∈ rest := List.getLast_mem hne
+  have hnd := hP.1
+  simp only [List.nodup_cons, List.mem_cons, not_or] at hnd
+  obtain ⟨⟨h12, h13, h1r⟩, ⟨h23, h2r⟩, h3r, hrnd⟩ := hnd
+  have a12 : G.Adj p1 p2 := IP.adj01 hP
+  have a23 : G.Adj p2 p3 := IP.adj01 (IP.tail' hP)
+  have n13 : ¬ G.Adj p1 p3 := IP.head_nadj hP p3 (by simp)
+  have n1r : ∀ y ∈ rest, ¬ G.Adj p1 y := fun y hy => IP.head_nadj hP y (by simp [hy])
+  -- step 1: the triangle vertex `t`
+  obtain ⟨t, a1t, ht2, at2⟩ := end_surj hC4 hmax hP hlen (by have := hd p1; omega)
+    (v := p2) (by simp)
+  have nt3 : ¬ G.Adj t p3 := fun h' => c4 hC4 a1t h' a23.symm a12.symm h13 ht2
+  have ntr : ∀ y ∈ rest, ¬ G.Adj t y := by
+    intro y hy hty
+    have := end_uniq hC4 hmax hP hlen (by have := hd p1; omega) a1t ht2 (v₁ := p2) (v₂ := y)
+      (by simp) (by simp [hy]) at2 hty
+    exact h2r (this ▸ hy)
+  have ht3 : t ≠ p3 := fun h' => n13 (h' ▸ a1t)
+  have htr : t ∉ rest := fun h' => n1r t h' a1t
+  have hP' : IP G (t :: p2 :: p3 :: rest) := by
+    refine IP.cons' (IP.tail' hP) at2 ?_ ?_
+    · intro x hx
+      simp only [List.mem_cons] at hx
+      rcases hx with rfl | hx
+      · exact nt3
+      · exact ntr x hx
+    · simp only [List.mem_cons, not_or]; exact ⟨ht3, htr⟩
+  -- step 2: `x ∈ N(t) \ {p₂}` adjacent to `p_m`
+  obtain ⟨x, atx, hx2, axm⟩ := end_surj hC4 hmax hP' hlen (by have := hd t; omega)
+    (v := pm) (by simp [hpm])
+  have nx2 : ¬ G.Adj x p2 := by
+    intro h'
+    have := end_uniq hC4 hmax hP' hlen (by have := hd t; omega) atx hx2 (v₁ := p2) (v₂ := pm)
+      (by simp) (by simp [hpm]) h' axm
+    exact h2r (this ▸ hpm)
+  have nx3 : ¬ G.Adj x p3 := fun h' => c4 hC4 at2 a23 h'.symm atx.symm ht3 hx2.symm
+  have nxr : ∀ y ∈ rest, y ≠ pm → ¬ G.Adj x y := by
+    intro y hy hym h'
+    have := end_uniq hC4 hmax hP' hlen (by have := hd t; omega) atx hx2 (v₁ := y) (v₂ := pm)
+      (by simp [hy]) (by simp [hpm]) h' axm
+    exact hym this
+  -- `x` is adjacent to `p₁`, else `x` extends the path at `p_m`
+  by_cases ax1 : G.Adj x p1
+  · exact c4 hC4 at2 a12.symm ax1.symm atx.symm (fun h' => a1t.ne h'.symm) hx2.symm
+  · have hsplit : p1 :: p2 :: p3 :: rest = (p1 :: p2 :: p3 :: rest.dropLast) ++ [pm] := by
+      rw [hpm_def]
+      simp [List.dropLast_append_getLast hne]
+    have hrev : IP G (pm :: (p1 :: p2 :: p3 :: rest.dropLast).reverse) := by
+      have := hP.reverse
+      rw [hsplit] at this
+      simpa using this
+    have hpmR : pm ∉ (p1 :: p2 :: p3 :: rest.dropLast).reverse := (List.nodup_cons.mp hrev.1).1
+    have memR : ∀ y ∈ (p1 :: p2 :: p3 :: rest.dropLast).reverse,
+        y = p1 ∨ y = p2 ∨ y = p3 ∨ (y ∈ rest ∧ y ≠ pm) := by
+      intro y hy
+      have hy' := hy
+      simp only [List.mem_reverse, List.mem_cons] at hy'
+      rcases hy' with rfl | rfl | rfl | hy'
+      · exact Or.inl rfl
+      · exact Or.inr (Or.inl rfl)
+      · exact Or.inr (Or.inr (Or.inl rfl))
+      · exact Or.inr (Or.inr (Or.inr ⟨List.dropLast_subset _ hy', fun h' => hpmR (h' ▸ hy)⟩))
+    have hx1 : x ≠ p1 := fun h' => n1r pm hpm (h' ▸ axm)
+    have hIP := IP.cons' hrev axm (by
+      intro y hy
+      rcases memR y hy with h' | h' | h' | ⟨hy1, hy2⟩
+      · rw [h']; exact ax1
+      · rw [h']; exact nx2
+      · rw [h']; exact nx3
+      · exact nxr y hy1 hy2) (by
+      intro hx
+      rcases memR x hx with h' | h' | h' | ⟨hy1, -⟩
+      · exact hx1 h'
+      · exact hx2 h'
+      · exact nt3 (h' ▸ atx)
+      · exact ntr x hy1 atx)
+    have := hmax _ hIP
+    simp at this
+    omega
+
+end OpenMath.GreedyPath
+
+namespace OpenMath.GreedyPath
+
+open SimpleGraph OpenMath.Chung OpenMath.P5Free
+
+variable {α : Type*} [Fintype α] [DecidableEq α]
+
+/-- **WOWII 133 (real form) when `rad + l ≤ δ + 2`** (and `δ ≥ 3`). -/
+theorem conjecture133_of_radius_add_l_le_minDegree_add_two [Nontrivial α] (G : SimpleGraph α)
+    [DecidableRel G.Adj] (h : G.Connected) (hδ : 3 ≤ G.minDegree)
+    (hl : (G.radius.toNat : ℝ) + l G ≤ G.minDegree + 2) :
+    let rad := G.radius.toNat
+    let hasC4 := ∃ a b c d : α, a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧
+      G.Adj a b ∧ G.Adj b c ∧ G.Adj c d ∧ G.Adj d a
+    let cC4 : ℕ := if hasC4 then 0 else 1
+    (rad : ℝ) + l G ^ cC4 ≤ (path G : ℝ) := by
+  intro rad hasC4 cC4
+  by_cases hC : hasC4
+  · exact OpenMath.WOWII133.conjecture133_of_hasC4 G h hC
+  have hc : cC4 = 1 := by show (if hasC4 then 0 else 1) = 1; exact if_neg hC
+  have hp := add_two_le_path (G := G) hC hδ (fun v => G.minDegree_le_degree v)
+  have hp' : ((G.minDegree : ℕ) : ℝ) + 2 ≤ path G := by exact_mod_cast hp
+  rw [hc, pow_one]
+  exact hl.trans hp'
+
+end OpenMath.GreedyPath
+
 #print axioms OpenMath.GreedyPath.succ_le_path_of_minDegree
 #print axioms OpenMath.GreedyPath.conjecture133_of_radius_add_l_le_minDegree_add_one
 #print axioms OpenMath.GreedyPath.dist_add_le_path
 #print axioms OpenMath.GreedyPath.conjecture133_of_l_le_half_minDegree
 #print axioms OpenMath.GreedyPath.minDegree_add_le_path
 #print axioms OpenMath.GreedyPath.conjecture133_of_l_le_minDegree_sub_half_radius
+#print axioms OpenMath.GreedyPath.add_two_le_path
+#print axioms OpenMath.GreedyPath.conjecture133_of_radius_add_l_le_minDegree_add_two

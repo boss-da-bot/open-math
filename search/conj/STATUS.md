@@ -501,3 +501,33 @@ DATA (search/rd/rule.c, two.c, twoall.c, twow.c, worst.c, best64.c, samp.c, rmc4
 
 UNPROVEN: (A) and (RD). Open regime: 3 <= D <= delta, where greedy loses up to about D/2 (two-ended) or delta/2 (one-ended).
 Gemini: rd2 (low thinking, 40k cap) answered, $0.39; total $17.96.
+
+## 2026-11-28 22:00 CET: statement audit, and path >= delta + 2 (Lean)
+
+STATEMENT AUDIT (original source vs Lean):
+- Original, DeLaVina, Written on the Wall II, conjecture 133 (http://cms.dt.uh.edu/faculty/delavinae/research/wowII/,
+  live site returns HTTP 500; read from the Wayback copy of wowII/all.html and wowIIdefs.js), status "O" (open),
+  dated July 12, 2005:
+  "If G is a simple connected graph, then path(G) ≥ rad(G)+ [average of λ(v)]^χC4"
+  Definitions linked from it: path(G) "The number of vertices of a largest induced path of the graph."; rad(G)
+  "The minimum of eccentricities of vertices of the graph."; λ(v) "The independence number of the subgraph induced
+  by the neighbors of vertex v."; χC4(G) "is 1 if G is C4-free (not necessarily induced) and 0 otherwise."
+- Lean (upstream FormalConjectures/WrittenOnTheWallII/GraphConjecture133.lean, both at our pin 9097e2f and at
+  current main): `(rad : ℝ) + l G ^ cC4 ≤ (path G : ℝ)` with `l G` = real average of `indepNum` of the induced
+  neighbourhood, `path` = vertices of a largest induced path, `rad = G.radius.toNat`, `hasC4` = 4 distinct vertices
+  with a 4-cycle of edges (not necessarily induced), `G.Connected`.
+- Result: NO mismatch. The only extra hypothesis is `[Nontrivial α]` (n >= 2); the one-vertex graph satisfies the
+  original trivially (path 1 >= 0 + 0), so nothing is lost.
+- The floor: upstream had `⌊l G⌋` between PR #4282 (2026-06-17) and PR #5727 (2026-09-13, "drop the floor on l G").
+  Current upstream and our main theorems use the REAL l. So there is no separate "floor band": our
+  `conjecture133_of_l_le_four_all` is the real form for l <= 4, and everything with l > 4 (including 4 < l < 5) is
+  simply the open case. The `*_floor_*` theorems only concern the obsolete floor statement (weaker, implied by the
+  real form); nothing needs re-stating.
+
+PROVEN (Lean, `GreedyPath.lean`, standard axioms, no sorry):
+- `end_key`, `end_surj`, `end_uniq`: if no induced path has more than m vertices and e p q ... is induced on m
+  vertices with deg e >= m - 1, adjacency is a bijection between N(e) \ {p} and {p} ∪ (positions >= 4).
+- `add_two_le_path`: C4-free, min degree d >= 3 gives path >= d + 2 (exchange argument; idea from Gemini rd3,
+  checked line by line and formalised). Tight for Petersen. Improves `succ_le_path_of_minDegree` by one.
+- `conjecture133_of_radius_add_l_le_minDegree_add_two`: real-form 133 when rad + l <= delta + 2.
+Gemini: rd3 $0.19; total $18.16.
