@@ -28,6 +28,10 @@ Main results (all machine-checked, axioms propext / Classical.choice / Quot.soun
   degeneracy), a C4-free graph has path >= d + 2 (`GreedyPath.add_two_le_path_of_core`, via
   `GreedyPath.path_induce_le`), so WOWII 133 holds when rad + l(G) <= d + 2
   (`GreedyPath.conjecture133_of_radius_add_l_le_core_add_two`).
+- Diameter versions: path >= diam + ceil(delta/2) (`GreedyPath.diam_add_le_path`) and path >= delta +
+  ceil(D/2) with D = min(diam, delta) >= 2 (`GreedyPath.minDegree_add_half_diam_le_path`), with the matching
+  WOWII 133 corollaries (`GreedyPath.conjecture133_of_radius_add_l_le_diam_add_half_minDegree`,
+  `GreedyPath.conjecture133_of_radius_add_l_le_minDegree_add_half_diam`). They replace rad by diam >= rad.
 - Statement audit (2026-11-28): the Lean statement matches DeLaVina's original wording; see search/conj/STATUS.md.
 - C4-free, triangle-free graphs with minimum degree >= 3 and two vertices at distance >= 4 have an induced P8;
   C4-free graphs with minimum degree >= 3 and two vertices at distance >= 5 have an induced P8 (`Girth5P8.lean`).

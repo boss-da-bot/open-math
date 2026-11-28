@@ -602,3 +602,38 @@ giving no contradiction. Total Gemini spend $18.85 (cap $19.50); no further call
 
 LEAN: nothing new this chunk. R1 would need Chung's induction (on induced subgraphs, which changes min degree)
 combined with the end-greedy, which does not compose directly.
+
+## 2026-11-28 23:00 CET: R1 attempt (overnight chunk, no Gemini)
+
+PROVEN (Lean, `GreedyPath.lean`, standard axioms, no sorry; one light compile):
+- `exists_dist_eq_of_le`: every distance up to dist(y, x) is realised from y (along a geodesic).
+- `diam_add_le_path`: C4-free, min degree >= d, diam >= 2, 2a + 1 <= d gives path >= diam + 1 + a
+  (= diam + ceil(d/2)).
+- `minDegree_add_half_diam_le_path`: path >= d + 1 + b for 2b + 1 <= D, D = any value in [2, min(diam, d)].
+- `conjecture133_of_radius_add_l_le_diam_add_half_minDegree`: 133 when rad + l <= diam + ceil(delta/2).
+- `conjecture133_of_radius_add_l_le_minDegree_add_half_diam`: 133 when rad + l <= delta + ceil(min(diam,delta)/2).
+These strictly extend the rad-based versions (diam >= rad), but on the test graphs (search/avg/cov.py, new
+columns) they only cover graphs that l <= 4 or Chung already covered. No hard graph is newly covered.
+
+R1 (path >= 2 rad + delta - 3), R4 (path >= 2 rad, delta >= 3): NOT proven. What failed and why:
+- Chung's 2 rad - 1 path (our `chung_aux`/`lemma4`) is built in an induced subgraph H (farthest vertices
+  deleted, so min degree is not inherited). Its end y is the unique vertex of H at distance rad from the centre
+  c', so every other neighbour of y is at distance rad - 1 from c' and may touch the S-part of the path. The
+  other end z is farthest from S_2, so it has no "outward" neighbour either. So neither end has a neighbour that
+  is guaranteed non-adjacent to the interior, and the end-greedy / end_key exchange cannot be attached.
+- Two-ended geodesic + BFS layers (from u, extend at both ends of a u-v geodesic): a vertex in layer t can have
+  many neighbours in layer t - 1 in a C4-free graph (only those sharing a parent are excluded), so staying in
+  outer layers can lose almost all of the degree; and a farthest end has no outward neighbours at all.
+- Even if R1 were proven it would NOT cover the hard rad-3 graphs: at rad 3, R1 says path >= delta + 3,
+  which covers 133 only when l <= delta (e.g. inc_q, regular). The random/SA rad-3 graphs have l well above
+  delta (t120: delta 5, l 7.7). For them 133 IS path >= l + 3, which no min-degree bound can give.
+
+UNFORMALISED SKETCH (girth >= 5, delta >= 3; checked by hand only): if path = delta + 2 then for a longest
+induced path p1..pm (m = delta + 2) the delta - 1 outside neighbours of p1 have distinct first neighbours, which
+must be exactly p4..pm (triangle/C4 exclusions), so deg p1 = delta and some x is adjacent to p1 and pm only:
+C = p1..pm x is an induced cycle of length delta + 3. Every vertex adjacent to C then has exactly 2 neighbours
+on C (one would give an induced path on delta + 3 vertices), at C-distance >= 3, every vertex of C has degree
+exactly delta, and every pair of C-vertices at C-distance >= 3 has exactly one common neighbour off C
+(Petersen fits: k = 6). Getting a contradiction from rad >= 3 was not reached.
+
+REMAINING: the core open case is rad = 3 with l > delta, i.e. path >= l + 3 for C4-free graphs of radius 3.

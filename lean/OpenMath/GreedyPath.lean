@@ -923,6 +923,94 @@ theorem conjecture133_of_radius_add_l_le_core_add_two [Nontrivial α] (G : Simpl
 
 end OpenMath.GreedyPath
 
+namespace OpenMath.GreedyPath
+
+open SimpleGraph OpenMath.Chung OpenMath.P5Free
+
+variable {α : Type*} [Fintype α] [DecidableEq α] {G : SimpleGraph α}
+
+/-- On a geodesic from `y` to `x`, every distance `D ≤ dist y x` is realised from `y`. -/
+lemma exists_dist_eq_of_le (hG : G.Connected) {y x : α} {D : ℕ} (hD : D ≤ G.dist y x) :
+    ∃ w, G.dist y w = D := by
+  obtain ⟨Q, hQ⟩ := hG.exists_walk_length_eq_dist y x
+  exact ⟨Q.getVert D, dist_start_getVert_of_shortest hG Q hQ (by omega)⟩
+
+/-- `path ≥ diam + ⌈δ/2⌉` (C4-free, `diam ≥ 2`). -/
+theorem diam_add_le_path [DecidableRel G.Adj] (hG : G.Connected) (hC4 : C4free G) {d : ℕ}
+    (hd : ∀ v, d ≤ G.degree v) (hD : 2 ≤ G.diam) {a : ℕ} (ha : 2 * a + 1 ≤ d) :
+    G.diam + 1 + a ≤ path G := by
+  have : Nonempty α := hG.nonempty
+  obtain ⟨y, x, hyx⟩ := G.exists_dist_eq_diam
+  have := dist_add_le_path hG hC4 hd (y := y) (x := x) (by omega) ha
+  omega
+
+/-- `path ≥ δ + ⌈D/2⌉` with `D = min(diam, δ) ≥ 2` (C4-free). -/
+theorem minDegree_add_half_diam_le_path [DecidableRel G.Adj] (hG : G.Connected)
+    (hC4 : C4free G) {d : ℕ} (hd : ∀ v, d ≤ G.degree v) {D : ℕ} (hD2 : 2 ≤ D)
+    (hDdiam : D ≤ G.diam) (hDd : D ≤ d) {b : ℕ} (hb : 2 * b + 1 ≤ D) : d + 1 + b ≤ path G := by
+  have : Nonempty α := hG.nonempty
+  obtain ⟨y, x, hyx⟩ := G.exists_dist_eq_diam
+  obtain ⟨w, hw⟩ := exists_dist_eq_of_le hG (y := y) (x := x) (D := D) (by omega)
+  exact minDegree_add_le_path hG hC4 hd (y := y) (x := w) (by omega) (by omega) (by omega)
+
+/-- **WOWII 133 (real form) when `rad + l ≤ diam + ⌈δ/2⌉`** (`diam ≥ 2`). -/
+theorem conjecture133_of_radius_add_l_le_diam_add_half_minDegree [Nontrivial α]
+    (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected) (hD : 2 ≤ G.diam)
+    (hl : (G.radius.toNat : ℝ) + l G ≤ ((G.diam + 1 + (G.minDegree - 1) / 2 : ℕ) : ℝ)) :
+    let rad := G.radius.toNat
+    let hasC4 := ∃ a b c d : α, a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧
+      G.Adj a b ∧ G.Adj b c ∧ G.Adj c d ∧ G.Adj d a
+    let cC4 : ℕ := if hasC4 then 0 else 1
+    (rad : ℝ) + l G ^ cC4 ≤ (path G : ℝ) := by
+  intro rad hasC4 cC4
+  by_cases hC : hasC4
+  · exact OpenMath.WOWII133.conjecture133_of_hasC4 G h hC
+  have hc : cC4 = 1 := by show (if hasC4 then 0 else 1) = 1; exact if_neg hC
+  by_cases hδ : G.minDegree = 0
+  · have hp := length_le_path_of_isInducedPath G _ (isInducedPath_of_IP
+      (IP_of_isInducedPath (G := G) (l := []) ⟨List.nodup_nil, fun i => i.elim0⟩))
+    -- a geodesic of length `diam` is an induced path on `diam + 1` vertices
+    have : Nonempty α := h.nonempty
+    obtain ⟨y, x, hyx⟩ := G.exists_dist_eq_diam
+    obtain ⟨Q, hQ⟩ := h.exists_walk_length_eq_dist y x
+    have hq := length_le_path_of_isInducedPath G _
+      (isInducedPath_of_IP (IP_support_of_shortest h Q hQ))
+    rw [Walk.length_support, hQ, hyx] at hq
+    have hp' : ((G.diam + 1 + (G.minDegree - 1) / 2 : ℕ) : ℝ) ≤ path G := by
+      rw [hδ]; exact_mod_cast (by omega : G.diam + 1 + (0 - 1) / 2 ≤ path G)
+    rw [hc, pow_one]
+    exact hl.trans hp'
+  have hp := diam_add_le_path (G := G) h hC (fun v => G.minDegree_le_degree v) hD
+    (a := (G.minDegree - 1) / 2) (by omega)
+  have hp' : ((G.diam + 1 + (G.minDegree - 1) / 2 : ℕ) : ℝ) ≤ path G := by exact_mod_cast hp
+  rw [hc, pow_one]
+  exact hl.trans hp'
+
+/-- **WOWII 133 (real form) when `rad + l ≤ δ + ⌈D/2⌉` with `D = min(diam, δ) ≥ 2`.** -/
+theorem conjecture133_of_radius_add_l_le_minDegree_add_half_diam [Nontrivial α]
+    (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected)
+    (hD2 : 2 ≤ min G.diam G.minDegree)
+    (hl : (G.radius.toNat : ℝ) + l G ≤
+      ((G.minDegree + 1 + (min G.diam G.minDegree - 1) / 2 : ℕ) : ℝ)) :
+    let rad := G.radius.toNat
+    let hasC4 := ∃ a b c d : α, a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧
+      G.Adj a b ∧ G.Adj b c ∧ G.Adj c d ∧ G.Adj d a
+    let cC4 : ℕ := if hasC4 then 0 else 1
+    (rad : ℝ) + l G ^ cC4 ≤ (path G : ℝ) := by
+  intro rad hasC4 cC4
+  by_cases hC : hasC4
+  · exact OpenMath.WOWII133.conjecture133_of_hasC4 G h hC
+  have hc : cC4 = 1 := by show (if hasC4 then 0 else 1) = 1; exact if_neg hC
+  have hp := minDegree_add_half_diam_le_path (G := G) h hC (fun v => G.minDegree_le_degree v)
+    (D := min G.diam G.minDegree) hD2 (min_le_left _ _) (min_le_right _ _)
+    (b := (min G.diam G.minDegree - 1) / 2) (by omega)
+  have hp' : ((G.minDegree + 1 + (min G.diam G.minDegree - 1) / 2 : ℕ) : ℝ) ≤ path G := by
+    exact_mod_cast hp
+  rw [hc, pow_one]
+  exact hl.trans hp'
+
+end OpenMath.GreedyPath
+
 #print axioms OpenMath.GreedyPath.succ_le_path_of_minDegree
 #print axioms OpenMath.GreedyPath.conjecture133_of_radius_add_l_le_minDegree_add_one
 #print axioms OpenMath.GreedyPath.dist_add_le_path
@@ -934,3 +1022,7 @@ end OpenMath.GreedyPath
 #print axioms OpenMath.GreedyPath.path_induce_le
 #print axioms OpenMath.GreedyPath.add_two_le_path_of_core
 #print axioms OpenMath.GreedyPath.conjecture133_of_radius_add_l_le_core_add_two
+#print axioms OpenMath.GreedyPath.diam_add_le_path
+#print axioms OpenMath.GreedyPath.minDegree_add_half_diam_le_path
+#print axioms OpenMath.GreedyPath.conjecture133_of_radius_add_l_le_diam_add_half_minDegree
+#print axioms OpenMath.GreedyPath.conjecture133_of_radius_add_l_le_minDegree_add_half_diam
