@@ -666,7 +666,7 @@ REMAINING: (K) at rad 3, i.e. path >= avgdeg + 3, or 133's own path >= l + 3; bo
 average-sensitive argument. The rad 2 case (path >= l + 2) is covered only when l <= max(4, delta, core,
 floor(avgdeg/2) + 1).
 
-## 2026-11-28 23:00 CET: (K) attempts and the radius-2 uncovered family (overnight, no Gemini)
+## 2026-11-28 22:55 CET: (K) attempts and the radius-2 uncovered family (overnight, no Gemini)
 
 (K) rad >= 3 implies path >= rad + avgdeg: NOT proven. Data (search/lrad/lrad2.c, all connected C4-free
 graphs n = 12, 13, 14; logs lrad2_n*.log), min over graphs per radius:
