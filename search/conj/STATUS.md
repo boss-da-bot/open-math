@@ -565,7 +565,7 @@ girth >= 5 graphs (NOT checked). Total Gemini spend $18.64.
 OPEN: 133 for l > 4 in general. Most promising unproven route: path >= 2 delta - 1 in girth >= 5 (or E5), plus
 an analogue with rad.
 
-## 2026-11-28 22:30 CET: literature + data for path >= 2 delta - 1 and the rad version (no new Lean)
+## 2026-11-28 22:20 CET: literature + data for path >= 2 delta - 1 and the rad version (no new Lean)
 
 LITERATURE:
 - Aravind, Cambie, Cames van Batenburg, de Joannis de Verclos, Kang, Patel, "Structure and colour in triangle-free
