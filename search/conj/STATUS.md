@@ -297,3 +297,34 @@ REMAINING (NOT PROVEN):
   plus the case with >= 3 good neighbours (all their w's adjacent to x3).
 - ecc(v) = 4 sub-case: only the hexagon step (geodesics_43) is proven; data: the low-eccentricity vertex is
   ui itself (most configs) or at distance 2-3. Fully open.
+
+## 2026-11-28 17:40 CET: ecc(v) >= 5 case of (K4) CLOSED in Lean
+VERIFIED (lean/OpenMath/K4Ecc5.lean, `false_of_K4_ecc_ge_five`; axioms propext, Classical.choice,
+Quot.sound; no sorry; about 7 s). Hypotheses: G connected, C4-free, path G < 8 (no induced P8), every vertex
+has a vertex at distance >= 4 (rad >= 4), I = >= 4 pairwise non-adjacent non-clique-like neighbours of v,
+some y with d(v,y) >= 5. Conclusion: False. This supersedes the "ecc(v) = 5 sub-case" item above.
+Proof (each step a Lean lemma):
+- `card_good`: >= 3 members of I are good for x1 (so the "x1 in U" and ">= 3 good" cases are one case).
+- `exists_far_nbr`: a non-clique-like neighbour u of v has a neighbour w at distance 2 from v.
+- ecc 6: `eight_le_path_of_ecc6`. ecc 5: `adj_x3`: every such w of a good u is adjacent to x3.
+- `x1_nbr_eq`: x2 is the only neighbour of x1 at distance 2 (else s x1 v u w x3 x4 x5 for two good u).
+- `dist_x2_le_L2/L3/L4`: every vertex at distance 2, 3, 4 from v is within 3 of x2. Tools: geodesics_52,
+  geodesics_43, and the induced paths y q p v u w x3 x4, y r q x3 w u v u', y r q p v u w x3, choosing u
+  among the >= 3 good ones to avoid at most 2 C4-forced exclusions (`exists_avoid`, `hasW_unique`).
+- layer 5: two members of I good for both shortest paths force their w's to be adjacent to both third
+  vertices, so (C4) every shortest path to a distance-5 vertex passes x3, hence within 3 of x2.
+- so ecc(x2) <= 3, contradicting rad >= 4. Data check before formalizing: ecc(x2) <= 3 held in all 987
+  (geodesic, K4-config) pairs at ecc-5 vertices of the 848 regression graphs (both x1 in U and not).
+REMAINING (NOT PROVEN): (K4) at a vertex v of eccentricity exactly 4, i.e. at a centre (rad = 4).
+Step-2 findings (exploration, nothing proven):
+- The ecc-4 case cannot be done by P8-freeness alone: the spider (v with four legs u_i w_i and one leg
+  x1 x2 x3 y) is a tree, P8-free (longest induced path 7), has (K4) failing at v with ecc(v) = 4, and its
+  only low vertex is x1 (rad 3). So rad >= 4 has to be used at a vertex near v, not only at x2-type vertices.
+- Data (846 (v, K4-config) pairs at ecc-4 vertices in the regression graphs): a vertex of ecc <= 3 always
+  lies in layer 1 or 2, but there is no single canonical one: in 15 configs no low vertex lies on shortest
+  paths to all distance-4 vertices; in 82 the only canonical ones are in U (layer 1).
+- "Every distance-4 vertex has a shortest path starting in U" held on that data but is false in general
+  (spider), so it is not a usable lemma.
+Possible routes (untried): a discharging variant of K4Reduction that tolerates (K4) failures at centres
+(the rad-4 P8-free class has l <= 2 on all data, so there is slack); or a two-centre argument using a centre
+neighbour of v (Auger, not formalized).

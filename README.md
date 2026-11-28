@@ -37,6 +37,11 @@ Main results (all machine-checked, axioms propext / Classical.choice / Quot.soun
   >= 2 give an induced P8; consequently a vertex carrying a (K4) configuration in a P8-free graph has
   eccentricity <= 5 (`eight_le_path_of_ecc6`), and for eccentricity 5 every second neighbour through a
   'good' neighbour is adjacent to the third vertex of the long shortest path.
+- (K4) away from the centres (`K4Ecc5.lean`, `false_of_K4_ecc_ge_five`): in a connected C4-free graph with no
+  induced P8 and every eccentricity >= 4, no vertex of eccentricity >= 5 carries a (K4) configuration. Proof:
+  along a shortest path v x1 .. x5 every vertex is within distance 3 of x2, layer by layer from v, or an
+  explicit induced P8 appears. So (K4) can only fail at a centre (eccentricity exactly 4 = radius); that
+  case is still open.
 - Chung's theorem path >= 2 rad - 1 (`Chung.lean`).
 - WOWII 133 for rad(G) + l(G) <= 6, and for triangle-free graphs with l(G) <= 4 and rad(G) != 4, or rad(G) + l(G) <= 7
   (`WOWII133Summary.lean`, `P7Count.lean`).
