@@ -377,7 +377,190 @@ theorem conjecture133_of_l_le_half_minDegree [Nontrivial α] (G : SimpleGraph α
 
 end OpenMath.GreedyPath
 
+namespace OpenMath.GreedyPath
+
+open SimpleGraph OpenMath.Chung OpenMath.P5Free OpenMath.Girth5P8
+
+variable {α : Type*} [Fintype α] [DecidableEq α] {G : SimpleGraph α}
+
+omit [Fintype α] [DecidableEq α] in
+lemma exists_cons3 (L : List α) (h : 3 ≤ L.length) : ∃ e p q rest, L = e :: p :: q :: rest := by
+  rcases L with _ | ⟨e, _ | ⟨p, _ | ⟨q, rest⟩⟩⟩
+  · simp at h
+  · simp at h
+  · simp at h
+  · exact ⟨e, p, q, rest, rfl⟩
+
+/-- Greedy step where the distance invariant holds only on the first `K` positions; the last
+`len - K` positions may block freely. -/
+lemma geo_step2 [DecidableRel G.Adj] (hG : G.Connected) (hC4 : C4free G) {y e p q : α}
+    {rest : List α} {b K : ℕ} (hK : 3 ≤ K) (h : IP G (e :: p :: q :: rest)) (hy : G.dist y e ≤ b)
+    (hinv : ∀ t (ht : t < (e :: p :: q :: rest).length), t < K →
+      t ≤ b + G.dist y (e :: p :: q :: rest)[t])
+    (hdeg : 2 * b + (rest.length + 3 - K) + 3 ≤ G.degree e) :
+    ∃ w, G.Adj e w ∧ IP G (w :: e :: p :: q :: rest) := by
+  refine extend_near hC4 h ((rest.take (2 * b)).toFinset ∪ (rest.drop (K - 3)).toFinset) ?_ ?_
+  · intro z hz hzN w hew hwz
+    obtain ⟨s, hs, rfl⟩ := List.getElem_of_mem hz
+    have hs2 : 2 * b ≤ s := by
+      by_contra hlt
+      apply hzN
+      refine Finset.mem_union_left _ ?_
+      rw [List.mem_toFinset, List.mem_iff_getElem]
+      exact ⟨s, by simp; omega, by simp⟩
+    have hsK : s + 3 < K := by
+      by_contra hge
+      apply hzN
+      refine Finset.mem_union_right _ ?_
+      rw [List.mem_toFinset, List.mem_iff_getElem]
+      exact ⟨s - (K - 3), by simp; omega, by simp; congr 1; omega⟩
+    have hI := hinv (s + 3) (by simp; omega) hsK
+    simp only [List.getElem_cons_succ] at hI
+    have h1 : G.dist e rest[s] ≤ 2 := by
+      have := hG.dist_triangle (u := e) (v := w) (w := rest[s])
+      rw [dist_eq_one_iff_adj.mpr hew, dist_eq_one_iff_adj.mpr hwz] at this
+      exact this
+    have h2 := hG.dist_triangle (u := y) (v := e) (w := rest[s])
+    omega
+  · have h1 := Finset.card_union_le (rest.take (2 * b)).toFinset (rest.drop (K - 3)).toFinset
+    have h2 := List.toFinset_card_le (rest.take (2 * b))
+    have h3 := List.length_take_le (2 * b) rest
+    have h4 := List.toFinset_card_le (rest.drop (K - 3))
+    have h5 : (rest.drop (K - 3)).length = rest.length - (K - 3) := List.length_drop
+    omega
+
+/-- Phase 2: greedy extension at the head `y` of a list whose first `K₀` positions satisfy
+`dist y L[t] ≥ t` and whose remaining `a` positions are arbitrary. -/
+lemma geo_greedy2 [DecidableRel G.Adj] (hG : G.Connected) (hC4 : C4free G) {d : ℕ}
+    (hd : ∀ v, d ≤ G.degree v) (y : α) {K₀ a : ℕ} (hK : 3 ≤ K₀) (L₀ : List α) (hIP : IP G L₀)
+    (hlen : L₀.length = K₀ + a) (h0 : ∀ h0 : 0 < L₀.length, G.dist y L₀[0] = 0)
+    (hinv : ∀ t (ht : t < L₀.length), t < K₀ → t ≤ G.dist y L₀[t]) :
+    ∀ b, (b = 0 ∨ 2 * b + 1 + a ≤ d) →
+      ∃ L : List α, IP G L ∧ L.length = K₀ + a + b ∧
+        (∀ h0 : 0 < L.length, G.dist y L[0] ≤ b) ∧
+        ∀ t (ht : t < L.length), t < K₀ + b → t ≤ b + G.dist y L[t] := by
+  intro b
+  induction b with
+  | zero =>
+    intro _
+    refine ⟨L₀, hIP, by omega, fun h => by rw [h0 h], fun t ht htK => ?_⟩
+    have := hinv t ht (by omega)
+    omega
+  | succ b ih =>
+    intro hb
+    obtain ⟨L, hL, hlenL, hy0, hinvL⟩ := ih (Or.inr (by omega))
+    obtain ⟨e, p, q, rest, rfl⟩ := exists_cons3 L (by omega)
+    have hy : G.dist y e ≤ b := hy0 (by simp)
+    have hrl : rest.length + 3 = K₀ + a + b := by simpa using hlenL
+    obtain ⟨w, hew, hw⟩ := geo_step2 (K := K₀ + b) hG hC4 (by omega) hL hy hinvL
+      (by have := hd e; omega)
+    refine ⟨w :: e :: p :: q :: rest, hw, by simp; omega, ?_, ?_⟩
+    · intro _
+      have := hG.dist_triangle (u := y) (v := e) (w := w)
+      rw [dist_eq_one_iff_adj.mpr hew] at this
+      simp only [List.getElem_cons_zero]
+      omega
+    · intro t ht htK
+      cases t with
+      | zero => omega
+      | succ t =>
+        have := hinvL t (by simp at ht ⊢; omega) (by omega)
+        simp only [List.getElem_cons_succ] at this ⊢
+        omega
+
+/-- Phase 1: plain greedy extension at the head, keeping the original list as a suffix. -/
+lemma greedy_prefix [DecidableRel G.Adj] (hC4 : C4free G) {d : ℕ} (hd : ∀ v, d ≤ G.degree v)
+    (S : List α) (hS : IP G S) (h3 : 3 ≤ S.length) :
+    ∀ k, S.length + k ≤ d + 1 → ∃ U : List α, U.length = k ∧ IP G (U ++ S) := by
+  intro k
+  induction k with
+  | zero => intro _; exact ⟨[], rfl, by simpa using hS⟩
+  | succ k ih =>
+    intro hk
+    obtain ⟨U, hU, hIP⟩ := ih (by omega)
+    obtain ⟨e, p, q, rest, hL⟩ := exists_cons3 (U ++ S) (by simp; omega)
+    rw [hL] at hIP
+    have hrl : rest.length + 3 = U.length + S.length := by
+      have := congrArg List.length hL; simp at this; omega
+    obtain ⟨w, hw⟩ := extend hC4 hIP (by have := hd e; omega)
+    refine ⟨w :: U, by simp [hU], ?_⟩
+    rw [List.cons_append, hL]
+    exact hw
+
+/-- **Two-phase greedy.** Connected, `C4`-free, minimum degree `≥ d`, `dist y x = D` with
+`2 ≤ D ≤ d`: first grow the geodesic greedily at `x` to `d + 1` vertices, then at `y` for `b`
+steps with `2b + 1 ≤ D`. So `path ≥ d + ⌈D/2⌉`. -/
+theorem minDegree_add_le_path [DecidableRel G.Adj] (hG : G.Connected) (hC4 : C4free G) {d : ℕ}
+    (hd : ∀ v, d ≤ G.degree v) {y x : α} (hD2 : 2 ≤ G.dist y x) (hDd : G.dist y x ≤ d) {b : ℕ}
+    (hb : 2 * b + 1 ≤ G.dist y x) : d + 1 + b ≤ path G := by
+  obtain ⟨Q, hQ⟩ := hG.exists_walk_length_eq_dist y x
+  have hQS : IP G Q.support := IP_support_of_shortest hG Q hQ
+  have hSlen : Q.support.reverse.length = G.dist y x + 1 := by simp [Walk.length_support, hQ]
+  obtain ⟨U, hU, hIP⟩ := greedy_prefix hC4 hd Q.support.reverse hQS.reverse (by omega)
+    (d - G.dist y x) (by omega)
+  have hL0 : (U ++ Q.support.reverse).reverse = Q.support ++ U.reverse := by simp
+  have hIP0 : IP G (Q.support ++ U.reverse) := hL0 ▸ hIP.reverse
+  have hlen0 : (Q.support ++ U.reverse).length = (G.dist y x + 1) + (d - G.dist y x) := by
+    simp [Walk.length_support, hQ, hU]
+  have key : ∀ t (ht : t < (Q.support ++ U.reverse).length), t < G.dist y x + 1 →
+      (Q.support ++ U.reverse)[t] = Q.getVert t := by
+    intro t ht htK
+    rw [List.getElem_append_left (by simp [Walk.length_support, hQ]; omega),
+      Walk.support_getElem_eq_getVert]
+  obtain ⟨L, hL, hlenL, -, -⟩ := geo_greedy2 hG hC4 hd y (K₀ := G.dist y x + 1)
+    (a := d - G.dist y x) (by omega) _ hIP0 hlen0
+    (fun h0 => by rw [key 0 h0 (by omega), Walk.getVert_zero, SimpleGraph.dist_self])
+    (fun t ht htK => by
+      rw [key t ht htK, dist_start_getVert_of_shortest hG Q hQ (by omega)])
+    b (Or.inr (by omega))
+  have := length_le_path_of_isInducedPath G L (isInducedPath_of_IP hL)
+  omega
+
+/-- `path ≥ δ + ⌈rad/2⌉` when `2 ≤ rad ≤ δ` (use a centre and a vertex farthest from it). -/
+theorem minDegree_add_half_radius_le_path [DecidableRel G.Adj] (hG : G.Connected)
+    (hC4 : C4free G) {d : ℕ} (hd : ∀ v, d ≤ G.degree v) (hr2 : 2 ≤ G.radius.toNat)
+    (hrd : G.radius.toNat ≤ d) {b : ℕ} (hb : 2 * b + 1 ≤ G.radius.toNat) : d + 1 + b ≤ path G := by
+  have : Nonempty α := hG.nonempty
+  obtain ⟨c, hc⟩ := G.exists_eccent_eq_radius
+  obtain ⟨y, hy⟩ := exists_dist_eq_eccent hG c
+  rw [hc] at hy
+  exact minDegree_add_le_path hG hC4 hd (y := c) (x := y) (by omega) (by omega) (by omega)
+
+end OpenMath.GreedyPath
+
+namespace OpenMath.GreedyPath
+
+open SimpleGraph OpenMath.Chung OpenMath.P5Free
+
+variable {α : Type*} [Fintype α] [DecidableEq α]
+
+/-- **WOWII 133 (real form) when `2 ≤ rad ≤ δ` and `rad + l ≤ δ + ⌈rad/2⌉`**
+(`⌈rad/2⌉ = (rad - 1)/2 + 1`), i.e. `l ≤ δ - ⌊rad/2⌋`. -/
+theorem conjecture133_of_l_le_minDegree_sub_half_radius [Nontrivial α] (G : SimpleGraph α)
+    [DecidableRel G.Adj] (h : G.Connected) (hr2 : 2 ≤ G.radius.toNat)
+    (hrd : G.radius.toNat ≤ G.minDegree)
+    (hl : (G.radius.toNat : ℝ) + l G ≤ ((G.minDegree + 1 + (G.radius.toNat - 1) / 2 : ℕ) : ℝ)) :
+    let rad := G.radius.toNat
+    let hasC4 := ∃ a b c d : α, a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧
+      G.Adj a b ∧ G.Adj b c ∧ G.Adj c d ∧ G.Adj d a
+    let cC4 : ℕ := if hasC4 then 0 else 1
+    (rad : ℝ) + l G ^ cC4 ≤ (path G : ℝ) := by
+  intro rad hasC4 cC4
+  by_cases hC : hasC4
+  · exact OpenMath.WOWII133.conjecture133_of_hasC4 G h hC
+  have hc : cC4 = 1 := by show (if hasC4 then 0 else 1) = 1; exact if_neg hC
+  have hp := minDegree_add_half_radius_le_path (G := G) h hC (fun v => G.minDegree_le_degree v)
+    hr2 hrd (b := (G.radius.toNat - 1) / 2) (by omega)
+  have hp' : ((G.minDegree + 1 + (G.radius.toNat - 1) / 2 : ℕ) : ℝ) ≤ path G := by
+    exact_mod_cast hp
+  rw [hc, pow_one]
+  exact hl.trans hp'
+
+end OpenMath.GreedyPath
+
 #print axioms OpenMath.GreedyPath.succ_le_path_of_minDegree
 #print axioms OpenMath.GreedyPath.conjecture133_of_radius_add_l_le_minDegree_add_one
 #print axioms OpenMath.GreedyPath.dist_add_le_path
 #print axioms OpenMath.GreedyPath.conjecture133_of_l_le_half_minDegree
+#print axioms OpenMath.GreedyPath.minDegree_add_le_path
+#print axioms OpenMath.GreedyPath.conjecture133_of_l_le_minDegree_sub_half_radius

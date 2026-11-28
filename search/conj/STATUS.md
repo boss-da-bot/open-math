@@ -474,3 +474,30 @@ DATA (search/rd/cand.c, gh.c; all connected C4-free graphs with delta >= 3):
 UNPROVEN: (RD) path >= rad + delta and (A) path >= diam + delta. The hard regime is rad <= delta (small diameter).
 Weighted K_t generalisation: not started (it was conditional on (RD) closing).
 Gemini: one call (rd1, low thinking) hit the output limit with no answer, cost $0.24 (total $17.57).
+
+## 2026-11-28 20:05 CET: (A) path >= diam + delta, rule mining and two-phase greedy (Lean)
+
+PROVEN (Lean, `GreedyPath.lean`, standard axioms, no sorry):
+- `geo_step2`, `geo_greedy2`, `greedy_prefix`: greedy extension where the distance invariant only holds on a prefix.
+- `minDegree_add_le_path`: C4-free, connected, min degree >= d, dist(y,x) = D with 2 <= D <= d gives
+  path >= d + ceil(D/2). (Grow the geodesic at x to d + 1 vertices, then at y; idea from Gemini rd2, checked.)
+- `minDegree_add_half_radius_le_path`: path >= d + ceil(rad/2) when 2 <= rad <= d (centre + farthest vertex).
+- `conjecture133_of_l_le_minDegree_sub_half_radius`: real-form 133 when 2 <= rad <= delta and l <= delta - floor(rad/2).
+Coverage of 133 so far: l <= max(rad - 1, ceil(delta/2) [rad >= 2], delta - floor(rad/2) [2 <= rad <= delta]),
+plus everything with l <= 4.
+
+PAPER ONLY (not in Lean, checked by hand): stuck-end lemma |P| >= deg(e) + 1 + #{v in P : dist(e,v) >= 3};
+two-ended greedy gives path >= D + delta - 1 when D >= delta, and path >= delta + 2 when D = 3.
+
+DATA (search/rd/rule.c, two.c, twoall.c, twow.c, worst.c, best64.c, samp.c, rmc4.py):
+- Rule that works on all data: for EVERY diametral pair (x,y) there is SOME x-y geodesic and a TWO-ended extension
+  reaching D + delta (0 failures, all C4-free delta >= 3 graphs n <= 15). Fails if "some geodesic" is replaced by
+  "every geodesic" (37 graphs at n=14), or if only one end may be extended (54 at n=14). One-ended works for SOME
+  diametral pair (0 failures n <= 14). "Prefer the neighbour farthest from x" does not work as a uniform rule.
+- Worst case of two-ended greedy from a diametral geodesic: D + delta - 1 (n <= 13, delta = 3).
+- Random maximal C4-free graphs, n = 64, delta 4-5: worst-case one-ended greedy reaches only D + delta - 2 (tight with
+  the proven D + ceil(delta/2) at delta = 5), but the best extension of every sampled diametral pair reaches D + delta.
+- Algebraic graphs (ER_q, Hoffman-Singleton, PG(2,q) incidence): even worst-case greedy reaches D + delta.
+
+UNPROVEN: (A) and (RD). Open regime: 3 <= D <= delta, where greedy loses up to about D/2 (two-ended) or delta/2 (one-ended).
+Gemini: rd2 (low thinking, 40k cap) answered, $0.39; total $17.96.

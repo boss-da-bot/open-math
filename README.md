@@ -17,6 +17,10 @@ Main results (all machine-checked, axioms propext / Classical.choice / Quot.soun
   D + ceil(minDegree/2) vertices (`GreedyPath.dist_add_le_path`), so path >= rad + ceil(minDegree/2) when rad >= 2
   and WOWII 133 (real form) holds when rad >= 2 and l(G) <= ceil(minDegree/2)
   (`GreedyPath.conjecture133_of_l_le_half_minDegree`).
+- Two-phase greedy: with dist(y, x) = D and 2 <= D <= minDegree, grow a geodesic at x to minDegree + 1 vertices and
+  then at y, giving path >= minDegree + ceil(D/2) (`GreedyPath.minDegree_add_le_path`); from a centre,
+  path >= minDegree + ceil(rad/2) when 2 <= rad <= minDegree, so WOWII 133 holds when l(G) <= minDegree - floor(rad/2)
+  (`GreedyPath.conjecture133_of_l_le_minDegree_sub_half_radius`).
 - C4-free, triangle-free graphs with minimum degree >= 3 and two vertices at distance >= 4 have an induced P8;
   C4-free graphs with minimum degree >= 3 and two vertices at distance >= 5 have an induced P8 (`Girth5P8.lean`).
   Consequence: WOWII 133 for triangle-free graphs with minimum degree >= 3 and l(G) <= 4 (every radius), floor
