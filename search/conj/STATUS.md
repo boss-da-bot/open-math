@@ -444,3 +444,33 @@ has rad >= 4. K_{s,s}-free min degree d gives induced paths of length d^{1/2s}/2
 
 Most promising route: prove (RD) (geodesic from a centre plus greedy extension at the far end), then handle
 irregular graphs (l > minDegree) with weighted discharging generalising K4Reduction.
+
+## 2026-11-28 19:35 CET: toward (RD), geodesic + greedy (Lean) and data
+
+Convention check: `path` counts VERTICES (Lean: `8 ≤ path G` means an induced P8). Petersen: rad 2, delta 3,
+path 5 = rad + delta, so (RD) is tight there.
+
+PROVEN (Lean, `lean/OpenMath/GreedyPath.lean`, standard axioms, no sorry):
+- `extend_near`: greedy step where only a chosen set N of path vertices can block the end.
+- `geo_step`, `geo_greedy`: extend a geodesic y..x at y greedily. Invariant after a steps: the end is within
+  distance a of y and position t is at distance >= t - a from y, so only positions 3..2a+2 can block; degree
+  >= 2a+3 lets the path grow.
+- `dist_add_le_path`: C4-free, connected, min degree >= d, dist(y,x) = D >= 2, 2a+1 <= d gives an induced path on
+  D + 1 + a vertices, i.e. path >= D + ceil(d/2).
+- `radius_add_le_path`: path >= rad + ceil(delta/2) when rad >= 2.
+- `conjecture133_of_l_le_half_minDegree`: real-form 133 when rad >= 2 and l <= ceil(delta/2).
+So 133 is now proven whenever l <= max(rad - 1, delta + 1 - rad, ceil(delta/2)) (last one needs rad >= 2).
+
+DATA (search/rd/cand.c, gh.c; all connected C4-free graphs with delta >= 3):
+- (A) path >= diam + delta (stronger than (RD)): 0 violations for n <= 15 (n=15: 91433 graphs).
+- The bound D + ceil(delta/2) for ARBITRARY greedy choices from ANY geodesic is tight (min slack 0, n <= 14), so the
+  plain greedy argument cannot reach (RD); the extension must be chosen.
+- Anchoring at a centre fails: for some centres x, no geodesic to a farthest vertex extends to rad + delta
+  (8 graphs at n=14, 46 at n=15). But for every graph SOME vertex x, some farthest y and some extension work
+  (0 failures n <= 15).
+- Two-ended greedy gives path >= D + delta - 1 once D is about delta + 2 or more (paper argument, not in Lean), but
+  in that regime Chung already covers l <= delta - 1, so it adds nothing for 133.
+
+UNPROVEN: (RD) path >= rad + delta and (A) path >= diam + delta. The hard regime is rad <= delta (small diameter).
+Weighted K_t generalisation: not started (it was conditional on (RD) closing).
+Gemini: one call (rd1, low thinking) hit the output limit with no answer, cost $0.24 (total $17.57).

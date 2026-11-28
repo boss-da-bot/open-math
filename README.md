@@ -13,6 +13,10 @@ Main results (all machine-checked, axioms propext / Classical.choice / Quot.soun
 - Greedy induced path: a C4-free graph with minimum degree d >= 3 has an induced path on d + 1 vertices
   (`GreedyPath.succ_le_path_of_minDegree`), so WOWII 133 (real form) holds whenever rad(G) + l(G) <= minDegree + 1
   (`GreedyPath.conjecture133_of_radius_add_l_le_minDegree_add_one`). First result valid for some l(G) > 4.
+- Geodesic plus greedy: in a connected C4-free graph, two vertices at distance D >= 2 give an induced path on
+  D + ceil(minDegree/2) vertices (`GreedyPath.dist_add_le_path`), so path >= rad + ceil(minDegree/2) when rad >= 2
+  and WOWII 133 (real form) holds when rad >= 2 and l(G) <= ceil(minDegree/2)
+  (`GreedyPath.conjecture133_of_l_le_half_minDegree`).
 - C4-free, triangle-free graphs with minimum degree >= 3 and two vertices at distance >= 4 have an induced P8;
   C4-free graphs with minimum degree >= 3 and two vertices at distance >= 5 have an induced P8 (`Girth5P8.lean`).
   Consequence: WOWII 133 for triangle-free graphs with minimum degree >= 3 and l(G) <= 4 (every radius), floor
