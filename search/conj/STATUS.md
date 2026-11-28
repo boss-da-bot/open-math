@@ -233,3 +233,22 @@ min degree >= 3). Cross-check and Lean certificate pending.
   are search results only, not claims.
 - Status: lemma (NC) NOT proven. 351/711 lemma start states close without any far move; the other 360 need
   a second eccentricity argument (a second z), which this search cannot reach. Exploration only.
+
+## 2026-11-28 15:05 CET: shrink-the-far-move attempt (exploration, nothing proven)
+- Shape mining (h4real, 1027 setups, n <= 14): vertices z within distance 2 of v with ecc(z) >= 4 have small
+  degree (z in N(U): deg <= 3 always; z in U: deg <= 4, mostly deg 2). In real rad >= 4 P8-free graphs
+  (497 graphs, NU = 2 setups) U-vertices reach degree 7, so the bound is tied to the 4-setup, not to
+  ecc >= 4 alone.
+- Hand facts (proved, easy): with geodesic v,x1..x4 (ecc(v) >= 4), at least 2 of the ui are "good"
+  (ui != x1, ui not adjacent to x1). For good i and any nbr w of ui outside N[v]: w is not x1, x2, x4 and not
+  adjacent to x1 or x4, so (w, ui, v, x1, x2, x3, x4) is an induced P7 unless w ~ x2 or w ~ x3. C4-free then
+  gives at most one such w per neighbour of {x2, x3}. This is only a P7, not a contradiction, so it does
+  not by itself shrink the far move.
+- Conditional test (gameLd.c, DEGCAP=1 = the UNPROVEN degree bound deg(U) <= 4, deg(N(U)\{v}) <= 3, as a rule):
+  on the 360 open lemma starts, depth <= 6, no far moves: 123 win (depth <= 2), 237 still open. Real-graph
+  soundness sample (600, depth 5): all open. So even the unproven degree rule leaves 2/3 of the open cases.
+- One Gemini consult (low thinking, 14k cap): $0.21, ran out of tokens in thinking, empty answer; its
+  thoughts reached the same induced-P7 observation only. Gemini total now $14.80 of $20.
+- Assessment: three search designs (far move with unknowns, z-as-centre, pre-placed geodesic) and one shape
+  rule all stall. Recommendation: write up the l <= 4 gap as open with conjecture (R)/(K_4) and the data,
+  rather than spend more compute.
