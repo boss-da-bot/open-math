@@ -1,0 +1,24 @@
+rad 1 graphs 6: [path-l] 1.167 [path-avgdeg] 0.333 [path-lmax] -8.000
+   ex path-l K?????????^~
+   ex path-avgdeg K??CA?_C?O^~
+   ex path-lmax K?????????^~
+rad 2 graphs 22024: [path-l] 2.167 [path-avgdeg] 1.333 [path-lmax] -6.000
+   ex path-l K???????C?^}
+   ex path-avgdeg K??CA?_C?W^^
+   ex path-lmax K???????C?^}
+rad 3 graphs 92706: [path-l] 3.500 [path-avgdeg] 3.000 [path-lmax] -2.000
+   ex path-l K?AA@?OAFo?}
+   ex path-avgdeg K??CB?WPPbPu
+   ex path-lmax K??????_E?N{
+rad 4 graphs 5348: [path-l] 5.000 [path-avgdeg] 5.000 [path-lmax] 2.000
+   ex path-l K??CA?_sDOK_
+   ex path-avgdeg K??CA?_sDOK_
+   ex path-lmax K????A?oB?Fw
+rad 5 graphs 135: [path-l] 7.833 [path-avgdeg] 7.667 [path-lmax] 6.000
+   ex path-l K??CB@OICg@o
+   ex path-avgdeg K??ED?WDASCg
+   ex path-lmax K???CB?W@_Bo
+rad 6 graphs 2: [path-l] 9.000 [path-avgdeg] 9.000 [path-lmax] 9.000
+   ex path-l K??ED@OI?g@_
+   ex path-avgdeg K??ED@OI?g@_
+   ex path-lmax K??ED@OI?g@_

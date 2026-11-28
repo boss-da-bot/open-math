@@ -32,6 +32,11 @@ Main results (all machine-checked, axioms propext / Classical.choice / Quot.soun
   ceil(D/2) with D = min(diam, delta) >= 2 (`GreedyPath.minDegree_add_half_diam_le_path`), with the matching
   WOWII 133 corollaries (`GreedyPath.conjecture133_of_radius_add_l_le_diam_add_half_minDegree`,
   `GreedyPath.conjecture133_of_radius_add_l_le_minDegree_add_half_diam`). They replace rad by diam >= rad.
+- Average degree: every graph has a nonempty vertex set where each vertex has >= avgdeg/2 neighbours inside
+  (`GreedyPath.exists_dense_core`), so C4-free graphs have path >= floor(avgdeg/2) + 3 when avgdeg >= 4
+  (`GreedyPath.add_two_le_path_of_avgDegree`) and WOWII 133 holds when rad + l <= floor(avgdeg/2) + 3
+  (`GreedyPath.conjecture133_of_radius_add_l_le_half_avgDegree`). `GreedyPath.path_ge_of_core_bound` reduces
+  any average-degree bound to a core (min-degree) bound.
 - Statement audit (2026-11-28): the Lean statement matches DeLaVina's original wording; see search/conj/STATUS.md.
 - C4-free, triangle-free graphs with minimum degree >= 3 and two vertices at distance >= 4 have an induced P8;
   C4-free graphs with minimum degree >= 3 and two vertices at distance >= 5 have an induced P8 (`Girth5P8.lean`).

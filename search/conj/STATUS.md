@@ -637,3 +637,31 @@ exactly delta, and every pair of C-vertices at C-distance >= 3 has exactly one c
 (Petersen fits: k = 6). Getting a contradiction from rad >= 3 was not reached.
 
 REMAINING: the core open case is rad = 3 with l > delta, i.e. path >= l + 3 for C4-free graphs of radius 3.
+
+## 2026-11-28 22:45 CET: rad 3 core case, average-based (overnight, no Gemini)
+
+TESTED (search/lrad/lrad.c, all connected C4-free graphs n = 10, 12, 13, 14; 8,596,844 at n = 14; logs
+lrad_n*.log; min over graphs, split by radius):
+- path - l: rad 1 >= 1.14, rad 2 >= 2.14, rad 3 >= 3.43, rad 4 >= 5.0, rad 5 >= 7.57 (133 holds everywhere).
+- path - avgdeg: rad 1 >= 0.23, rad 2 >= 1.23, rad 3 >= 3.000 (TIGHT, n = 14, degrees 2^9 4^4 8, path 6),
+  rad 4 >= 4.71, rad 5 >= 7.43. So the data supports (K) "rad >= 3 implies path >= rad + avgdeg", which
+  would give 133 for every rad >= 3 (l <= avgdeg). (K) fails for rad 1 and 2 (E1 above). UNPROVEN.
+- Single-vertex versions FAIL: path - lambda_max is -4 at rad 3 (n = 14). The spider with 10 legs of length 3
+  (rad 3, lambda(centre) = 10, path 7; search/lrad/spider.txt) kills any "path >= lambda(v) + c" for the v with
+  lambda(v) >= l, so the zigzag-through-I idea cannot work vertex by vertex: the average is essential.
+- The zigzag through an independent I in N(v) needs edges between the private outer neighbourhoods A_x; in
+  bipartite graphs (inc_q) layer 2 is independent, so it would have to go through layer 3. Not pursued further.
+
+PROVEN (Lean, `GreedyPath.lean`, standard axioms, no sorry):
+- `e2_erase`, `exists_dense_core`: some nonempty s has every vertex with >= (sum of degrees)/(2n) = avgdeg/2
+  neighbours inside s (maximise n e(s) - |E| |s|).
+- `add_two_le_path_of_avgDegree`: C4-free, d >= 3, 2n(d - 1) < sum deg gives path >= d + 2, i.e.
+  path >= floor(avgdeg/2) + 3 once avgdeg >= 4 (Gemini av1 "Proposition 1", now formal and with triangles).
+- `conjecture133_of_radius_add_l_le_half_avgDegree`: 133 when rad + l <= floor(avgdeg/2) + 3.
+- `path_ge_of_core_bound`: any bound "core with all degrees >= d forces path >= f d" transfers to the average.
+  With f d = 2d - c this is exactly the reduction: path >= 2 delta - c (open, see above) implies
+  path >= avgdeg - c. Coverage on the hard test graphs: unchanged (they have l close to avgdeg).
+
+REMAINING: (K) at rad 3, i.e. path >= avgdeg + 3, or 133's own path >= l + 3; both need a genuinely
+average-sensitive argument. The rad 2 case (path >= l + 2) is covered only when l <= max(4, delta, core,
+floor(avgdeg/2) + 1).

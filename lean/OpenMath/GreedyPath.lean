@@ -1011,6 +1011,148 @@ theorem conjecture133_of_radius_add_l_le_minDegree_add_half_diam [Nontrivial α]
 
 end OpenMath.GreedyPath
 
+namespace OpenMath.GreedyPath
+
+open SimpleGraph OpenMath.Chung OpenMath.P5Free
+
+variable {α : Type*} [Fintype α] [DecidableEq α] {G : SimpleGraph α} [DecidableRel G.Adj]
+
+/-- Twice the number of edges inside `s`. -/
+def e2 (G : SimpleGraph α) [DecidableRel G.Adj] (s : Finset α) : ℕ :=
+  ∑ u ∈ s, (G.neighborFinset u ∩ s).card
+
+lemma e2_erase {s : Finset α} {v : α} (hv : v ∈ s) :
+    e2 G (s.erase v) + 2 * (G.neighborFinset v ∩ s).card = e2 G s := by
+  unfold e2
+  rw [← Finset.add_sum_erase s _ hv]
+  have h1 : ∀ u ∈ s.erase v, (G.neighborFinset u ∩ s).card =
+      (G.neighborFinset u ∩ s.erase v).card + (if G.Adj u v then 1 else 0) := by
+    intro u hu
+    rw [Finset.inter_erase]
+    by_cases ha : G.Adj u v
+    · have hm : v ∈ G.neighborFinset u ∩ s := by
+        rw [Finset.mem_inter, mem_neighborFinset]; exact ⟨ha, hv⟩
+      rw [Finset.card_erase_of_mem hm, if_pos ha]
+      have := Finset.card_pos.mpr ⟨v, hm⟩
+      omega
+    · have hm : v ∉ G.neighborFinset u ∩ s := by
+        rw [Finset.mem_inter, mem_neighborFinset]; exact fun h => ha h.1
+      rw [Finset.erase_eq_of_notMem hm, if_neg ha]; rfl
+  rw [Finset.sum_congr rfl h1, Finset.sum_add_distrib, Finset.sum_boole]
+  have h2 : ((s.erase v).filter (fun u => G.Adj u v)).card = (G.neighborFinset v ∩ s).card := by
+    congr 1
+    ext u
+    simp only [Finset.mem_filter, Finset.mem_erase, Finset.mem_inter, mem_neighborFinset]
+    constructor
+    · rintro ⟨⟨-, hu⟩, ha⟩; exact ⟨ha.symm, hu⟩
+    · rintro ⟨ha, hu⟩; exact ⟨⟨ha.ne.symm, hu⟩, ha.symm⟩
+  simp only [Nat.cast_id] at h2 ⊢
+  rw [h2]
+  ring
+
+/-- **Dense core.** Some nonempty `s` has every vertex with at least `D / (2n)` neighbours in `s`,
+where `D = ∑ deg` (so `D / n` is the average degree). -/
+lemma exists_dense_core [Nonempty α] :
+    ∃ s : Finset α, s.Nonempty ∧ ∀ v ∈ s,
+      (∑ u, G.degree u) ≤ 2 * Fintype.card α * (G.neighborFinset v ∩ s).card := by
+  set D := ∑ u, G.degree u
+  set n := Fintype.card α
+  let φ : Finset α → ℤ := fun s => (n : ℤ) * e2 G s - (D : ℤ) * s.card
+  have huniv : φ Finset.univ = 0 := by
+    have : e2 G Finset.univ = D := by
+      unfold e2; apply Finset.sum_congr rfl; intro u _
+      rw [Finset.inter_univ, card_neighborFinset_eq_degree]
+    simp only [φ, this, Finset.card_univ, n]; ring
+  obtain ⟨s, hs, hmax⟩ := Finset.exists_max_image
+    ((Finset.univ : Finset α).powerset.filter (fun t => t.Nonempty)) φ
+    ⟨Finset.univ, by simp⟩
+  simp only [Finset.mem_filter, Finset.mem_powerset] at hs hmax
+  refine ⟨s, hs.2, fun v hv => ?_⟩
+  by_contra hlt
+  push Not at hlt
+  have he := e2_erase (G := G) hv
+  have hc := Finset.card_erase_of_mem hv
+  have hcpos : 1 ≤ s.card := Finset.card_pos.mpr ⟨v, hv⟩
+  have hφ : φ (s.erase v) = φ s - 2 * n * (G.neighborFinset v ∩ s).card + D := by
+    simp only [φ]; rw [hc, ← he]; push_cast [Nat.cast_sub hcpos]; ring
+  have hlt' : (2 * n * (G.neighborFinset v ∩ s).card : ℤ) < D := by exact_mod_cast hlt
+  by_cases hne : (s.erase v).Nonempty
+  · have := hmax (s.erase v) ⟨Finset.subset_univ _, hne⟩
+    omega
+  · have hemp : s.erase v = ∅ := Finset.not_nonempty_iff_eq_empty.mp hne
+    have h0 : φ (s.erase v) = 0 := by simp [φ, hemp, e2]
+    have := hmax Finset.univ ⟨Finset.subset_univ _, Finset.univ_nonempty⟩
+    omega
+
+/-- **Average-degree bound.** C4-free, `d ≥ 3`, `2n(d - 1) < ∑ deg` (i.e. `d - 1 < avgdeg / 2`)
+gives `path ≥ d + 2`; so `path ≥ ⌊avgdeg/2⌋ + 3` once `avgdeg ≥ 4`. -/
+theorem add_two_le_path_of_avgDegree (hC4 : C4free G) {d : ℕ} (hd3 : 3 ≤ d)
+    (havg : 2 * Fintype.card α * (d - 1) < ∑ u, G.degree u) : d + 2 ≤ path G := by
+  have : Nonempty α := by
+    by_contra h
+    rw [not_nonempty_iff] at h
+    simp at havg
+  obtain ⟨s, hs, hcore⟩ := exists_dense_core (G := G)
+  refine add_two_le_path_of_core hC4 hd3 s hs (fun v hv => ?_)
+  have h1 := hcore v hv
+  have hn : 0 < 2 * Fintype.card α := by have := Fintype.card_pos (α := α); omega
+  by_contra hlt
+  push Not at hlt
+  have : 2 * Fintype.card α * (G.neighborFinset v ∩ s).card ≤ 2 * Fintype.card α * (d - 1) :=
+    Nat.mul_le_mul_left _ (by omega)
+  omega
+
+end OpenMath.GreedyPath
+
+namespace OpenMath.GreedyPath
+
+open SimpleGraph OpenMath.Chung OpenMath.P5Free
+
+variable {α : Type*} [Fintype α] [DecidableEq α]
+
+/-- **Reduction of an average-degree bound to a core bound.** If every nonempty vertex set `s`
+in which all vertices have `≥ d` neighbours inside `s` forces `path G ≥ f d`, then
+`path G ≥ f d` for every `d` with `2n(d - 1) < ∑ deg`. (With `f d = 2d - c`, a min-degree bound
+`path ≥ 2δ - c` would give `path ≥ avgdeg - c`.) -/
+theorem path_ge_of_core_bound (G : SimpleGraph α) [DecidableRel G.Adj] (f : ℕ → ℕ)
+    (hf : ∀ d (s : Finset α), s.Nonempty → (∀ v ∈ s, d ≤ (G.neighborFinset v ∩ s).card) →
+      f d ≤ path G)
+    {d : ℕ} (havg : 2 * Fintype.card α * (d - 1) < ∑ u, G.degree u) : f d ≤ path G := by
+  have : Nonempty α := by
+    by_contra h
+    rw [not_nonempty_iff] at h
+    simp at havg
+  obtain ⟨s, hs, hcore⟩ := exists_dense_core (G := G)
+  refine hf d s hs (fun v hv => ?_)
+  have h1 := hcore v hv
+  by_contra hlt
+  push Not at hlt
+  have : 2 * Fintype.card α * (G.neighborFinset v ∩ s).card ≤ 2 * Fintype.card α * (d - 1) :=
+    Nat.mul_le_mul_left _ (by omega)
+  omega
+
+/-- **WOWII 133 (real form) when `rad + l ≤ d + 2` for some `d ≥ 3` with `d - 1 < avgdeg/2`**
+(i.e. `rad + l ≤ ⌊avgdeg/2⌋ + 3`). -/
+theorem conjecture133_of_radius_add_l_le_half_avgDegree [Nontrivial α] (G : SimpleGraph α)
+    [DecidableRel G.Adj] (h : G.Connected) {d : ℕ} (hd3 : 3 ≤ d)
+    (havg : 2 * Fintype.card α * (d - 1) < ∑ u, G.degree u)
+    (hl : (G.radius.toNat : ℝ) + l G ≤ d + 2) :
+    let rad := G.radius.toNat
+    let hasC4 := ∃ a b c d : α, a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧
+      G.Adj a b ∧ G.Adj b c ∧ G.Adj c d ∧ G.Adj d a
+    let cC4 : ℕ := if hasC4 then 0 else 1
+    (rad : ℝ) + l G ^ cC4 ≤ (path G : ℝ) := by
+  intro rad hasC4 cC4
+  by_cases hC : hasC4
+  · exact OpenMath.WOWII133.conjecture133_of_hasC4 G h hC
+  have hc : cC4 = 1 := by show (if hasC4 then 0 else 1) = 1; exact if_neg hC
+  have hp := add_two_le_path_of_avgDegree (G := G) hC hd3 havg
+  have hp' : ((d : ℕ) : ℝ) + 2 ≤ path G := by exact_mod_cast hp
+  rw [hc, pow_one]
+  exact hl.trans hp'
+
+end OpenMath.GreedyPath
+
 #print axioms OpenMath.GreedyPath.succ_le_path_of_minDegree
 #print axioms OpenMath.GreedyPath.conjecture133_of_radius_add_l_le_minDegree_add_one
 #print axioms OpenMath.GreedyPath.dist_add_le_path
@@ -1026,3 +1168,7 @@ end OpenMath.GreedyPath
 #print axioms OpenMath.GreedyPath.minDegree_add_half_diam_le_path
 #print axioms OpenMath.GreedyPath.conjecture133_of_radius_add_l_le_diam_add_half_minDegree
 #print axioms OpenMath.GreedyPath.conjecture133_of_radius_add_l_le_minDegree_add_half_diam
+#print axioms OpenMath.GreedyPath.exists_dense_core
+#print axioms OpenMath.GreedyPath.add_two_le_path_of_avgDegree
+#print axioms OpenMath.GreedyPath.path_ge_of_core_bound
+#print axioms OpenMath.GreedyPath.conjecture133_of_radius_add_l_le_half_avgDegree
