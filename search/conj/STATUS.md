@@ -152,3 +152,6 @@ min degree >= 3). Cross-check and Lean certificate pending.
   discharging count above gives l <= 3 for the class, i.e. the last l <= 4 gap. Nothing in Lean yet.
 - Gemini r10_g6 ($0.2111, low thinking, asked for a hand proof of (K_4)): all 14,000 output tokens went into
   thinking, empty answer. Total now $14.5931 conservative ($5.41 left); this chunk $0.2111.
+- 13:48 CET: fixed a soundness gap in gameH4 initial states (x = y and x ~ y were missing); 73,424 initial states; shards relaunched.
+- 13:51 CET: full Python run is too slow (about 300M nodes per shard, hours) and its memo would not fit in memory; shards stopped. Needs a C port (like gamec*.c). Running a fixed-version random sample of 300 states (25 min cap), log search/lowdeg/sample300_nu4_fixed.log.
+- 13:58 CET: fixed-version sample of 300 random initial states: 291 closed by depth 4, the other 9 still being searched at depth 5 (process capped at 25 minutes). (K_4) is NOT proved; it needs a full run, preferably in C, plus an independent check, then Lean.

@@ -85,9 +85,9 @@ def initial_states():
         for f in (4, 5, 6):
             cap = (e, 6, f, 6)
             # vertex list: 0 = v, 1..NU = u_i, then p (unless p = u_1), then x, then y
-            for pmode in ('u1', 'new0', 'new1'):
-                verts_adj = []
-                n = NU + 1 + (0 if pmode == 'u1' else 1) + 2
+            for pmode, xy in itertools.product(('u1', 'new0', 'new1'), ('non', 'adj', 'same')):
+                if xy == 'same' and f != e - 1: continue
+                n = NU + 1 + (0 if pmode == 'u1' else 1) + (1 if xy == 'same' else 2)
                 adj = [0] * n
                 def E(a, b): adj[a] |= 1 << b; adj[b] |= 1 << a
                 for i in range(1, NU + 1): E(0, i)
@@ -95,7 +95,11 @@ def initial_states():
                 if pmode != 'u1':
                     E(0, p)
                     if pmode == 'new1': E(1, p)
-                X = n - 2; Y = n - 1; cen = (0, X, p, Y)
+                if xy == 'same': X = Y = n - 1
+                else:
+                    X = n - 2; Y = n - 1
+                    if xy == 'adj': E(X, Y)
+                cen = (0, X, p, Y)
                 # enumerate labels
                 def opts(w):
                     r = []
@@ -111,7 +115,7 @@ def initial_states():
                 choices[0] = [L for L in choices[0] if L[1] == e]
                 choices[p] = [L for L in choices[p] if L[1] == e - 1]
                 choices[Y] = [L for L in choices[Y] if L[2] == f]
-                order = [0, X, p, Y] + [w for w in range(n) if w not in (0, X, p, Y)]
+                order = list(dict.fromkeys([0, X, p, Y])) + [w for w in range(n) if w not in (0, X, p, Y)]
                 labs = [None] * n
                 def compatible(w, L):
                     for b in range(n):
@@ -124,8 +128,8 @@ def initial_states():
                                 if c == w: pass
                         # symmetry with centres already assigned
                         if labs[c] is not None and w in cen:
-                            j = cen.index(w)
-                            if labs[c][j] != L[i]: return False
+                            for j in range(K):
+                                if cen[j] == w and labs[c][j] != L[i]: return False
                     # triangle inequalities, once all centres are assigned
                     if all(labs[c] is not None for c in cen if c != w):
                         for i in range(K):
@@ -146,7 +150,7 @@ def initial_states():
                 for st in rec(0):
                     # u_i (other than p) are interchangeable: dedupe by sorted labels
                     us = [st.lab[i] for i in range(1, NU + 1) if i != p and not (pmode == 'new1' and i == 1)]
-                    k2 = (cap, pmode, tuple(st.lab[w] for w in (0, X, p, Y)), tuple(sorted(us)),
+                    k2 = (cap, pmode, xy, tuple(st.lab[w] for w in (0, X, p, Y)), tuple(sorted(us)),
                           st.lab[1] if pmode == 'new1' else None)
                     if k2 in seen: continue
                     seen.add(k2); yield st
