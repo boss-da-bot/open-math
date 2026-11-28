@@ -728,10 +728,10 @@ strategy is ruled out by this graph.
 
 PROVEN this chunk: nothing new in Lean.
 
-## 2026-11-29 00:10 CET: literature search (induced paths vs average degree) and a girth-5 reformulation
+## 2026-11-28 23:40 CET: literature search (induced paths vs average degree) and a girth-5 reformulation
 
 LITERATURE (read on arXiv; no result gives induced path >= avgdeg + c or >= 2 delta - c for C4-free graphs):
-- Aravind, Cambie, van Batenburg, de Joannis de Verclos, Kang, Patel, "Structure and colour in triangle-free graphs",
+- Aravind, Cambie, Cames van Batenburg, de Joannis de Verclos, Kang, Patel, "Structure and colour in triangle-free graphs",
   EJC 28(2) (2021) P2.47, arXiv:1912.13328.
   Lemma 13: "every K_{2,t}-free graph of minimum degree d contains induced cycles of ceil((d-1)/(t-1)) distinct lengths,
   and, in particular, some induced cycle of length at least 2 + ceil((d-1)/(t-1))" (t = 2: induced cycle >= d + 1).
