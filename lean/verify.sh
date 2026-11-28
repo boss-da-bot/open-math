@@ -1,11 +1,22 @@
 #!/bin/bash
 # Re-checks every OpenMath file against formal-conjectures @ 9097e2f90e66 and collects #print axioms output.
 # Run from the repo root after the setup in README.md (fc/ = formal-conjectures checkout with lean/lakefile.toml.patched).
+#
+# The P7T certificate (P7TC_0..168 + P7TCore, about 829k lines) must be built with at most 3 lean
+# processes at a time, about 4-5 GB each. A default `lake build OpenMath` can run out of memory.
+# This script uses search/corelemma/buildchunks.py (budget 3.5, weight max(1, lines/5000)).
 set -e
 source ~/.elan/env
 cp lean/OpenMath/*.lean fc/OpenMath/
 cd fc
 lake build FormalConjectures.WrittenOnTheWallII.GraphConjecture72 OpenMath.WOWII84 OpenMath.WOWII133L4 OpenMath.P7Count >/dev/null
-for f in Chung WOWII84 WOWII133 P5Free P6Free P6FreeCore P6FreeMain WOWII133L3 P6Core P6Count WOWII133L4 P7Core P7Count WOWII133Summary WOWII72 P7TCount; do
+# Small files first. WOWII133Summary now imports the certificate, so it is checked after that build.
+for f in Chung WOWII84 WOWII133 P5Free P6Free P6FreeCore P6FreeMain WOWII133L3 P6Core P6Count WOWII133L4 P7Core P7Count WOWII72 P7TCount; do
+  lake env lean OpenMath/$f.lean 2>&1 | grep -E "depends on axioms|error|sorry" -A2 | grep -v "^--$" || true
+done
+
+# Certificate: memory-aware build, then axiom check of P7TCore, P7TMain, and the updated summary.
+python3 ../search/corelemma/buildchunks.py 3.5
+for f in P7TCore P7TMain WOWII133Summary; do
   lake env lean OpenMath/$f.lean 2>&1 | grep -E "depends on axioms|error|sorry" -A2 | grep -v "^--$" || true
 done

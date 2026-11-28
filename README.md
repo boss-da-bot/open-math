@@ -5,8 +5,11 @@ See NOTES.md. Lean files are in `lean/OpenMath/`. They import upstream formal-co
 Brute-force search code is in `search/`.
 
 Main results (all machine-checked, axioms propext / Classical.choice / Quot.sound only, see `lean/axioms_output.txt`):
-- WOWII 133 (upstream real form) for every connected graph with l(G) <= 3, and with l(G) <= 4 when rad(G) is not 3 or 4
-  (`WOWII133L3.lean`, `WOWII133L4.lean`). Floor form: l(G) < 4, and l(G) < 5 when rad(G) is not 3 or 4.
+- WOWII 133 (upstream real form) for every connected graph with l(G) <= 3, and with l(G) <= 4 when rad(G) != 4
+  (`WOWII133L3.lean`, `P7TMain.lean`). Floor form: l(G) < 4, and l(G) < 5 when rad(G) != 4.
+  The radius-3 slice is done: C4-free graphs with no induced P7 have l(G) <= 3 (`P7TCount.lean`, certificate
+  `P7TC_0.lean`..`P7TC_168.lean` + `P7TCore.lean`). The remaining open slice is 3 < l(G) <= 4 with rad(G) = 4.
+  The full conjecture stays OPEN.
 - Chung's theorem path >= 2 rad - 1 (`Chung.lean`).
 - WOWII 133 for rad(G) + l(G) <= 6, and for triangle-free graphs with l(G) <= 4 and rad(G) != 4, or rad(G) + l(G) <= 7
   (`WOWII133Summary.lean`, `P7Count.lean`).
@@ -28,3 +31,8 @@ cp ../lean/lakefile.toml.patched lakefile.toml   # adds the OpenMath lean_lib
 mkdir -p OpenMath && cd ..
 bash lean/verify.sh    # copies lean/OpenMath/*.lean into fc/OpenMath, builds, prints the axioms of the main theorems
 ```
+
+The P7T certificate (P7TC_0..168 + P7TCore, about 829k lines) must be built with at most 3 lean processes at a
+time, about 4-5 GB each. `lean/verify.sh` uses `search/corelemma/buildchunks.py` for that. A default
+`lake build OpenMath` can run out of memory. To regenerate the modules from the compressed certificate:
+`bash search/corelemma/regen_p7t.sh`.

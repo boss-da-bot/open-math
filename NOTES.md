@@ -29,7 +29,9 @@ Current status on DeLaVina's live list (uhd.edu `conjectures.json`, Nov 2026):
 - 372: the open case p(T)=2 is claimed by J. J. Gebendorfer, "Total domination and vertex covers of trees
   covered by two paths" (doi:10.13140/RG.2.2.25035.55849), which upstream formal-conjectures cites.
 - 40: partial results, plus verification up to 11 vertices, by C. Ozols (doi:10.5281/zenodo.21778700).
-- 133: still **open**. There is a partial-results preprint, H. Chen, "Partial Results on the WOWII-133
+- 133: still **open**. The radius-3 slice is now a Lean result (C4-free graphs with l <= 4, including
+  triangles; see the 20:16 CET Nov 27 section below). The remaining gap is 3 < l <= 4 with rad = 4.
+  There is a partial-results preprint, H. Chen, "Partial Results on the WOWII-133
   Graffiti Conjecture" (Zenodo doi:10.5281/zenodo.22054834, Aug 2026, fully AI-generated). It settles the C4 branch
   and floor(l) <= 2, and shows any minimal counterexample with floor(l)=3 has radius >= 4.
 
@@ -343,3 +345,23 @@ the core lemma holds for all graphs up to 16 vertices, but the generated case an
   L??E@agXAoQ_Bo with l = 40/13), so it must use the radius.
 - The C4-free n=17 WOWII 133 search (t133, started 01:41) was stopped at 06:55 unfinished; it printed nothing
   (no counterexample in the part it covered, but n=17 is not complete).
+
+## Rad 3 slice is a Lean result (20:16 CET, Nov 27)
+The overnight certificate build finished at 20:16 CET, Nov 27: all 170 modules (`P7TC_0`..`P7TC_168`
++ `P7TCore`) compiled with 0 failures (`/tmp/p7tc_sched.log`). `finish_p7t.sh` then compiled
+`P7TMain` (`/tmp/p7tmain.log`). `#print axioms` for `core7t_A4`, `l_le_three_of_P7'`,
+`conjecture133_of_l_le_four`, and `conjecture133_floor_of_l_lt_five` is only propext,
+Classical.choice, and Quot.sound. No sorry.
+
+So WOWII conjecture 133 is now proved in Lean for every connected graph with `l <= 4` and `rad != 4`
+(the radius-3 slice, including graphs with triangles). Equivalently: every C4-free graph with no
+induced P7 has `l <= 3` (`P7TCount.lean` + the certificate). The sources in `lean/OpenMath/` were
+regenerated with `splitdag.py` (maxlines 5000) from `search/corelemma/core7t_A4.body.gz` (body sha256
+0e6e878cc4dcb71f88e8c8ae8b7d0ca479f81c9752cba58af18da6a08c968759) and are identical to the modules
+that compiled. `P7TMain.lean` is the checked-in template. `WOWII133Summary.lean` now includes this
+case. `lean/verify.sh` builds the certificate with `buildchunks.py` at budget 3.5 (at most about 3
+lean processes, 4-5 GB each). To regenerate the modules: `bash search/corelemma/regen_p7t.sh`.
+
+Still OPEN: the full conjecture, and specifically the radius-4 slice (`3 < l <= 4`, `rad = 4`). An
+induced-P8-free lemma is false for that slice (girth-5 example L??E@agXAoQ_Bo with l = 40/13), so
+any proof has to use the radius.
