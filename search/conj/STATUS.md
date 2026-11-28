@@ -155,3 +155,22 @@ min degree >= 3). Cross-check and Lean certificate pending.
 - 13:48 CET: fixed a soundness gap in gameH4 initial states (x = y and x ~ y were missing); 73,424 initial states; shards relaunched.
 - 13:51 CET: full Python run is too slow (about 300M nodes per shard, hours) and its memo would not fit in memory; shards stopped. Needs a C port (like gamec*.c). Running a fixed-version random sample of 300 states (25 min cap), log search/lowdeg/sample300_nu4_fixed.log.
 - 13:58 CET: fixed-version sample of 300 random initial states: 291 closed by depth 4, the other 9 still being searched at depth 5 (process capped at 25 minutes). (K_4) is NOT proved; it needs a full run, preferably in C, plus an independent check, then Lean.
+
+## 2026-11-28 14:05 CET: C port of gameH4 (search/lowdeg/gameH4c.c)
+- dump_init.py writes the 73,424 fixed initial states (init_nu4.txt). gameH4c.c: same game, full-key memo.
+- Agrees with gameH4.py on the first 40 states (same win depths). First 300 states at depth 6: 284 won, 16 open.
+- Full run: 7 shards (A 7 7), max depth 7, results res_nu4_*.txt (one line per state: WIN d / OPEN).
+- 14:10 CET result: the 4-centre game CANNOT settle (K_4). search/conj/chk5.c finds connected C4-free graphs
+  with no induced P8 that satisfy every gameH4 hypothesis (v with 4 independent neighbours of a >= 2,
+  ecc(v) >= 4, p a neighbour of v towards a farthest vertex with ecc(p) >= 4) but have rad 3: 0 at n <= 11,
+  848 at n = 12..14 (h4real.txt). So some start states are genuinely unwinnable. Full run stopped after 2,980
+  states: 2,939 WIN (depth <= 7), 41 OPEN at depth 7 (res_nu4_partial.txt).
+- In those graphs the vertices of eccentricity <= 3 are some u_i (distance 1 from v) and/or vertices at
+  distance 2 or 3 from v. Next design: a game with dynamic centres ("far move": for a revealed vertex z near
+  v, add a centre y_z with d(z, y_z) >= 4 and label every revealed vertex), or choose v / the u_i more cleverly.
+- Independent checker search/lowdeg/chkH4.c (adjacency matrices, brute-force neighbour subsets with a direct
+  C4 test, brute-force label vectors with direct consistency tests, moves in index order, separate memo):
+  confirms every WIN it was given: first 300 states 284/284, partial run 2,939/2,939 OK, 0 FAIL.
+- Lean: nothing new, since (K_4) is not settled. The counting step ((K_4) => l <= 3) is written out above
+  but not formalised.
+- Gemini: no call this chunk (total $14.5931 conservative, $5.41 left).
