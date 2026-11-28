@@ -373,3 +373,10 @@ Gemini (gemini-4-neon, thinking level low) proposed these; each is now VERIFIED 
 - `chords_of_far_x1_four'`: d(v,z) = 4 with a leg u good for p (u != x1) forces x2 ~ q, x3 ~ q or x3 ~ r.
 REMAINING (NOT PROVEN): hexagon case with every good leg attached to {x3, q, z}; distance-4 case with
 x2~q, x3~q or x3~r. Gemini also sketched restrictions from ecc(q) >= 4 (not yet checked).
+UNVERIFIED Gemini sketch (e4c, not checked in Lean or data; hint only): using ecc(q) >= 4 (q the L2 vertex
+of the hexagon) it claims to rule out a far vertex s of q with d(v,s) = 3, and leaves exactly:
+(R1) d(v,s) = 2 via a ~ x1, a !~ p, with a specific good-leg configuration;
+(R2) d(v,s) = 4 via v p b c s with b ~ x2, b !~ x3, q, z, c !~ x2, x3, q, z;
+(R3) distance-4 case with x2 ~ q, x1 !~ p, x3 !~ r, good legs attached to {x2, q, r};
+(R4) distance-4 case with x3 ~ r, x2 !~ q, good legs attached to {x2, x3, r}.
+These would be the next things to check in Lean.
