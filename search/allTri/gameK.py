@@ -7,6 +7,7 @@
 # Centres: c0 = q0, c1 = q4, c2 = q2 (geodesic q0..q4), c3 = r (a vertex with dist(q2, r) = 4, exists as rad>=4).
 # Every revealed vertex carries its true distances to the 4 centres.
 import sys, itertools, os
+MINDEG=int(os.environ.get('MINDEG','3'))
 NO_H3=os.environ.get('NO_H3')=='1'; NO_H4=os.environ.get('NO_H4')=='1'; NO_DEG=os.environ.get('NO_DEG')=='1'
 TARGET = 8
 K = 4
@@ -132,7 +133,7 @@ def moves(s):
                 t = (m & -m).bit_length() - 1; m &= m - 1
                 if lab[t][i] == d - 1: ok = True; break
             if not ok: yield ('par', x, i)
-        if not NO_DEG and bin(adj[x]).count('1') < 3: yield ('deg', x)
+        if not NO_DEG and bin(adj[x]).count('1') < MINDEG: yield ('deg', x)
         # H3
         for i in (range(K) if not NO_H3 else []):
             if lab[x][i] == 4:

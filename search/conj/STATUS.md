@@ -108,3 +108,20 @@ min degree >= 3). Cross-check and Lean certificate pending.
 - 13:29 CET: all 205 files built; RadFourP8 builds, axioms propext/Classical.choice/Quot.sound only.
 - 13:29 CET: Summary rebuilt with conjecture133_minDeg3_of_l_le_four and floor version (standard axioms). Docs, verify.sh, radfour_order.txt, axioms_output.txt updated. Committing.
 - 13:30 CET: pushed 57d580b + 3e59eb0. Open within l <= 4: rad 4, 3 < l <= 4 with a vertex of degree <= 2. l > 4 open.
+
+## 2026-11-28 13:40 CET: the last l <= 4 gap (rad 4, 3 < l <= 4, a vertex of degree <= 2): exploration only
+- Box reboot had removed nauty; reinstalled (apt nauty 2.8.9).
+- Min degree cannot simply be relaxed in the game: C8 is C4-free with rad 4, min degree 2 and no induced P8
+  (l = 2), so any proof must use l > 3 (an average), not a local degree rule. gameK with MINDEG=2 (new env var)
+  and NO_H3=NO_H4=1 leaves 15 of 25 initial states unsolved at depth 4, as expected (and its distance cap 4
+  is not even justified without min degree 3).
+- New data (search/conj/chk3.c): connected C4-free graphs with rad >= 4 and no induced P8:
+  n = 9..11: none; n = 12: 1; n = 13: 3; n = 14: 20; n = 15: 93. Every one has a vertex of degree <= 2
+  (in fact many leaves), and max l is 2.000 (n = 12..15). Some have a vertex with a(v) = deg - t >= 4
+  (up to 6), so "every vertex has a(v) <= 3" is false; the bound must be an average.
+- Conjecture (R): C4-free, rad >= 4, no induced P8 => l <= 2 (true for n <= 15). l <= 3 would close the gap.
+- Gemini r9_g5 ($0.1957, low thinking): proposes discharging, charge a(v) - 3, leaves and pendant-triangle
+  vertices absorb 2 from their neighbours, then heavy vertices send to sinks within distance 2. Its three local
+  lemmas are only sketched (Lemma 1: two heavy vertices at distance 3 give P8) and not checked. Next step:
+  test those lemmas by computer, then make them reveal-game lemmas.
+- Gemini total: $14.3820 conservative ($5.62 left).
