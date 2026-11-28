@@ -727,3 +727,52 @@ the degree-2 and degree-4 vertices (a genuinely averaging / discharging argument
 strategy is ruled out by this graph.
 
 PROVEN this chunk: nothing new in Lean.
+
+## 2026-11-29 00:10 CET: literature search (induced paths vs average degree) and a girth-5 reformulation
+
+LITERATURE (read on arXiv; no result gives induced path >= avgdeg + c or >= 2 delta - c for C4-free graphs):
+- Aravind, Cambie, van Batenburg, de Joannis de Verclos, Kang, Patel, "Structure and colour in triangle-free graphs",
+  EJC 28(2) (2021) P2.47, arXiv:1912.13328.
+  Lemma 13: "every K_{2,t}-free graph of minimum degree d contains induced cycles of ceil((d-1)/(t-1)) distinct lengths,
+  and, in particular, some induced cycle of length at least 2 + ceil((d-1)/(t-1))" (t = 2: induced cycle >= d + 1).
+  Lemma 16: "In any graph of girth at least 5 and minimum degree d >= 2, there are d! distinct induced paths of order
+  d + 2 starting at any vertex." Theorem 14 needs girth >= 16k + 5. After Thm 14 they write it is only "conceivable"
+  that girth 5 forces an induced cycle of length Omega(d^{3/2}) (best possible by the Erdos-Renyi polarity graph).
+- Hunter, Milojevic, Sudakov, Tomon, "Kovari-Sos-Turan theorem for hereditary families", arXiv:2401.10853,
+  Proposition 3.2: ex*(n, T, 2) <= 2tn, i.e. a C4-free graph with more than 2tn edges contains every tree on t
+  vertices as an induced subgraph. For paths this is induced path >= avgdeg/4: weaker than our core bound
+  floor(avgdeg/2) + 2 (add_two_le_path_of_avgDegree).
+- Bourneuf, Bucic, Cook, Davies, "On polynomial degree-boundedness", arXiv:2311.03341, Thm 1.1; Girao-Hunter /
+  Du-Girao-Hunter-McCarty-Scott (IMRN 2025, rnaf025); HMST Thm 1.6-1.7: average degree <= poly(s) for K_{s,s}-free
+  graphs with no induced subdivision of H. Asymptotic, constants far too large to give avgdeg + 3.
+- Galvin-Rival-Sands (1982), Nesetril-Ossona de Mendez (Sparsity, 2012, Thm: k-degenerate + path of order n gives
+  induced path >= loglog n / log(k+1)), Defrain-Raymond arXiv:2304.09679, Duron-Esperet-Raymond arXiv:2411.08685,
+  Couetoux-Defrain-Raymond arXiv:2507.22509, arXiv:2411.19173: all relate ordinary paths to induced paths
+  (loglog n scale); irrelevant to degree bounds.
+- Draganic-Glock-Krivelevich, "Short proofs for long induced paths", CPC 31 (2022), arXiv:2106.08975: random and
+  expander graphs only.
+- Fox-Loh-Sudakov arXiv:0803.1637: induced trees of order sqrt(n) in triangle-free graphs (trees, not paths).
+Conclusion: in the literature the best explicit degree bound for induced paths in C4-free / girth-5 graphs is
+delta + 2; nothing in terms of the average degree beats our floor(avgdeg/2) + 2.
+
+GIRTH-5 REFORMULATION (new observation, paper):
+- If G has girth >= 5 then N(v) is independent, so lambda(v) = deg(v) and l = avgdeg exactly.
+  So for girth >= 5, WOWII 133 is EXACTLY (K): path >= rad + avgdeg.
+- In general C4-free graphs N(v) is a matching plus isolated vertices, so lambda(v) = deg(v) - t(v) (t(v) = triangles
+  at v) and l = avgdeg - 3T/n with T the number of triangles.
+- The whole uncovered radius-2 family (search/rad2/t_*.txt) is triangle-free (checked: 0 triangles in all 7).
+- Conjecture G5 ("average-degree Lemma 16"): every graph of girth >= 5 containing a cycle has an induced path on
+  at least avgdeg + 2 vertices. Tight for C5 and the Petersen graph. G5 implies 133 for all girth-5 graphs of
+  radius 2, which covers the radius-2 family. Data: all connected girth >= 5 graphs with min degree >= 2,
+  n <= 16 (3,085,830 graphs at n = 16): min slack 0 (n = 5, 10), 1.375 at n = 16 (search/g5avg/g5_small.log;
+  n = 17 running into g5_n17.log). Reduction to min degree >= 2 is easy: a graph with a cycle has m >= n, and
+  deleting a leaf does not lower the average degree when m >= n.
+- In girth 5 the end argument sharpens: if an induced path P cannot be extended at its end p1, the deg(p1) - 1 other
+  neighbours of p1 have pairwise distinct first neighbours on P among p4..pk, so |P| >= deg(p1) + 2. High-degree
+  vertices are never such ends, which is the same obstruction as before.
+- Rooted data: in every connected girth-5 graph (n <= 14) every vertex starts an induced path of order > avgdeg
+  (min margin 2/n, stars); with min degree >= 2 the margin is >= 1.38 (search/g5avg/root.c).
+- G5 is NOT true for C4-free graphs with triangles (path >= l + 2 fails by 0.385 at n = 13), so triangles must be
+  handled through the 3T/n term.
+
+PROVEN this chunk: nothing new in Lean. G5 is open (it is the average-degree strengthening of Aravind et al. Lemma 16).
