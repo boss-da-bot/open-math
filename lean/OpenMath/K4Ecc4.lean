@@ -140,11 +140,127 @@ theorem chords_of_far_x1_four {p q r : α} (dp : G.dist v p = 1) (dq : G.dist v 
       (by nadj') (by nadj')
     omega
 
+/-- **The octagon case is impossible** (hint from Gemini, checked here): with a neighbour `u` of `v`,
+`u ≠ x1`, `u ≁ x1`, `u ≠ p`, the far vertex `z` at distance 3 forces `x3 ~ q`
+(else `u v x1 x2 x3 y z q` is an induced `P8`). -/
+theorem adj_x3_q_of_far_x1_three {p q u : α} (dp : G.dist v p = 1) (dq : G.dist v q = 2)
+    (dz : G.dist v z = 3) (ep : G.Adj v p) (epq : G.Adj p q) (eqz : G.Adj q z)
+    (hu : G.Adj v u) (hu1 : u ≠ x1) (nu1 : ¬ G.Adj u x1) (hup : u ≠ p) : G.Adj x3 q := by
+  by_contra n3q
+  have hyz : G.Adj y z := (adj_or_adj_of_far_x1_three hG hC4 hP d1 d2 d3 d4 e01 e12 e23 e34 hz dp dq
+    dz ep epq eqz).resolve_left n3q
+  have d0 : G.dist v v = 0 := SimpleGraph.dist_self
+  have du : G.dist v u = 1 := dist_eq_one_iff_adj.mpr hu
+  have b0 : G.dist x1 x1 ≤ 0 := by simp
+  have nu2 : ¬ G.Adj u x2 := fun h =>
+    c4 hC4 hu h e12.symm e01.symm (ne_d (G := G) (c := v) (by omega)) hu1
+  have nuq : ¬ G.Adj u q := fun h =>
+    c4 hC4 hu h epq.symm ep.symm (ne_d (G := G) (c := v) (by omega)) hup
+  have n1q : ¬ G.Adj x1 q := fun h => by have := dle hG eqz (dle hG h b0); omega
+  have n1z : ¬ G.Adj x1 z := fun h => by have := dle hG h b0; omega
+  have n2q : ¬ G.Adj x2 q := fun h => by
+    have := dle hG eqz (dle hG h (dle hG e12 b0)); omega
+  have n2z : ¬ G.Adj x2 z := fun h => by have := dle hG h (dle hG e12 b0); omega
+  have n3z : ¬ G.Adj x3 z := fun h => by have := dle hG h (dle hG e23 (dle hG e12 b0)); omega
+  have := ip8 hu.symm e01 e12 e23 e34 hyz eqz.symm (by nadj') (by nadj') (by nadj') (by nadj')
+    (by nadj') (by nadj') (by nadj') (by nadj') (by nadj') (by nadj') (by nadj') (by nadj')
+    (by nadj') (by nadj') (by nadj') (by nadj') (by nadj') (by nadj') (by nadj') (by nadj')
+    (by nadj')
+  omega
+
+/-- **Hexagon case: every leg attaches to `x3`, `q` or `z`** (hint from Gemini, checked here). `u` is
+good for `x1` and `p`; `u'` is another neighbour of `v`, `u' ≠ x1, p`, `u' ≁ u`. -/
+theorem leg_attach_of_hex {p q u u' w : α} (dp : G.dist v p = 1) (dq : G.dist v q = 2)
+    (dz : G.dist v z = 3) (ep : G.Adj v p) (epq : G.Adj p q) (eqz : G.Adj q z) (h3q : G.Adj x3 q)
+    (hu : G.Adj v u) (hu1 : u ≠ x1) (nu1 : ¬ G.Adj u x1) (hup : u ≠ p) (hu' : G.Adj v u')
+    (hu'1 : u' ≠ x1) (hu'p : u' ≠ p) (huu : u ≠ u') (nuu : ¬ G.Adj u u') (hw : G.Adj u w)
+    (dw : G.dist v w = 2) : G.Adj w x3 ∨ G.Adj w q ∨ G.Adj w z := by
+  by_contra hno
+  push Not at hno
+  obtain ⟨nw3, nwq, nwz⟩ := hno
+  by_cases nw2 : G.Adj w x2
+  · have d0 : G.dist v v = 0 := SimpleGraph.dist_self
+    have du : G.dist v u = 1 := dist_eq_one_iff_adj.mpr hu
+    have du' : G.dist v u' = 1 := dist_eq_one_iff_adj.mpr hu'
+    have b0 : G.dist x1 x1 ≤ 0 := by simp
+    have nu2 : ¬ G.Adj u x2 := fun h =>
+      c4 hC4 hu h e12.symm e01.symm (ne_d (G := G) (c := v) (by omega)) hu1
+    have nu'2 : ¬ G.Adj u' x2 := fun h =>
+      c4 hC4 hu' h e12.symm e01.symm (ne_d (G := G) (c := v) (by omega)) hu'1
+    have nuq : ¬ G.Adj u q := fun h =>
+      c4 hC4 hu h epq.symm ep.symm (ne_d (G := G) (c := v) (by omega)) hup
+    have nu'q : ¬ G.Adj u' q := fun h =>
+      c4 hC4 hu' h epq.symm ep.symm (ne_d (G := G) (c := v) (by omega)) hu'p
+    have nu'w : ¬ G.Adj u' w := fun h =>
+      c4 hC4 hu hw h.symm hu'.symm (ne_d (G := G) (c := v) (by omega)) huu
+    have n2q : ¬ G.Adj x2 q := fun h => by
+      have := dle hG eqz (dle hG h (dle hG e12 b0)); omega
+    have n2z : ¬ G.Adj x2 z := fun h => by have := dle hG h (dle hG e12 b0); omega
+    have n3z : ¬ G.Adj x3 z := fun h => by have := dle hG h (dle hG e23 (dle hG e12 b0)); omega
+    have := ip8 hu'.symm hu hw nw2 e23 h3q eqz (by nadj') (by nadj') (by nadj') (by nadj')
+      (by nadj') (by nadj') (by nadj') (by nadj') (by nadj') (by nadj') (by nadj') (by nadj')
+      (by nadj') (by nadj') (by nadj') (by nadj') (by nadj') (by nadj') (by nadj') (by nadj')
+      (by nadj')
+    omega
+  · have := eight_le_path_of_hex_leg hG hC4 hP d1 d2 d3 d4 e01 e12 e23 e34 hz dp dq dz ep epq eqz
+      h3q hu hu1 nu1 hup hw dw nw2 nw3 nwq nwz
+    omega
+
+/-- **Distance-4 case with a good leg** (hint from Gemini, checked here): with `u` good for `x1` and
+`p`, the far vertex `z` at distance 4 forces `x2 ~ q`, `x3 ~ q` or `x3 ~ r`. -/
+theorem chords_of_far_x1_four' {p q r u : α} (dp : G.dist v p = 1) (dq : G.dist v q = 2)
+    (dr : G.dist v r = 3) (dz : G.dist v z = 4) (ep : G.Adj v p) (epq : G.Adj p q)
+    (eqr : G.Adj q r) (erz : G.Adj r z) (hu : G.Adj v u) (hu1 : u ≠ x1) (hup : u ≠ p)
+    (nup : ¬ G.Adj u p) : G.Adj x2 q ∨ G.Adj x3 q ∨ G.Adj x3 r := by
+  by_contra hno
+  push Not at hno
+  obtain ⟨n2q, n3q, n3r⟩ := hno
+  have hc := chords_of_far_x1_four hG hC4 hP d1 d2 d3 d4 e01 e12 e23 e34 hz dp dq dr dz ep epq eqr
+    erz
+  have d0 : G.dist v v = 0 := SimpleGraph.dist_self
+  have du : G.dist v u = 1 := dist_eq_one_iff_adj.mpr hu
+  have b0 : G.dist x1 x1 ≤ 0 := by simp
+  have hp1 : x1 ≠ p := by
+    intro h; rw [← h] at epq; have := dle hG erz (dle hG eqr (dle hG epq b0)); omega
+  have nu2 : ¬ G.Adj u x2 := fun h =>
+    c4 hC4 hu h e12.symm e01.symm (ne_d (G := G) (c := v) (by omega)) hu1
+  have nuq : ¬ G.Adj u q := fun h =>
+    c4 hC4 hu h epq.symm ep.symm (ne_d (G := G) (c := v) (by omega)) hup
+  have n2p : ¬ G.Adj x2 p := fun h =>
+    c4 hC4 e01 e12 h ep.symm (ne_d (G := G) (c := v) (by omega)) hp1
+  have n2r : ¬ G.Adj x2 r := fun h => by have := dle hG erz (dle hG h (dle hG e12 b0)); omega
+  have n3z : ¬ G.Adj x3 z := fun h => by have := dle hG h (dle hG e23 (dle hG e12 b0)); omega
+  rcases hc with h | h | h | ⟨-, hyr | hyz⟩
+  · exact n2q h
+  · exact n3q h
+  · exact n3r h
+  · -- induced path `u v p q r y x3 x2`
+    have := ip8 hu.symm ep epq eqr hyr.symm e34.symm e23.symm (by nadj') (by nadj') (by nadj')
+      (by nadj') (by nadj') (by nadj') (by nadj') (by nadj') (by nadj') (by nadj') (by nadj')
+      (by nadj') (by nadj') (by nadj') (by nadj') (by nadj') (by nadj') (by nadj') (by nadj')
+      (by nadj') (by nadj')
+    omega
+  · by_cases hyr : G.Adj y r
+    · have := ip8 hu.symm ep epq eqr hyr.symm e34.symm e23.symm (by nadj') (by nadj') (by nadj')
+        (by nadj') (by nadj') (by nadj') (by nadj') (by nadj') (by nadj') (by nadj') (by nadj')
+        (by nadj') (by nadj') (by nadj') (by nadj') (by nadj') (by nadj') (by nadj') (by nadj')
+        (by nadj') (by nadj')
+      omega
+    · -- induced path `u v p q r z y x3`
+      have := ip8 hu.symm ep epq eqr erz hyz.symm e34.symm (by nadj') (by nadj') (by nadj')
+        (by nadj') (by nadj') (by nadj') (by nadj') (by nadj') (by nadj') (by nadj') (by nadj')
+        (by nadj') (by nadj') (by nadj') (by nadj') (by nadj') (by nadj') (by nadj') (by nadj')
+        (by nadj') (by nadj')
+      omega
+
 end
 
 #print axioms adj_or_adj_of_far_x1_three
 #print axioms eight_le_path_of_hex_leg
 #print axioms eight_le_path_of_oct_leg
 #print axioms chords_of_far_x1_four
+#print axioms adj_x3_q_of_far_x1_three
+#print axioms leg_attach_of_hex
+#print axioms chords_of_far_x1_four'
 
 end OpenMath.K4Ecc4

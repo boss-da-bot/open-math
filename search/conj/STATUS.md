@@ -362,3 +362,14 @@ Setting: connected, C4-free, path G < 8, shortest path v x1 x2 x3 y (d(v,y) = 4)
   (Exhaustive check of all 64 chord sets on these 9 vertices: 14 survive C4/P8, all covered by this disjunction.)
 REMAINING (NOT PROVEN): the legs may attach to the long path (w adjacent to x2, x3, q or z), and the
 distance-4 chord patterns are not closed; the centre case of (K4) stays open.
+
+## 2026-11-28 18:15 CET: centre case, Gemini hints checked in Lean (K4Ecc4.lean)
+Gemini (gemini-4-neon, thinking level low) proposed these; each is now VERIFIED in Lean (standard axioms, no sorry):
+- `adj_x3_q_of_far_x1_three`: the octagon case is impossible; with any u ~ v, u != x1, u !~ x1, u != p the far
+  vertex z at distance 3 forces x3 ~ q (else u v x1 x2 x3 y z q is an induced P8). So d(v,z) = 3 means an
+  induced hexagon v x1 x2 x3 q p with z ~ q.
+- `leg_attach_of_hex`: in that hexagon case every L2-neighbour w of a leg u good for x1 and p is adjacent to
+  x3, q or z (w ~ x2 alone gives u' v u w x2 x3 q z).
+- `chords_of_far_x1_four'`: d(v,z) = 4 with a leg u good for p (u != x1) forces x2 ~ q, x3 ~ q or x3 ~ r.
+REMAINING (NOT PROVEN): hexagon case with every good leg attached to {x3, q, z}; distance-4 case with
+x2~q, x3~q or x3~r. Gemini also sketched restrictions from ecc(q) >= 4 (not yet checked).
