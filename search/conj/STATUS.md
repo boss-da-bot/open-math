@@ -776,3 +776,46 @@ GIRTH-5 REFORMULATION (new observation, paper):
   handled through the 3T/n term.
 
 PROVEN this chunk: nothing new in Lean. G5 is open (it is the average-degree strengthening of Aravind et al. Lemma 16).
+
+## 2026-11-29 00:05 CET: conjecture G5 round (no Gemini)
+
+DATA:
+- G5 (girth >= 5, min degree >= 2 => path >= avgdeg + 2), all connected graphs n = 17: 36,018,317 graphs,
+  min slack 1.294 (search/g5avg/g5_n17.log). Together with the earlier runs: verified for all n <= 17;
+  equality only at C5 and Petersen.
+- Radius 2 only (search/g5avg/r2t.c): every connected girth-5 graph of radius 2, n <= 16 (172,317 graphs at
+  n = 16, trees included), satisfies path >= 2 + avgdeg. Near-tight cases are depth-2 trees (slack 2/n) and
+  C5 and Petersen (slack 0).
+- Random skewed girth-5 graphs n <= 30 (11,989 graphs) and a simulated-annealing search (search/g5avg/sa5.c,
+  n = 16..26) found nothing close: SA minima had slack >= 3.3, so small dense girth-5 graphs are far from tight.
+  Observation: in girth 5, avgdeg^2 <= (sum deg^2)/n <= n - 1 (each vertex v has sum over N(v) of deg <= n - 1),
+  and both tight graphs are Moore graphs with avgdeg = sqrt(n - 1).
+
+ROOTED VERSION AND A FAILED INDUCTION:
+- RC2: in every connected girth-5 graph on n >= 2 vertices, every vertex v starts an induced path with
+  L(v) >= (2m + 2)/n > avgdeg vertices. Holds for all n <= 13 and the random sample (min n*L - 2m = 2, stars).
+  If proven this would give path >= floor(avgdeg) + 1 for girth 5: the first bound with the FULL average degree,
+  one short of G5.
+- The natural Lemma-16 induction (L(v) >= 1 + L(G_u, u), G_u = component of u in G - (N[v] minus u)) does NOT
+  close: the needed step "some u has 1 + (2e_u + 2)/n_u >= (2m + 2)/n" holds for all n <= 14 but FAILS on a
+  29-vertex girth-5 graph (search/g5avg/ce.g6: v with 4 neighbours, a 24-vertex path each of whose vertices is
+  joined to neighbour i mod 4 of v). There every G_u is a long sparse graph whose IH bound (about 2.4) is far
+  below its true rooted path, so an induction on average degree alone loses; a stronger hypothesis (mixing in
+  length or eccentricity) would be needed.
+
+RADIUS 2 PLUS GIRTH 5 STRUCTURE (paper):
+- Centre c, N1 = N(c) independent, each y in N2 has exactly one parent; each class C_x is independent; each
+  N2 vertex has at most one neighbour in each class; two vertices of one class have no common neighbour.
+- Target: path >= 2 + avgdeg = 4 + (2 e2 - 2)/n.
+- Provable piece: take a core H of G[N2] with min degree k; delete C_x minus y (each vertex loses <= 1);
+  Lemma 16 from y gives an induced path of order k + 1 avoiding C_x, then prepend x and c: path >= k + 3
+  (one better than the existing core bound). This needs k >= 1 + (2 e2 - 2)/n and works when |N2| is at most about
+  |N1| (average class size <= 1), but the family has class sizes 5 to 12 and fails it (e.g. D 6 t 5:
+  k = 2 gives 5, need 6.92). Not formalised, since it covers nothing new in the family.
+- With class size t the target is about avgdeg(G[N2]) * t/(t + 1) + 2, i.e. close to G5 for G[N2] itself;
+  parents can still act as connectors (y x' y'), which is why the real paths in the family are so long.
+- End lemma for girth 5 (paper): an induced path non-extendable at end p1 has >= deg(p1) + 2 vertices. A "terminal
+  vertex of degree >= avgdeg" does not always exist (flower of k pentagons sharing a vertex: only the centre has
+  degree >= avgdeg and it is never such an end), so this alone cannot prove G5.
+
+PROVEN this round: nothing new in Lean. G5 and RC2 remain open.
