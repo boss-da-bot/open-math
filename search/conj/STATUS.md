@@ -273,7 +273,7 @@ NOT PROVEN (data / ideas only):
   and (R), but it is a long case analysis and was not completed.
 - Gemini k4b ($0.272, thinking budget ignored, empty answer). Total now $15.08, $4.92 left.
 
-## 2026-11-28 17:45 CET: hand-proof chunk for (K4) (no Gemini, no game searches)
+## 2026-11-28 17:10 CET: hand-proof chunk for (K4) (no Gemini, no game searches)
 VERIFIED in Lean (lean/OpenMath/TwoGeodesics.lean; axioms propext, Classical.choice, Quot.sound; no sorry).
 G connected, C4-free; distances from v; "good" neighbour u = u != x1 and u not adjacent to x1.
 - `eight_le_path_of_geodesics_43`: shortest paths v p1..p4 and v q1 q2 q3, p1 != q1, p1 !~ q1, none of
