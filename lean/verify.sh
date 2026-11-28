@@ -15,8 +15,13 @@ for f in Chung WOWII84 WOWII133 P5Free P6Free P6FreeCore P6FreeMain WOWII133L3 P
   lake env lean OpenMath/$f.lean 2>&1 | grep -E "depends on axioms|error|sorry" -A2 | grep -v "^--$" || true
 done
 
-# Certificate: memory-aware build, then axiom check of P7TCore, P7TMain, and the updated summary.
+# Certificate: memory-aware build, then axiom check of P7TCore, P7TMain, Girth5P8, and the updated summary.
+# P7TMain and Girth5P8 are compiled with -o so the summary (which imports them) sees fresh .olean files.
 python3 ../search/corelemma/buildchunks.py 3.5
-for f in P7TCore P7TMain WOWII133Summary; do
+O=.lake/build/lib/lean/OpenMath
+for f in P7TMain Girth5P8; do
+  lake env lean -o $O/$f.olean -i $O/$f.ilean OpenMath/$f.lean 2>&1 | grep -E "depends on axioms|error|sorry" -A2 | grep -v "^--$" || true
+done
+for f in P7TCore WOWII133Summary; do
   lake env lean OpenMath/$f.lean 2>&1 | grep -E "depends on axioms|error|sorry" -A2 | grep -v "^--$" || true
 done

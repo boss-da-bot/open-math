@@ -1,5 +1,6 @@
 import OpenMath.P7Count
 import OpenMath.P7TMain
+import OpenMath.Girth5P8
 
 /-!
 # WOWII 133: combined ranges
@@ -60,11 +61,58 @@ theorem conjecture133_triangleFree_of_radius_add_l_le_seven [Nontrivial α] (G :
   have : (rad : ℝ) = (G.radius.toNat : ℝ) := rfl
   linarith
 
+/-- **WOWII 133 for connected triangle-free graphs with minimum degree `≥ 3` and `l(G) ≤ 4`**
+(every radius; `rad = 4` uses `Girth5P8`, the other radii `P7TMain`). -/
+theorem conjecture133_triangleFree_minDeg3_of_l_le_four [Nontrivial α] (G : SimpleGraph α)
+    [DecidableRel G.Adj] (h : G.Connected) (hT : ∀ {a b c : α}, G.Adj a b → G.Adj a c → G.Adj b c → False)
+    (hδ : ∀ v, 3 ≤ G.degree v) (hl : l G ≤ 4) :
+    let rad := G.radius.toNat
+    let hasC4 := ∃ a b c d : α, a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧
+      G.Adj a b ∧ G.Adj b c ∧ G.Adj c d ∧ G.Adj d a
+    let cC4 : ℕ := if hasC4 then 0 else 1
+    (rad : ℝ) + l G ^ cC4 ≤ (path G : ℝ) := by
+  by_cases h4 : G.radius.toNat = 4
+  · exact OpenMath.Girth5P8.conjecture133_triangleFree_rad4 h hT hδ hl h4
+  · exact OpenMath.P7TMain.conjecture133_of_l_le_four G h hl h4
+
+/-- Floor form: connected triangle-free graphs with minimum degree `≥ 3` and `l(G) < 5`. -/
+theorem conjecture133_floor_triangleFree_minDeg3_of_l_lt_five [Nontrivial α] (G : SimpleGraph α)
+    [DecidableRel G.Adj] (h : G.Connected) (hT : ∀ {a b c : α}, G.Adj a b → G.Adj a c → G.Adj b c → False)
+    (hδ : ∀ v, 3 ≤ G.degree v) (hl : l G < 5) :
+    let rad := G.radius.toNat
+    let hasC4 := ∃ a b c d : α, a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧
+      G.Adj a b ∧ G.Adj b c ∧ G.Adj c d ∧ G.Adj d a
+    let cC4 : ℕ := if hasC4 then 0 else 1
+    (rad : ℝ) + (⌊l G⌋ : ℝ) ^ cC4 ≤ (path G : ℝ) := by
+  intro rad hasC4 cC4
+  by_cases h4 : G.radius.toNat ≠ 4
+  · exact OpenMath.P7TMain.conjecture133_floor_of_l_lt_five G h hl h4
+  push Not at h4
+  by_cases hC : hasC4
+  · have hc : cC4 = 0 := if_pos hC
+    rw [hc, pow_zero]
+    have hpr := OpenMath.WOWII133.radius_toNat_add_one_le_path G h
+    have hpr' : (G.radius.toNat : ℝ) + 1 ≤ path G := by exact_mod_cast hpr
+    have : (rad : ℝ) = (G.radius.toNat : ℝ) := rfl
+    linarith
+  have hc : cC4 = 1 := if_neg hC
+  rw [hc, pow_one]
+  obtain ⟨u, w, huw⟩ := OpenMath.Girth5P8.exists_dist_ge_radius h
+  have h8 := OpenMath.Girth5P8.eight_le_path_of_girth5 h hC hT hδ (u := u) (w := w) (by omega)
+  have h8' : (8 : ℝ) ≤ path G := by exact_mod_cast h8
+  have hfl : ⌊l G⌋ ≤ 4 := by
+    have := Int.floor_lt.mpr (show l G < ((5 : ℤ) : ℝ) by exact_mod_cast hl); omega
+  have hfl' : (⌊l G⌋ : ℝ) ≤ 4 := by exact_mod_cast hfl
+  have : (rad : ℝ) = 4 := by simp [rad, h4]
+  linarith
+
 /-- **Everything proved here about WOWII 133 (upstream real-valued form), in one statement.**
 The conjecture holds for a connected graph `G` if `G` contains a `C4`, or `l ≤ 3`, or `l ≤ 4` with
-`rad ≠ 4` (the radius-3 slice is included), or `rad + l ≤ 6`, or `l ≤ rad - 1`, or `G` is
-triangle-free with `rad + l ≤ 7`. The remaining open slice for `C4`-free graphs is `3 < l ≤ 4`
-with `rad = 4`. The full conjecture is still open. -/
+`rad ≠ 4` (this includes the slice `rad = 3`, `l ≤ 4`), or `rad + l ≤ 6`, or `l ≤ rad - 1`, or `G`
+is triangle-free with `rad + l ≤ 7`, or `G` is triangle-free with minimum degree `≥ 3` and `l ≤ 4`.
+Within `l ≤ 4`, what remains open for `C4`-free graphs is `3 < l ≤ 4` with `rad = 4` (graphs with a
+triangle or a vertex of degree `≤ 2`). Everything with `l > 4` and `l > rad - 1` is also open, so the
+full conjecture is still open. -/
 theorem conjecture133_proved_cases [Nontrivial α] (G : SimpleGraph α) [DecidableRel G.Adj]
     (h : G.Connected)
     (hcase : (∃ a b c d : α, a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧
@@ -74,19 +122,22 @@ theorem conjecture133_proved_cases [Nontrivial α] (G : SimpleGraph α) [Decidab
       (G.radius.toNat : ℝ) + l G ≤ 6 ∨
       l G ≤ (G.radius.toNat : ℝ) - 1 ∨
       ((∀ {a b c : α}, G.Adj a b → G.Adj a c → G.Adj b c → False) ∧
-        (G.radius.toNat : ℝ) + l G ≤ 7)) :
+        (G.radius.toNat : ℝ) + l G ≤ 7) ∨
+      ((∀ {a b c : α}, G.Adj a b → G.Adj a c → G.Adj b c → False) ∧
+        (∀ v, 3 ≤ G.degree v) ∧ l G ≤ 4)) :
     let rad := G.radius.toNat
     let hasC4 := ∃ a b c d : α, a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧
       G.Adj a b ∧ G.Adj b c ∧ G.Adj c d ∧ G.Adj d a
     let cC4 : ℕ := if hasC4 then 0 else 1
     (rad : ℝ) + l G ^ cC4 ≤ (path G : ℝ) := by
-  rcases hcase with hC | hl | ⟨hl, h4⟩ | hl | hl | ⟨hT, hl⟩
+  rcases hcase with hC | hl | ⟨hl, h4⟩ | hl | hl | ⟨hT, hl⟩ | ⟨hT, hδ, hl⟩
   · exact OpenMath.WOWII133.conjecture133_of_hasC4 G h hC
   · exact OpenMath.WOWII133L3.conjecture133_of_l_le_three G h hl
   · exact OpenMath.P7TMain.conjecture133_of_l_le_four G h hl h4
   · exact conjecture133_of_radius_add_l_le_six G h hl
   · exact OpenMath.WOWII133.conjecture133_of_l_le_radius_sub_one G h hl
   · exact conjecture133_triangleFree_of_radius_add_l_le_seven G h hT hl
+  · exact conjecture133_triangleFree_minDeg3_of_l_le_four G h hT hδ hl
 
 /-- The real-valued form implies the floor form (`⌊l⌋ ≤ l`, and with a `C4` both sides use exponent 0). -/
 theorem floor_of_real [Nontrivial α] (G : SimpleGraph α) [DecidableRel G.Adj]
@@ -109,7 +160,8 @@ theorem floor_of_real [Nontrivial α] (G : SimpleGraph α) [DecidableRel G.Adj]
 
 /-- **Floor form, everything proved here in one statement.**
 The floor form holds if `G` contains a `C4`, or `l < 4`, or `l < 5` with `rad ≠ 4`, or
-`rad + l ≤ 6`, or `l ≤ rad - 1`, or `G` is triangle-free with `rad + l ≤ 7`. -/
+`rad + l ≤ 6`, or `l ≤ rad - 1`, or `G` is triangle-free with `rad + l ≤ 7`, or `G` is triangle-free
+with minimum degree `≥ 3` and `l < 5`. -/
 theorem conjecture133_floor_proved_cases [Nontrivial α] (G : SimpleGraph α) [DecidableRel G.Adj]
     (h : G.Connected)
     (hcase : (∃ a b c d : α, a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧
@@ -119,24 +171,29 @@ theorem conjecture133_floor_proved_cases [Nontrivial α] (G : SimpleGraph α) [D
       (G.radius.toNat : ℝ) + l G ≤ 6 ∨
       l G ≤ (G.radius.toNat : ℝ) - 1 ∨
       ((∀ {a b c : α}, G.Adj a b → G.Adj a c → G.Adj b c → False) ∧
-        (G.radius.toNat : ℝ) + l G ≤ 7)) :
+        (G.radius.toNat : ℝ) + l G ≤ 7) ∨
+      ((∀ {a b c : α}, G.Adj a b → G.Adj a c → G.Adj b c → False) ∧
+        (∀ v, 3 ≤ G.degree v) ∧ l G < 5)) :
     let rad := G.radius.toNat
     let hasC4 := ∃ a b c d : α, a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧
       G.Adj a b ∧ G.Adj b c ∧ G.Adj c d ∧ G.Adj d a
     let cC4 : ℕ := if hasC4 then 0 else 1
     (rad : ℝ) + (⌊l G⌋ : ℝ) ^ cC4 ≤ (path G : ℝ) := by
-  rcases hcase with hC | hl | ⟨hl, h4⟩ | hl | hl | ⟨hT, hl⟩
+  rcases hcase with hC | hl | ⟨hl, h4⟩ | hl | hl | ⟨hT, hl⟩ | ⟨hT, hδ, hl⟩
   · exact floor_of_real G (conjecture133_proved_cases G h (Or.inl hC))
   · exact OpenMath.WOWII133L3.conjecture133_floor_of_l_lt_four G h hl
   · exact OpenMath.P7TMain.conjecture133_floor_of_l_lt_five G h hl h4
   · exact floor_of_real G (conjecture133_proved_cases G h (Or.inr (Or.inr (Or.inr (Or.inl hl)))))
   · exact floor_of_real G (conjecture133_proved_cases G h (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl hl))))))
   · exact floor_of_real G (conjecture133_proved_cases G h
-      (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨hT, hl⟩))))))
+      (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨hT, hl⟩)))))))
+  · exact conjecture133_floor_triangleFree_minDeg3_of_l_lt_five G h hT hδ hl
 
 end OpenMath.WOWII133Summary
 
 #print axioms OpenMath.WOWII133Summary.conjecture133_of_radius_add_l_le_six
 #print axioms OpenMath.WOWII133Summary.conjecture133_triangleFree_of_radius_add_l_le_seven
+#print axioms OpenMath.WOWII133Summary.conjecture133_triangleFree_minDeg3_of_l_le_four
+#print axioms OpenMath.WOWII133Summary.conjecture133_floor_triangleFree_minDeg3_of_l_lt_five
 #print axioms OpenMath.WOWII133Summary.conjecture133_proved_cases
 #print axioms OpenMath.WOWII133Summary.conjecture133_floor_proved_cases

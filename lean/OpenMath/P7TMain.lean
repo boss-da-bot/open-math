@@ -4,7 +4,7 @@ import OpenMath.P7TCore
 # C4-free graphs without an induced P7 have `l(G) ≤ 3` (triangles allowed)
 
 Consequence: WOWII 133 holds for every connected graph with `l(G) ≤ 4` and `rad(G) ≠ 4`
-(this closes the radius-3 slice).
+(this closes the slice `rad(G) = 3`, `l(G) ≤ 4`; `l(G) > 4` stays open).
 -/
 
 namespace OpenMath.P7TMain
