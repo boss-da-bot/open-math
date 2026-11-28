@@ -564,3 +564,41 @@ girth >= 5 graphs (NOT checked). Total Gemini spend $18.64.
 
 OPEN: 133 for l > 4 in general. Most promising unproven route: path >= 2 delta - 1 in girth >= 5 (or E5), plus
 an analogue with rad.
+
+## 2026-11-28 22:30 CET: literature + data for path >= 2 delta - 1 and the rad version (no new Lean)
+
+LITERATURE:
+- Aravind, Cambie, Cames van Batenburg, de Joannis de Verclos, Kang, Patel, "Structure and colour in triangle-free
+  graphs", EJC 28(2) (2021) P2.47, arXiv:1912.13328. Lemma 16: girth >= 5 and min degree d >= 2 gives d! induced
+  paths on d + 2 vertices from every vertex (our `add_two_le_path` is the same bound, also allowing triangles,
+  C4-free only). Lemma 13: K_{2,t}-free, min degree d gives an induced cycle of length >= 2 + ceil((d-1)/(t-1)).
+  Theorem 14: girth >= 16k+5 gives induced cycles of length >= 3 + d(d-1)^k. They remark that for girth 5 an
+  induced cycle of length Omega(d^{3/2}) is only "conceivable" (best possible by ER polarity graphs).
+- Nothing found proving path >= 2 delta - c (or anything beyond delta + O(1)) for induced paths in girth >= 5
+  graphs in terms of the minimum degree. So path >= 2 delta - 1 looks OPEN, not a known lemma to cite.
+- Related but not usable here: K_{s,s}-free min degree d gives an induced path of length d^{1/(2s)}/(2s)
+  (J. Graph Theory, doi 10.1002/jgt.70040); induced linear forests in regular graphs (arXiv:1911.02332).
+
+DATA (all UNPROVEN conjectures, holding on everything tested):
+- path >= 2 delta - 1 (girth >= 5): Petersen tight (5); Robertson graph (only girth-5, delta >= 4 graph on 19
+  vertices) has path 11 vs 7; Hoffman-Singleton 20 vs 13; random girth-5 graphs n = 60..200 (delta 4..7) and
+  long "ring" girth-5 graphs (rad 4..6, delta 3..5) all pass with large slack. Exhaustive girth-5 graphs n <= 15
+  have delta <= 3, so they only test delta = 3.
+- Two-degree girth >= 5 graphs, path >= d + 1 (Gemini av1 claim): holds for all girth-5 graphs n <= 15
+  (E3 above, which includes all two-degree ones), subdivided K_m (m = 4..10), Steiner triple system incidence
+  graphs STS(7), STS(15), STS(31), random two-degree girth-5 graphs. Claim itself not checked as a proof.
+- rad versions on all connected C4-free graphs n <= 14 (8,596,844 at n = 14; search/avg/rad.c, logs rad_n13.log,
+  rad_n14.log): R1 path >= 2 rad + delta - 3 HOLDS (min slack 0, delta <= 2 cases; >= 1 when delta >= 3);
+  R2 path >= 2 rad + degeneracy - 3 HOLDS; R3 path >= 2 rad + l - 3 HOLDS (this is (S)); R4 path >= 2 rad when
+  delta >= 3 HOLDS; diam + rad + delta - 3 FAILS. Small graphs with delta >= 3 have rad <= 3, so the ring graphs
+  were added: all reach 2 rad + delta - 3, and also 133 itself (rad 4..5 with l 6.2..7.5: path >= 11, 12, 13).
+- Why R1 matters: with Chung (path >= 2 rad - 1), R1 for delta >= 4 gives path >= 2 rad + 1, which covers every
+  l < rad + 1, i.e. the near-diagonal |rad - l| < 1 case when delta >= 4.
+
+GEMINI g2d ($0.22, low thinking): asked for path >= 2 delta - 1 in girth >= 5. It could not prove it, nor even
+delta + 3 for delta >= 4; it reproved delta + 2 (Lemma 16) and showed that in a tight case (path = delta + 2) the
+end vertex has degree exactly delta and its pending neighbours biject onto p4..pm, with local rerouting
+giving no contradiction. Total Gemini spend $18.85 (cap $19.50); no further calls planned.
+
+LEAN: nothing new this chunk. R1 would need Chung's induction (on induced subgraphs, which changes min degree)
+combined with the end-greedy, which does not compose directly.

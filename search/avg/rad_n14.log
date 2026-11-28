@@ -1,0 +1,30 @@
+R1 path>=2rad+delta-3 d>=3:0 slack 3.000 r1 D2 dl1 k1 l1.86 path3 M?????????????~~_
+R2 path>=2rad+degen-3 d>=3:0 slack 3.000 r1 D2 dl1 k1 l1.86 path3 M?????????????~~_
+R3 path>=2rad+l-3 d>=3:0 slack 2.143 r1 D2 dl1 k1 l1.86 path3 M?????????????~~_
+R5 path>=diam+rad+delta-3 d>=3:0 slack 2.000 r1 D2 dl1 k1 l1.86 path3 M?????????????~~_
+R1 path>=2rad+delta-3 d>=3:0 slack 2.000 r2 D3 dl1 k1 l1.86 path4 M???????????_?~~?
+R2 path>=2rad+degen-3 d>=3:0 slack 2.000 r2 D3 dl1 k1 l1.86 path4 M???????????_?~~?
+R3 path>=2rad+l-3 d>=3:0 slack 1.143 r2 D3 dl1 k1 l1.86 path4 M???????????_?~~?
+R5 path>=diam+rad+delta-3 d>=3:0 slack 1.000 r2 D3 dl1 k1 l1.86 path4 M???????????_?~~?
+R2 path>=2rad+degen-3 d>=3:0 slack 1.000 r2 D3 dl1 k2 l1.79 path4 M???????????o?n~_
+R5 path>=diam+rad+delta-3 d>=3:0 slack 0.000 r3 D5 dl1 k1 l1.86 path6 M?????????O?o?^}?
+R3 path>=2rad+l-3 d>=3:0 slack 1.000 r3 D4 dl1 k2 l2.00 path6 M?????????W?g?^}?
+R5 path>=diam+rad+delta-3 d>=3:0 slack -1.000 r4 D7 dl1 k1 l1.86 path8 M???????C?W?W?N{?
+R3 path>=2rad+l-3 d>=3:0 slack 0.929 r3 D4 dl1 k2 l2.07 path6 M???????C?[?UAd|?
+R3 path>=2rad+l-3 d>=3:0 slack 0.786 r3 D4 dl1 k2 l2.21 path6 M???????E?U?Y@F}?
+R5 path>=diam+rad+delta-3 d>=3:0 slack -2.000 r5 D9 dl1 k1 l1.86 path10 M??????_E?K?K?Fw?
+R3 path>=2rad+l-3 d>=3:0 slack 0.714 r3 D4 dl1 k2 l2.29 path6 M????A?O@?A?{?B~?
+R1 path>=2rad+delta-3 d>=3:0 slack 1.000 r4 D5 dl1 k2 l2.00 path7 M????A?O@?Y?i?Xo?
+R2 path>=2rad+degen-3 d>=3:0 slack 0.000 r4 D5 dl1 k2 l2.00 path7 M????A?O@?Y?i?Xo?
+R3 path>=2rad+l-3 d>=3:0 slack 0.000 r4 D5 dl1 k2 l2.00 path7 M????A?O@?Y?i?Xo?
+R5 path>=diam+rad+delta-3 d>=3:0 slack -3.000 r6 D11 dl1 k1 l1.86 path12 M????A?oB?E?E?Bo?
+R5 path>=diam+rad+delta-3 d>=3:0 slack -4.000 r7 D13 dl1 k1 l1.86 path14 M???C@_S@OA_A_`??
+R1 path>=2rad+delta-3 d>=3:0 slack 0.000 r7 D7 dl2 k2 l2.00 path13 M???EA_S@OA_A_@_?
+R1 path>=2rad+delta-3 d>=3:1 slack 1.000 r3 D3 dl3 k3 l3.00 path7 M???FAW`agD_K_Q_?
+R2 path>=2rad+degen-3 d>=3:1 slack 1.000 r3 D3 dl3 k3 l3.00 path7 M???FAW`agD_K_Q_?
+R3 path>=2rad+l-3 d>=3:1 slack 1.000 r3 D3 dl3 k3 l3.00 path7 M???FAW`agD_K_Q_?
+R4 path>=2rad (delta>=3) d>=3:1 slack 1.000 r3 D3 dl3 k3 l3.00 path7 M???FAW`agD_K_Q_?
+R5 path>=diam+rad+delta-3 d>=3:1 slack 1.000 r3 D3 dl3 k3 l3.00 path7 M???FAW`agD_K_Q_?
+graphs 8596844
+delta<3: [R1 path>=2rad+delta-3] 0.000 [R2 path>=2rad+degen-3] 0.000 [R3 path>=2rad+l-3] 0.000 [R4 path>=2rad (delta>=3)] 99.000 [R5 path>=diam+rad+delta-3] -4.000
+delta>=3: [R1 path>=2rad+delta-3] 1.000 [R2 path>=2rad+degen-3] 1.000 [R3 path>=2rad+l-3] 1.000 [R4 path>=2rad (delta>=3)] 1.000 [R5 path>=diam+rad+delta-3] 1.000

@@ -1,0 +1,33 @@
+R1 path>=2rad+delta-3 d>=3:0 slack 3.000 r1 D2 dl1 k1 l1.85 path3 L???????????~~
+R2 path>=2rad+degen-3 d>=3:0 slack 3.000 r1 D2 dl1 k1 l1.85 path3 L???????????~~
+R3 path>=2rad+l-3 d>=3:0 slack 2.154 r1 D2 dl1 k1 l1.85 path3 L???????????~~
+R5 path>=diam+rad+delta-3 d>=3:0 slack 2.000 r1 D2 dl1 k1 l1.85 path3 L???????????~~
+R1 path>=2rad+delta-3 d>=3:0 slack 2.000 r2 D3 dl1 k1 l1.85 path4 L?????????O?~}
+R2 path>=2rad+degen-3 d>=3:0 slack 2.000 r2 D3 dl1 k1 l1.85 path4 L?????????O?~}
+R3 path>=2rad+l-3 d>=3:0 slack 1.154 r2 D3 dl1 k1 l1.85 path4 L?????????O?~}
+R5 path>=diam+rad+delta-3 d>=3:0 slack 1.000 r2 D3 dl1 k1 l1.85 path4 L?????????O?~}
+R2 path>=2rad+degen-3 d>=3:0 slack 1.000 r2 D3 dl1 k2 l1.77 path4 L?????????W?n~
+R5 path>=diam+rad+delta-3 d>=3:0 slack 0.000 r3 D5 dl1 k1 l1.85 path6 L???????C?W?^{
+R3 path>=2rad+l-3 d>=3:0 slack 1.000 r3 D4 dl1 k2 l2.00 path6 L???????E?S?^{
+R5 path>=diam+rad+delta-3 d>=3:0 slack -1.000 r4 D7 dl1 k1 l1.85 path8 L??????_E?K?Nw
+R3 path>=2rad+l-3 d>=3:0 slack 0.923 r3 D4 dl1 k2 l2.08 path6 L??????_F?JAdy
+R3 path>=2rad+l-3 d>=3:0 slack 0.769 r3 D4 dl1 k2 l2.23 path6 L??????oD_L@F{
+R5 path>=diam+rad+delta-3 d>=3:0 slack -2.000 r5 D9 dl1 k1 l1.85 path10 L????A?oB?E?Fo
+R3 path>=2rad+l-3 d>=3:0 slack 0.692 r3 D4 dl1 k2 l2.31 path6 L???C@?G?_]?B}
+R1 path>=2rad+delta-3 d>=3:0 slack 1.000 r4 D5 dl1 k2 l2.00 path7 L???C@?GE_T?X_
+R2 path>=2rad+degen-3 d>=3:0 slack 0.000 r4 D5 dl1 k2 l2.00 path7 L???C@?GE_T?X_
+R3 path>=2rad+l-3 d>=3:0 slack 0.000 r4 D5 dl1 k2 l2.00 path7 L???C@?GE_T?X_
+R5 path>=diam+rad+delta-3 d>=3:0 slack -3.000 r6 D11 dl1 k1 l1.85 path12 L???CB?W@_B?B_
+R1 path>=2rad+delta-3 d>=3:1 slack 3.000 r2 D3 dl3 k3 l3.08 path7 L??E@agXAoQ_Bo
+R2 path>=2rad+degen-3 d>=3:1 slack 3.000 r2 D3 dl3 k3 l3.08 path7 L??E@agXAoQ_Bo
+R3 path>=2rad+l-3 d>=3:1 slack 2.923 r2 D3 dl3 k3 l3.08 path7 L??E@agXAoQ_Bo
+R4 path>=2rad (delta>=3) d>=3:1 slack 3.000 r2 D3 dl3 k3 l3.08 path7 L??E@agXAoQ_Bo
+R5 path>=diam+rad+delta-3 d>=3:1 slack 2.000 r2 D3 dl3 k3 l3.08 path7 L??E@agXAoQ_Bo
+R1 path>=2rad+delta-3 d>=3:1 slack 2.000 r3 D3 dl3 k3 l2.54 path8 L??E@_KiAoKcdo
+R2 path>=2rad+degen-3 d>=3:1 slack 2.000 r3 D3 dl3 k3 l2.54 path8 L??E@_KiAoKcdo
+R3 path>=2rad+l-3 d>=3:1 slack 2.462 r3 D3 dl3 k3 l2.54 path8 L??E@_KiAoKcdo
+R4 path>=2rad (delta>=3) d>=3:1 slack 2.000 r3 D3 dl3 k3 l2.54 path8 L??E@_KiAoKcdo
+R3 path>=2rad+l-3 d>=3:1 slack 2.231 r3 D3 dl3 k3 l2.77 path8 L?ABA_gaQWUODW
+graphs 932260
+delta<3: [R1 path>=2rad+delta-3] 1.000 [R2 path>=2rad+degen-3] 0.000 [R3 path>=2rad+l-3] 0.000 [R4 path>=2rad (delta>=3)] 99.000 [R5 path>=diam+rad+delta-3] -3.000
+delta>=3: [R1 path>=2rad+delta-3] 2.000 [R2 path>=2rad+degen-3] 2.000 [R3 path>=2rad+l-3] 2.231 [R4 path>=2rad (delta>=3)] 2.000 [R5 path>=diam+rad+delta-3] 2.000
