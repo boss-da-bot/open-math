@@ -777,7 +777,7 @@ GIRTH-5 REFORMULATION (new observation, paper):
 
 PROVEN this chunk: nothing new in Lean. G5 is open (it is the average-degree strengthening of Aravind et al. Lemma 16).
 
-## 2026-11-29 00:05 CET: conjecture G5 round (no Gemini)
+## 2026-11-28 23:50 CET: conjecture G5 round (no Gemini)
 
 DATA:
 - G5 (girth >= 5, min degree >= 2 => path >= avgdeg + 2), all connected graphs n = 17: 36,018,317 graphs,
@@ -810,8 +810,8 @@ RADIUS 2 PLUS GIRTH 5 STRUCTURE (paper):
 - Provable piece: take a core H of G[N2] with min degree k; delete C_x minus y (each vertex loses <= 1);
   Lemma 16 from y gives an induced path of order k + 1 avoiding C_x, then prepend x and c: path >= k + 3
   (one better than the existing core bound). This needs k >= 1 + (2 e2 - 2)/n and works when |N2| is at most about
-  |N1| (average class size <= 1), but the family has class sizes 5 to 12 and fails it (e.g. D 6 t 5:
-  k = 2 gives 5, need 6.92). Not formalised, since it covers nothing new in the family.
+  |N1| (average class size <= 1), but the family has class sizes 5 to 12 and fails it (e.g. D 6 t 5: e2 = 55, |N2| = 30,
+  the guaranteed core has k = 2, giving 5, need 6.92). Not formalised, since it covers nothing new in the family.
 - With class size t the target is about avgdeg(G[N2]) * t/(t + 1) + 2, i.e. close to G5 for G[N2] itself;
   parents can still act as connectors (y x' y'), which is why the real paths in the family are so long.
 - End lemma for girth 5 (paper): an induced path non-extendable at end p1 has >= deg(p1) + 2 vertices. A "terminal
