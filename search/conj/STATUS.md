@@ -298,7 +298,7 @@ REMAINING (NOT PROVEN):
 - ecc(v) = 4 sub-case: only the hexagon step (geodesics_43) is proven; data: the low-eccentricity vertex is
   ui itself (most configs) or at distance 2-3. Fully open.
 
-## 2026-11-28 17:40 CET: ecc(v) >= 5 case of (K4) CLOSED in Lean
+## 2026-11-28 17:20 CET: ecc(v) >= 5 case of (K4) CLOSED in Lean
 VERIFIED (lean/OpenMath/K4Ecc5.lean, `false_of_K4_ecc_ge_five`; axioms propext, Classical.choice,
 Quot.sound; no sorry; about 7 s). Hypotheses: G connected, C4-free, path G < 8 (no induced P8), every vertex
 has a vertex at distance >= 4 (rad >= 4), I = >= 4 pairwise non-adjacent non-clique-like neighbours of v,
@@ -329,7 +329,7 @@ Possible routes (untried): a discharging variant of K4Reduction that tolerates (
 (the rad-4 P8-free class has l <= 2 on all data, so there is slack); or a two-centre argument using a centre
 neighbour of v (Auger, not formalized).
 
-## 2026-11-28 17:40-18:10 CET: ecc(v) = 4 (centre) case, serious attempt, NOT closed (exploration only)
+## 2026-11-28 17:27 CET: ecc(v) = 4 (centre) case, serious attempt, NOT closed (exploration only)
 Nothing new proven in Lean in this chunk. Findings:
 - Correction to the plan "show sum alpha(N(v)) <= 4n": that is not enough. In the gap (rad 4, 3 < l <= 4) an
   induced P8 already gives path >= 8 >= 4 + l, so the only open graphs are P8-free, where path = 7 (Chung) and
