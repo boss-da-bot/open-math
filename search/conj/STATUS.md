@@ -820,7 +820,7 @@ RADIUS 2 PLUS GIRTH 5 STRUCTURE (paper):
 
 PROVEN this round: nothing new in Lean. G5 and RC2 remain open.
 
-## 2026-11-29 00:35 CET RC2 closure refuted at large n, girth-5 counting argument refuted at n = 17
+## 2026-11-29 00:29 CET RC2 closure refuted at large n, girth-5 counting argument refuted at n = 17
 
 RC2 WITH A TWO-PARAMETER INVARIANT (search/g5avg/clos.c, closbig.py, closbig2.py):
 - Candidate F(G, v) = max(ecc(v) + 1, (2m + 2)/n) closes the Lemma-16 step ("F(G, v) <= 1 + max over u in N(v)
