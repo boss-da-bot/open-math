@@ -272,3 +272,28 @@ NOT PROVEN (data / ideas only):
   hexagon v x1 x2 x3 z2 z1 of the data comes from. A full classification along these lines would prove (K4)
   and (R), but it is a long case analysis and was not completed.
 - Gemini k4b ($0.272, thinking budget ignored, empty answer). Total now $15.08, $4.92 left.
+
+## 2026-11-28 17:45 CET: hand-proof chunk for (K4) (no Gemini, no game searches)
+VERIFIED in Lean (lean/OpenMath/TwoGeodesics.lean; axioms propext, Classical.choice, Quot.sound; no sorry).
+G connected, C4-free; distances from v; "good" neighbour u = u != x1 and u not adjacent to x1.
+- `eight_le_path_of_geodesics_43`: shortest paths v p1..p4 and v q1 q2 q3, p1 != q1, p1 !~ q1, none of
+  p2q2, p2q3, p3q2, p3q3, p4q3 => induced P8. (The hexagon step: one of these 5 edges must exist.)
+- `eight_le_path_of_geodesics_52`: shortest paths v p1..p5 and v q1 q2, p1 != q1, p1 !~ q1, p2 !~ q2,
+  p3 !~ q2 => induced P8.
+- `eight_le_path_of_far_tri`: v p1..p5 shortest, u, u' distinct non-adjacent nbrs of v other than p1,
+  w ~ u, d(v,w) = 2, w ~ p2, w !~ p3 => induced P8 (p5 p4 p3 p2 w u v u').
+- `eight_le_path_of_ecc6`: v p1..p6 shortest, u, u' distinct non-adjacent nbrs of v other than p1,
+  u good, w ~ u with d(v,w) = 2 => induced P8.
+HAND (easy, not in Lean): in a (K4) configuration u1..u4 at v at most one ui equals x1 and at most one is
+adjacent to x1 (v, x1 have <= 1 common neighbour), so >= 2 ui are good. With the lemmas above:
+- (K4) at v forces ecc(v) in {4, 5}.
+- ecc(v) = 5: every second neighbour w of v through a good ui is adjacent to x3 (52 + far_tri), so each
+  good ui has exactly one neighbour at distance 2 from v (C4), v ui w x3 x2 x1 is an induced 6-cycle, the
+  P7 uj v ui wi x3 x4 x5 cannot be extended, and every vertex at distance 5 from v has degree <= 2.
+REMAINING (NOT PROVEN):
+- ecc(v) = 5 sub-case. Data (165 K4 configs at ecc-5 vertices in the 848 radius-3 regression graphs): the
+  vertex of eccentricity <= 3 is always a second neighbour w that lies on a shortest path to a distance-5
+  vertex, i.e. one ui equals x1 and w = x2. Missing lemma: "(K4) at v, ecc(v) = 5, ui = x1 => ecc(x2) <= 3",
+  plus the case with >= 3 good neighbours (all their w's adjacent to x3).
+- ecc(v) = 4 sub-case: only the hexagon step (geodesics_43) is proven; data: the low-eccentricity vertex is
+  ui itself (most configs) or at distance 2-3. Fully open.

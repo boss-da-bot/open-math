@@ -32,6 +32,11 @@ Main results (all machine-checked, axioms propext / Classical.choice / Quot.soun
   (`conjecture133_of_K4`). The remaining l <= 4 gap (rad = 4, 3 < l <= 4, a vertex of degree <= 2) is therefore
   exactly the open statement "(K4) holds for C4-free graphs with rad = 4 and no induced P8". It is checked
   on all such graphs up to 16 vertices but NOT proven.
+- Sub-lemmas towards (K4) (`TwoGeodesics.lean`): in a C4-free graph, two shortest paths out of one vertex of
+  lengths 4 and 3 (or 5 and 2) with different, non-adjacent first vertices and no cross edges between layers
+  >= 2 give an induced P8; consequently a vertex carrying a (K4) configuration in a P8-free graph has
+  eccentricity <= 5 (`eight_le_path_of_ecc6`), and for eccentricity 5 every second neighbour through a
+  'good' neighbour is adjacent to the third vertex of the long shortest path.
 - Chung's theorem path >= 2 rad - 1 (`Chung.lean`).
 - WOWII 133 for rad(G) + l(G) <= 6, and for triangle-free graphs with l(G) <= 4 and rad(G) != 4, or rad(G) + l(G) <= 7
   (`WOWII133Summary.lean`, `P7Count.lean`).
