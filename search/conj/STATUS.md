@@ -401,3 +401,46 @@ WOWII133L4All after it ends).
 - Data check of R1-R4: not run separately. The regression configs are not C4-free P8-free graphs with all
   eccentricities >= 4, so they cannot exercise the far-vertex steps; the full Lean proof replaces that check.
 The e4c sketch above is superseded. Still OPEN: WOWII 133 for l > 4 (with l > rad - 1).
+
+## 2026-11-28 19:10 CET: start on l > 4 (data + one Lean lemma)
+
+Note: the upstream form uses floor(l), so the band 4 < l < 5 (target path >= rad + 4) is not covered by
+`conjecture133_of_l_le_four_all` and is still open.
+
+PROVEN (Lean, `lean/OpenMath/GreedyPath.lean`, standard axioms):
+- `common_card_le_one`: in a C4-free graph two distinct vertices have at most 1 common neighbour.
+- `succ_le_path_of_minDegree`: C4-free, min degree d >= 3 implies an induced path on >= d + 1 vertices
+  (greedy extension: the end of an induced path p1..pm has at most m - 2 blocked neighbours).
+- `conjecture133_of_radius_add_l_le_minDegree_add_one`: real-form 133 when rad + l <= minDegree + 1.
+
+DATA (search/lbig, `lip` = exact longest induced path, `path=N+` means a lower bound):
+| graph | n | rad | l | path | slack |
+|---|---|---|---|---|---|
+| Petersen | 10 | 2 | 3 | 5 | 0 |
+| Heawood | 14 | 3 | 3 | 7 | 1 |
+| Hoffman-Singleton | 50 | 2 | 7 | >= 20 | >= 11 |
+| ER_5 polarity | 31 | 2 | 3.87 | 15 | 9.1 |
+| ER_7 polarity | 57 | 2 | 4.91 | >= 24 | >= 17 |
+| ER_11 / ER_13 | | 2 | 6.95 / 7.96 | >= 40 | large |
+| PG(2,q) incidence q=3,5,7,11 | | 3 | 4, 6, 8, 12 | 11, 26, >=40, >=40 | large |
+| SA (girth-5 start), n=30/40/48 | | 3 | 4.33 / 4.83 / 4.98 | >= 12 (capped) | >= 4 |
+| SA (old run, l recomputed), n=48/56/64 | | 3 | 5.25 / 5.64 / 5.9 | 26 / 30 / >= 35 | >= 17 |
+- Exhaustive: max l over C4-free connected graphs with n <= 16 is 3.5, so l > 4 needs n of about 25+;
+  no exhaustive data exists for l > 4. Every l > 4 graph found has slack >= 4.
+
+UNPROVEN, tested only:
+- (RD) C4-free, min degree >= 3 implies path >= rad + minDegree. 0 violations for all connected C4-free graphs with
+  min degree >= 3, n <= 16 (n=13: 503, n=14: 6059, n=15: 91433, n=16: 1655659 graphs); min slack 0 (Petersen).
+  (RD) would give 133 for every graph with l <= minDegree, in particular all regular C4-free graphs.
+- Generalised (K_t): no vertex with t independent neighbours u having a(u) >= 2 implies l <= t - 1 (the K4Reduction
+  discharging argument generalises on paper; NOT formalised).
+- The local form "(K_{path-rad+1})" is FALSE in general: spider (centre v, legs v-u_i-w_i, k >= 4) has rad 2,
+  path 5, and v has k independent non-cliquelike neighbours; 133 still holds there (l about 2). So a general
+  reduction must be weighted (discharging), not local.
+
+Literature: DeLaVina WOWII lists 133 as open. H. Chen, "Partial Results on the WOWII-133 Graffiti Conjecture"
+(Zenodo 10.5281/zenodo.22054834, AI-generated, not checked): floor(l) <= 2, minimal counterexample with floor(l)=3
+has rad >= 4. K_{s,s}-free min degree d gives induced paths of length d^{1/2s}/2s (JGT); C4-free greedy gives d + 1.
+
+Most promising route: prove (RD) (geodesic from a centre plus greedy extension at the far end), then handle
+irregular graphs (l > minDegree) with weighted discharging generalising K4Reduction.

@@ -10,6 +10,9 @@ Main results (all machine-checked, axioms propext / Classical.choice / Quot.soun
   `K4Centre.conjecture133_of_radius_four_l_le_four`; other radii are `P7TMain.conjecture133_of_l_le_four`
   (C4-free graphs with no induced P7 have l(G) <= 3, `P7TCount.lean`, certificate `P7TC_0.lean`..`P7TC_168.lean`).
   Everything with l(G) > 4 (and l(G) > rad(G) - 1) is still open, so the full conjecture stays OPEN.
+- Greedy induced path: a C4-free graph with minimum degree d >= 3 has an induced path on d + 1 vertices
+  (`GreedyPath.succ_le_path_of_minDegree`), so WOWII 133 (real form) holds whenever rad(G) + l(G) <= minDegree + 1
+  (`GreedyPath.conjecture133_of_radius_add_l_le_minDegree_add_one`). First result valid for some l(G) > 4.
 - C4-free, triangle-free graphs with minimum degree >= 3 and two vertices at distance >= 4 have an induced P8;
   C4-free graphs with minimum degree >= 3 and two vertices at distance >= 5 have an induced P8 (`Girth5P8.lean`).
   Consequence: WOWII 133 for triangle-free graphs with minimum degree >= 3 and l(G) <= 4 (every radius), floor
