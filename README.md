@@ -24,6 +24,10 @@ Main results (all machine-checked, axioms propext / Classical.choice / Quot.soun
 - Exchange argument: every C4-free graph with minimum degree d >= 3 has an induced path on d + 2 vertices
   (`GreedyPath.add_two_le_path`, tight for Petersen), so WOWII 133 holds when rad + l(G) <= minDegree + 2
   (`GreedyPath.conjecture133_of_radius_add_l_le_minDegree_add_two`).
+- Core version: if some nonempty vertex set has every vertex with >= d >= 3 neighbours inside it (e.g. d =
+  degeneracy), a C4-free graph has path >= d + 2 (`GreedyPath.add_two_le_path_of_core`, via
+  `GreedyPath.path_induce_le`), so WOWII 133 holds when rad + l(G) <= d + 2
+  (`GreedyPath.conjecture133_of_radius_add_l_le_core_add_two`).
 - Statement audit (2026-11-28): the Lean statement matches DeLaVina's original wording; see search/conj/STATUS.md.
 - C4-free, triangle-free graphs with minimum degree >= 3 and two vertices at distance >= 4 have an induced P8;
   C4-free graphs with minimum degree >= 3 and two vertices at distance >= 5 have an induced P8 (`Girth5P8.lean`).

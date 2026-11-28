@@ -531,3 +531,36 @@ PROVEN (Lean, `GreedyPath.lean`, standard axioms, no sorry):
   checked line by line and formalised). Tight for Petersen. Improves `succ_le_path_of_minDegree` by one.
 - `conjecture133_of_radius_add_l_le_minDegree_add_two`: real-form 133 when rad + l <= delta + 2.
 Gemini: rd3 $0.19; total $18.16.
+
+## 2026-11-28 21:55 CET: average / weighted direction for l > 4
+
+DATA (search/avg/avg.c, all connected C4-free graphs n = 6..13, 932,260 at n = 13; and girth >= 5 graphs,
+`geng -ctf`, n <= 15, 2,045,279 at n = 15). d = average degree, l as in 133.
+- C4-free, n <= 13: E1 path >= rad + d FAILS (slack -0.77); E3 path >= d + 1 FAILS; E4 path >= l + 2 FAILS
+  (-0.85); E5 path >= 2l - 1 HOLDS (min slack 0 at n = 10); E6 path >= rad + degeneracy HOLDS (min slack 0).
+- Girth >= 5 (there l = d exactly), n <= 15: E1 = 133 holds (min slack 0 at n = 10, 0.133 at n = 15),
+  E3 path >= d + 1 holds, E5 path >= 2d - 1 holds, E6 holds (slack >= 1 for n >= 12).
+- E5 + Chung (path >= 2 rad - 1) would give 133 except when |rad - l| < 1. E5 and E6 are UNPROVEN.
+
+COVERAGE of the proven Lean bounds on larger graphs (search/avg/cov.py; graphs in search/avg/graphs and
+search/lbig): covered: Petersen, Heawood, Hoffman-Singleton, ER_q (q = 5,7,11,13). NOT covered by anything
+proven: inc_q (q = 5,7,11; rad 3, l = delta), random maximal C4-free graphs (n = 64, 120; rad 3, l 4.5..7.7),
+and all SA l > 4 graphs (rad 3, l 5.25..5.91). In all of these l > delta and often l > degeneracy
+(triangle-free random n = 120: delta 5, degeneracy 6, l 7.7), so min-degree or core arguments cannot reach them:
+the typical hard case is rad = 3 with l close to the AVERAGE degree.
+
+PROVEN (Lean, `GreedyPath.lean`, standard axioms, no sorry):
+- `path_induce_le`: path of an induced subgraph <= path G.
+- `add_two_le_path_of_core`: C4-free, nonempty s with every vertex of s having >= d >= 3 neighbours in s gives
+  path >= d + 2 (so path >= degeneracy + 2 when degeneracy >= 3). Generalises `add_two_le_path` to irregular
+  graphs.
+- `conjecture133_of_radius_add_l_le_core_add_two`: real-form 133 when rad + l <= d + 2 for such a core.
+
+GEMINI av1 ($0.48, low thinking): asked for path >= d + c with d the AVERAGE degree in girth >= 5. No general
+proof. Useful points (not formalised): the d/2-core peeling gives path >= floor(d/2) + 3, and the barrier is that
+(a,b)-biregular graphs have d close to 2a while every subgraph has min degree <= a; a min-degree bound
+path >= 2 delta - c would give path > d - c via the core. It claims a proof of path >= d + 1 for (a,b)-biregular
+girth >= 5 graphs (NOT checked). Total Gemini spend $18.64.
+
+OPEN: 133 for l > 4 in general. Most promising unproven route: path >= 2 delta - 1 in girth >= 5 (or E5), plus
+an analogue with rad.

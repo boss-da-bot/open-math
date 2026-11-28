@@ -851,6 +851,78 @@ theorem conjecture133_of_radius_add_l_le_minDegree_add_two [Nontrivial α] (G : 
 
 end OpenMath.GreedyPath
 
+namespace OpenMath.GreedyPath
+
+open SimpleGraph OpenMath.Chung OpenMath.P5Free
+
+variable {α : Type*} [Fintype α] [DecidableEq α] {G : SimpleGraph α}
+
+lemma IP_of_isInducedPath {l : List α} (h : G.isInducedPath l) : IP G l :=
+  ⟨h.1, fun i j hi hj => by simpa using h.2 ⟨i, hi⟩ ⟨j, hj⟩⟩
+
+/-- An induced subgraph has no longer induced path than the whole graph. -/
+lemma path_induce_le (s : Finset α) : path (G.induce (s : Set α)) ≤ path G := by
+  classical
+  apply path_le_of_isInducedPath_length_le
+  intro L hL
+  have hIP : IP G (L.map Subtype.val) :=
+    (IP_of_isInducedPath hL).map Subtype.val_injective (fun _ _ => Iff.rfl)
+  have := length_le_path_of_isInducedPath G _ (isInducedPath_of_IP hIP)
+  simpa using this
+
+/-- **Core version of `path ≥ δ + 2`.** If a C4-free graph has a nonempty vertex set `s`
+in which every vertex has at least `d ≥ 3` neighbours inside `s`, then `path G ≥ d + 2`.
+(So `path G ≥ degeneracy + 2` whenever the degeneracy is at least 3.) -/
+theorem add_two_le_path_of_core [DecidableRel G.Adj] (hC4 : C4free G) {d : ℕ} (hd3 : 3 ≤ d) (s : Finset α)
+    (hs : s.Nonempty) (hdeg : ∀ v ∈ s, d ≤ (G.neighborFinset v ∩ s).card) :
+    d + 2 ≤ path G := by
+  classical
+  obtain ⟨v0, hv0⟩ := hs
+  have : Nonempty (s : Set α) := ⟨⟨v0, hv0⟩⟩
+  have hC4H : C4free (G.induce (s : Set α)) := by
+    rintro ⟨a, b, c, e, hab, hac, hae, hbc, hbe, hce, h1, h2, h3, h4⟩
+    exact hC4 ⟨a.1, b.1, c.1, e.1, fun h => hab (Subtype.ext h), fun h => hac (Subtype.ext h),
+      fun h => hae (Subtype.ext h), fun h => hbc (Subtype.ext h), fun h => hbe (Subtype.ext h),
+      fun h => hce (Subtype.ext h), h1, h2, h3, h4⟩
+  have hdegH : ∀ v, d ≤ (G.induce (s : Set α)).degree v := by
+    intro v
+    rw [← SimpleGraph.card_neighborFinset_eq_degree]
+    have hsub : G.neighborFinset v.1 ∩ s ⊆
+        ((G.induce (s : Set α)).neighborFinset v).map (Function.Embedding.subtype _) := by
+      intro x hx
+      rw [Finset.mem_inter, SimpleGraph.mem_neighborFinset] at hx
+      rw [Finset.mem_map]
+      refine ⟨⟨x, hx.2⟩, ?_, rfl⟩
+      rw [SimpleGraph.mem_neighborFinset]
+      exact hx.1
+    have h1 := Finset.card_le_card hsub
+    rw [Finset.card_map] at h1
+    exact (hdeg v.1 v.2).trans h1
+  have hp := add_two_le_path (G := G.induce (s : Set α)) hC4H hd3 hdegH
+  exact hp.trans (path_induce_le s)
+
+/-- **WOWII 133 (real form) when `rad + l ≤ d + 2` for some `d ≥ 3` and a nonempty set
+in which every vertex has at least `d` neighbours** (e.g. `d` = degeneracy). -/
+theorem conjecture133_of_radius_add_l_le_core_add_two [Nontrivial α] (G : SimpleGraph α)
+    [DecidableRel G.Adj] (h : G.Connected) {d : ℕ} (hd3 : 3 ≤ d) (s : Finset α)
+    (hs : s.Nonempty) (hdeg : ∀ v ∈ s, d ≤ (G.neighborFinset v ∩ s).card)
+    (hl : (G.radius.toNat : ℝ) + l G ≤ d + 2) :
+    let rad := G.radius.toNat
+    let hasC4 := ∃ a b c d : α, a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧
+      G.Adj a b ∧ G.Adj b c ∧ G.Adj c d ∧ G.Adj d a
+    let cC4 : ℕ := if hasC4 then 0 else 1
+    (rad : ℝ) + l G ^ cC4 ≤ (path G : ℝ) := by
+  intro rad hasC4 cC4
+  by_cases hC : hasC4
+  · exact OpenMath.WOWII133.conjecture133_of_hasC4 G h hC
+  have hc : cC4 = 1 := by show (if hasC4 then 0 else 1) = 1; exact if_neg hC
+  have hp := add_two_le_path_of_core (G := G) hC hd3 s hs hdeg
+  have hp' : ((d : ℕ) : ℝ) + 2 ≤ path G := by exact_mod_cast hp
+  rw [hc, pow_one]
+  exact hl.trans hp'
+
+end OpenMath.GreedyPath
+
 #print axioms OpenMath.GreedyPath.succ_le_path_of_minDegree
 #print axioms OpenMath.GreedyPath.conjecture133_of_radius_add_l_le_minDegree_add_one
 #print axioms OpenMath.GreedyPath.dist_add_le_path
@@ -859,3 +931,6 @@ end OpenMath.GreedyPath
 #print axioms OpenMath.GreedyPath.conjecture133_of_l_le_minDegree_sub_half_radius
 #print axioms OpenMath.GreedyPath.add_two_le_path
 #print axioms OpenMath.GreedyPath.conjecture133_of_radius_add_l_le_minDegree_add_two
+#print axioms OpenMath.GreedyPath.path_induce_le
+#print axioms OpenMath.GreedyPath.add_two_le_path_of_core
+#print axioms OpenMath.GreedyPath.conjecture133_of_radius_add_l_le_core_add_two
