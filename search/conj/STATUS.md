@@ -542,7 +542,7 @@ DATA (search/avg/avg.c, all connected C4-free graphs n = 6..13, 932,260 at n = 1
   E3 path >= d + 1 holds, E5 path >= 2d - 1 holds, E6 holds (slack >= 1 for n >= 12).
 - E5 + Chung (path >= 2 rad - 1) would give 133 except when |rad - l| < 1. E5 and E6 are UNPROVEN.
 
-COVERAGE of the proven Lean bounds on larger graphs (search/avg/cov.py; graphs in search/avg/graphs and
+COVERAGE of the proven Lean bounds on larger graphs (search/avg/cov.py; graphs in search/avg/graphs (git-ignored; regenerate with search/rd/rmc4.py n seed tri and from search/lbig/sa_l4.log) and
 search/lbig): covered: Petersen, Heawood, Hoffman-Singleton, ER_q (q = 5,7,11,13). NOT covered by anything
 proven: inc_q (q = 5,7,11; rad 3, l = delta), random maximal C4-free graphs (n = 64, 120; rad 3, l 4.5..7.7),
 and all SA l > 4 graphs (rad 3, l 5.25..5.91). In all of these l > delta and often l > degeneracy
