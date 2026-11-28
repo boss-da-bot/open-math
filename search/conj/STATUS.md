@@ -603,7 +603,7 @@ giving no contradiction. Total Gemini spend $18.85 (cap $19.50); no further call
 LEAN: nothing new this chunk. R1 would need Chung's induction (on induced subgraphs, which changes min degree)
 combined with the end-greedy, which does not compose directly.
 
-## 2026-11-28 23:00 CET: R1 attempt (overnight chunk, no Gemini)
+## 2026-11-28 22:30 CET: R1 attempt (overnight chunk, no Gemini)
 
 PROVEN (Lean, `GreedyPath.lean`, standard axioms, no sorry; one light compile):
 - `exists_dist_eq_of_le`: every distance up to dist(y, x) is realised from y (along a geodesic).
