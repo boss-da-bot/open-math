@@ -328,3 +328,24 @@ Step-2 findings (exploration, nothing proven):
 Possible routes (untried): a discharging variant of K4Reduction that tolerates (K4) failures at centres
 (the rad-4 P8-free class has l <= 2 on all data, so there is slack); or a two-centre argument using a centre
 neighbour of v (Auger, not formalized).
+
+## 2026-11-28 17:40-18:10 CET: ecc(v) = 4 (centre) case, serious attempt, NOT closed (exploration only)
+Nothing new proven in Lean in this chunk. Findings:
+- Correction to the plan "show sum alpha(N(v)) <= 4n": that is not enough. In the gap (rad 4, 3 < l <= 4) an
+  induced P8 already gives path >= 8 >= 4 + l, so the only open graphs are P8-free, where path = 7 (Chung) and
+  133 needs l <= 3, i.e. sum alpha(N(v)) <= 3n. A discharging variant must reach 3n.
+- Auger's centre-neighbour fact holds on all 497 class graphs (every centre has a centre neighbour). Hand
+  attempt: if no neighbour of v is a centre, each neighbour a has a vertex at distance 5, giving geodesics
+  v a1..a4 and v b1..b4 with b1 not in N[a1] and only chords a_i b_(i-1) allowed; the symmetric condition
+  needed to kill those chords is not available, so this route did not give the induced P9. NOT PROVEN.
+- Hand (not in Lean, easy from geodesics_43): if y is at distance 4 via x1 and z has d(x1,z) >= 4 with
+  d(v,z) = 3 (geodesic v p q z), then x3 ~ q or y ~ z, and v x1 x2 x3 q z resp. v x1 x2 x3 y z is an induced
+  path of 6 vertices starting at v. Any good leg u - w at v with w missing all of its last 4 vertices gives an
+  induced P8 (w u v + that path). The case d(v,z) = 4 gives two far vertices and only the P9 chord pattern.
+- Data on the class (497 graphs, n <= 16): ecc-4 vertices have at most 2 pairwise non-adjacent
+  non-clique-like neighbours, ecc-5 vertices at most 1. So (K4) holds there with a lot of room.
+- Data on the 846 (v, K4-config) pairs at ecc-4 vertices of the regression graphs: the legs u_i - w_i do NOT
+  have to attach to one common vertex even when every u_i has ecc >= 4 (18 of 41 such configs), and the
+  vertex of ecc <= 3 is either a neighbour of v or a w_i, with no single canonical choice. This is why the
+  ecc-5 layer argument does not transfer directly.
+REMAINING (NOT PROVEN): (K4) at a centre v (ecc(v) = 4 = rad) of a connected C4-free P8-free graph.
