@@ -252,3 +252,23 @@ min degree >= 3). Cross-check and Lean certificate pending.
 - Assessment: three search designs (far move with unknowns, z-as-centre, pre-placed geodesic) and one shape
   rule all stall. Recommendation: write up the l <= 4 gap as open with conjecture (R)/(K_4) and the data,
   rather than spend more compute.
+
+## 2026-11-28 17:25 CET: new-idea chunk ("finish the conjecture")
+VERIFIED (Lean, standard axioms only: propext, Classical.choice, Quot.sound; no sorry):
+- lean/OpenMath/K4Reduction.lean: `sum_indepNeighborsCard_le_three_mul`, `l_le_three_of_K4`,
+  `conjecture133_of_K4`. Any C4-free graph with (K4) (no vertex with 4 pairwise non-adjacent neighbours that
+  are not "clique-like", i.e. each has a(u) >= 2) has sum_v a(v) <= 3n, so l <= 3, so WOWII 133 holds (any
+  radius). Discharging: clique-like u has deg <= 2 and a(u) <= 1; a(v) <= 3 + #(clique-like nbrs of v).
+  So the last l <= 4 gap is now formally reduced to ONE lemma: (K4) for C4-free, rad = 4, P8-free graphs.
+NOT PROVEN (data / ideas only):
+- Data (all 497 class graphs, n <= 16, C8 excluded): exactly ONE 2-connected block that is not an edge or a
+  triangle; it is a 6-cycle with 0..4 triangles glued on its edges (blocks C6, X7_8, X8_10, X9_12, X10_14);
+  diameter is always 5; cycle rank c = T + 1 (T = #triangles). Identity for C4-free graphs:
+  sum_v a(v) = 2m - 3T, so l = 2 + (2c' - T - 2)/n with c' = c - T; the data c' = 1 gives l <= 2 (conj. R).
+- Literature: Auger (EJC 2008) Lemma 4 / Theorem 1: a centre with no centre neighbour gives an induced path
+  on 2 rad + 1 = 9 vertices, so in the gap every centre has a centre neighbour (not formalised here).
+- Hand idea (unfinished): with geodesic v x1..x4 and y far from x1 (ecc(x1) >= 4, d(v,y) = 3, geodesic
+  v z1 z2 y), the path x4 x3 x2 x1 v z1 z2 y is an induced P8 unless z2 ~ x3 or y ~ x4; this is where the
+  hexagon v x1 x2 x3 z2 z1 of the data comes from. A full classification along these lines would prove (K4)
+  and (R), but it is a long case analysis and was not completed.
+- Gemini k4b ($0.272, thinking budget ignored, empty answer). Total now $15.08, $4.92 left.

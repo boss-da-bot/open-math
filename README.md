@@ -26,6 +26,12 @@ Main results (all machine-checked, axioms propext / Classical.choice / Quot.soun
   to four centres (`RadFourBase.lean`, `RadFourC*.lean`, generators in `search/allTri/`). Consequence: WOWII 133
   holds for minimum degree >= 3 and l(G) <= 4 at every radius (`conjecture133_minDeg3_of_l_le_four`, floor
   form for l(G) < 5). Within rad(G) = 4, 3 < l(G) <= 4 it is still open when some vertex has degree <= 2.
+- Reduction (`K4Reduction.lean`): call (K4) the condition "no vertex has 4 pairwise non-adjacent neighbours,
+  each with two non-adjacent neighbours of its own". Every C4-free graph with (K4) has l(G) <= 3
+  (`l_le_three_of_K4`, a discharging argument), so WOWII 133 holds for every connected graph with (K4)
+  (`conjecture133_of_K4`). The remaining l <= 4 gap (rad = 4, 3 < l <= 4, a vertex of degree <= 2) is therefore
+  exactly the open statement "(K4) holds for C4-free graphs with rad = 4 and no induced P8". It is checked
+  on all such graphs up to 16 vertices but NOT proven.
 - Chung's theorem path >= 2 rad - 1 (`Chung.lean`).
 - WOWII 133 for rad(G) + l(G) <= 6, and for triangle-free graphs with l(G) <= 4 and rad(G) != 4, or rad(G) + l(G) <= 7
   (`WOWII133Summary.lean`, `P7Count.lean`).
