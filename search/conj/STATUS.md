@@ -194,3 +194,25 @@ min degree >= 3). Cross-check and Lean certificate pending.
   (about 4 to 6 more moves). Better next designs: make z a centre as well (labels to z known), or prove a
   separate lemma "a vertex at distance <= 2 from v with ecc >= 4 forces structure X" and use X directly.
 - (K_4) NOT settled; no Lean; no Gemini this chunk (total $14.5931 conservative, $5.41 left).
+
+## 2026-11-28 14:25 CET: z-as-centre design (search/lowdeg/gameZc.c)
+- Far move at z (within distance 2 of v): z becomes a centre, every revealed vertex gets its exact distance
+  to z (all consistent values enumerated), then unless some revealed vertex is already at distance >= 4 from
+  z, a new vertex y with d(z, y) = 4 is added with full labels. All labels stay known. FAR=0 reproduces gameH4c.
+- First regression graph (rad 3): WIN at depth 4 (286k nodes), was OPEN at depth 5 with gameH6c.
+- Running: all 848 regression states and the 41 open states, 3 shards each, depth <= 7.
+- CORRECTION 14:30 CET: the first gameZc build skipped the case where y has no revealed neighbour (S empty).
+  That made it unsound: it "won" 1500 of 1500 soundness states taken from real rad >= 4, P8-free graphs
+  (search/lowdeg/regressNU.py, NU = 2, 8,592 states from the 497 sel*.txt graphs; NU = 3 gives none,
+  consistent with (K_3)). The WIN results above (848 regression, 41 open) are void and were deleted.
+- Fixed gameZc (S empty allowed): soundness sample of 50 real-graph states all OPEN at depth 5 (good).
+  First regression graph: OPEN at depth 4 (6.7M nodes), depth 5 not finished within 7 minutes.
+  So the z-as-centre game does not win the first regression graph inside the 15-minute budget.
+- Structure check on the 894 (graph, v) pairs of h4real.txt (rad-3 graphs carrying the (K_4) configuration
+  at a vertex v with ecc(v) >= 4): the nearest vertex with ecc <= 3 is at distance 1 from v in 694 pairs and
+  distance 2 in 200, never further. So far moves at distance <= 2 are the right kind of move, but the
+  contradiction needs a z-centre plus a length-4 geodesic out of z (about 5 more reveals) on top of the
+  start, i.e. depth >= 6 to 8, which this search cannot reach.
+- Conclusion: (K_4) is NOT proven. Next idea needed: a separate structural lemma (for example: in a C4-free,
+  P8-free graph, a vertex v with 4 independent neighbours of a >= 2 has a vertex at distance <= 2 with
+  ecc <= 3), proved by its own search that starts from the z-geodesic instead of discovering it.
