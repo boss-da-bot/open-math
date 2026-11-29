@@ -41,7 +41,7 @@ up to SLOTS extra neighbours for each designated vertex so its degree is >= 4, g
 8-paths from h and induced 9-paths anywhere by CEGAR. UNSAT would prove N3(h) = empty and hence S7.
 Results: see RESULTS below.
 
-## RESULTS (12:10 CET, 2026-11-29)
+## RESULTS (12:06 CET, 2026-11-29)
 - n3sat2.py 2 3 3 2 (SLOTS_X = 2, SLOTS_S = 3, SLOTS_F = 3, two siblings per p_i), blocking up to 40 paths per
   iteration: UNSAT after 1144 CEGAR iterations (8 s), 87,859 blocking paths. Also UNSAT with 3 siblings per p_i
   (2945 iterations) and with 10 paths per iteration (7391 iterations).
@@ -73,3 +73,12 @@ This contradicts the verified UNSAT. So N3 is empty, contradiction.  QED (modulo
 
 So G5 now holds for every average degree <= 7 (RG+(<=6) for d <= 6, S7 for 6 < d <= 7).
 Corollary: radius-2 graphs with low-degree centres and 6 < d <= 7 are covered (they are girth-5 graphs).
+
+## locsat.py: general local relaxation tool (12:18 CET)
+Spec files define labelled vertices, fixed edges and non-edges, exact neighbourhoods, minimum degrees and nested
+slot trees (SLOTDEPTH); girth is enforced lazily (C3/C4 clauses added by CEGAR, each trivially valid).
+- spec_s7_n3.py (re-encoding of the n3sat2 model): UNSAT, 1269 iterations. Control with no path bound: SAT.
+- spec_s7_n4.py: S7 minimal counterexample, y at distance 4 from a heavy root (path h p x z y, y with a depth-3
+  tree of degree->=4 neighbours, distance facts y's neighbours not adjacent to h, p; their neighbours not
+  adjacent to h): UNSAT in 343 iterations (5 s). This is an independent computer re-proof of Theorem N4 in the
+  S7 setting (P9-free globally), consistent with the referee-checked paper proof. Control: SAT.
