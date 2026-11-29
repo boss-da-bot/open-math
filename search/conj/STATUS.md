@@ -879,6 +879,7 @@ NEW ROOTED CONJECTURES (both imply G5; girth >= 5, connected, has a cycle):
   rooted induced Erdos-Gallai statement for girth 5, the induced analogue of the rooted EG lemma (tight for
   cliques glued at r). It implies RH, and gluing k copies of (R, r) at r shows RH needs exactly this.
   Held for every rooted connected girth-5 graph n <= 16 (54,357,612 rooted graphs at n = 16, min slack 0.125)
+  and every root of every min degree >= 2 graph at n = 17 (612,311,389 rooted graphs, rg_n17.log, no failures),
   and all big test graphs. Near-tight family: root, children, grandchildren, and degree-2 vertices linking back,
   where L(r) = 4 and 2m/(n - 1) -> 3 from below.
 - Rooted G5 (every v has L(v) >= avgdeg + 2) is FALSE already at n = 10 (I?`@C`oF_, rg5.c).
