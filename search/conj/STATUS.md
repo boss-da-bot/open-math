@@ -963,3 +963,15 @@ Details and proofs: search/rgplus/small_cases.md.
   graph is covered by RG+(D <= 6), E2-RG+(7), E2-RG+(8), or E2-RG+(8) + double extension. All paper, none in Lean.
 - Caveat: the family tree2(D, t) is infinite and its avgdeg grows with D and t; members with avgdeg > 9 need
   E2-RG+(l) for larger l. The seven explicit graphs are covered.
+
+## 2026-11-29 03:16 CET checkpoint: radius-2 theorem collected; double extension in Lean
+- search/rgplus/radius2_theorem.md: Theorem R2 (paper). For G connected, girth >= 5, min degree >= 2, a = avgdeg,
+  c with ecc(c) <= 2: induced path >= a + 2 if (A) a <= 6, or (B) a <= 8 and deg(c) >= ceil(a), or (C)
+  l - 1 < a <= l + 1 (l = 5..8), deg(c) >= l, all neighbours of c of degree >= l + 1. Gives 133 for triangle-free
+  C4-free radius-2 graphs meeting one of these at a centre.
+- LEAN (commit babc84b): lean/OpenMath/DoubleExt.lean, theorem double_extension: in a C3/C4-free graph an induced
+  path c p a_1..a_j (j >= 1) with deg(c) >= j + 1 and all neighbours of c of degree >= j + 2 extends to
+  y z c p a_1..a_j. Standard axioms, no sorry. Needs no eccentricity hypothesis. Compiled standalone against
+  the Mathlib oleans in about 2 s and little RAM (fc/ untouched, nothing written there).
+- Lean cost of the rest: E2-RG+(7), E2-RG+(8) need minimal-counterexample induction with vertex deletion plus
+  fractional discharging; estimate thousands of lines. Not started.
