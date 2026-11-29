@@ -42,8 +42,10 @@ int main(int argc, char **argv) {
     double prem = argc > 7 ? atof(argv[7]) : 0.02; if (argc > 8) dumpf = fopen(argv[8], "w");
     // initial tree: e2 -> root with ~sqrt(n) parents; else random recursive tree of depth <= 2 then grow
     int a = 2; while (a * a < n - 1) a++;
-    for (int i = 1; i <= a; i++) tog(0, i);
-    for (int i = a + 1; i < n; i++) tog(i, 1 + (i - a - 1) % a);
+    if (e2) { for (int i = 1; i <= a; i++) tog(0, i);
+        for (int i = a + 1; i < n; i++) tog(i, 1 + (i - a - 1) % a); }
+    else { int dep[128]; dep[0] = 0; int maxd = getenv("MAXD") ? atoi(getenv("MAXD")) : 4;
+        for (int i = 1; i < n; i++) { int j; do j = rand() % i; while (dep[j] >= maxd); tog(i, j); dep[i] = dep[j] + 1; } }
     int best = -1000000, bestn = 0;
     for (long it = 0; it < iters; it++) {
         int u = rand() % n, v = rand() % n; if (u == v) continue;

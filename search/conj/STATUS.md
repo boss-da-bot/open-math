@@ -1030,3 +1030,9 @@ Details and proofs: search/rgplus/small_cases.md.
 - Tried a local-configuration SAT (search/locsat/locsat.py, CEGAR with a free vertex pool): pool symmetry makes the
   lazy cuts explode (100k+ rounds even on the trivial depth-6 sanity case). Abandoned.
 - Now: hand proof that N4 is empty under (K4) hypotheses (no counting needed).
+
+## Checkpoint 04:48 CET
+- Theorem N4 (search/rgplus/k4_n4.md, 7f371b0): any rooted girth-5 graph with non-root degrees >= 4 and L(r) <= 7 has
+  ecc(r) <= 3. So the RG+(7) MC has only layers N1..N3. RG+(7) now reduces to the N3 inequality (N3) in k4_n4.md.
+- Lemma 13 of Aravind-Cambie et al. checked (paper fetched): linear only (induced cycle >= d + 3), nothing new.
+- Direction (a) (sigma = 7 at l = 9): not advanced this round.
