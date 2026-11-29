@@ -164,3 +164,7 @@ S7 degree-free lemmas (to make S7 independent of "N3 degree 4"): spec_s7_u2.py (
   semantics re-encoded; end-to-end test (S7 n3 + chains) UNSAT, CaDiCaL DRAT, drat-trim VERIFIED; SAT control OK.
   L0 split (gen_n4split.py): 6 cases by the distances of z's two further neighbours, with parent chains. Running.
   drat-trim checks serialized (drat_queue.sh): u3x now, then u2y, then b5x.
+- 22:40 CET: L4 split: 29 of 30 cases pathprop UNSAT within minutes (the y_j parents make h-rooted paths visible).
+  Case 6_p6 (all six y_j adjacent to p1, so p1 has degree >= 8) SAT on the depth-0 model: a tree with degree-1
+  leaves, not a genuine obstruction. Rerunning it with deeper slots (6_p6_d: x1, f's depth 1; 6_p6_dq: + q's).
+  Split certificates checked one by one by cert_split.sh (check_loc2 / check2 + Glucose4 DRUP + drat-trim).

@@ -1,3 +1,4 @@
 split/*.log
 split/*.pblk*
 split/*.model
+split/*.chk*
