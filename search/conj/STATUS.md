@@ -911,3 +911,6 @@ Details and proofs: search/rgplus/small_cases.md.
   Tried a shortcut for radius 2 (root = centre, claim L(c) >= avgdeg + 2): FALSE, already with min degree >= 2
   (n = 8, G?qa`o, slack -2; n = 14 slack -8; search/g5avg/ecc2.c). So radius 2 still needs RG+ for larger l.
   Next: RG+(7) (min counterexample has non-root degrees >= 4, ecc <= 4) by the same scheme as l = 6.
+- 02:32 CET: self-contained write-up of RG+(6) and G5 for avgdeg <= 6: search/rgplus/rgplus6_proof.md.
+  l = 7 in progress in small_cases.md: bottom layer N4 has degree <= 5 (proved); N3 vertices of degree >= 6 have
+  <= 1 child and <= 2 laterals (proved); the up-neighbour class, N2 lemma and discharging are open.
