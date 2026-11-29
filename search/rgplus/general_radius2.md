@@ -53,9 +53,9 @@ Goal X <= k(a + b).
 The radius-2 hypothesis is only used to apply E2-RG+(l) at c. Two ways to drop it (paper, short):
  (a) Any radius, l <= 6. RG+(6) holds for every root (rgplus6_proof.md). So for any connected girth-5 graph G
      with 6 < avgdeg <= 7 and a vertex c with deg(c) >= 6 whose neighbours all have degree >= 7: 2m > 5(n - 1),
-     so L(c) >= 7, and the double extension gives an induced path on 9 >= avgdeg + 2 vertices. G5 (and 133 for
-     triangle-free C4-free G, via path >= avgdeg + 2 >= rad + l only when rad <= 2; for 133 in general one needs
-     rad + avgdeg) holds for this class whatever the radius. (avgdeg <= 6 is case (A).)
+     so L(c) >= 7, and the double extension gives an induced path on 9 >= avgdeg + 2 vertices. So G5 holds for
+     this class whatever the radius. WOWII 133 (path >= rad + avgdeg for triangle-free C4-free G) follows from
+     this only when rad <= 2. (avgdeg <= 6 is case (A).)
  (b) Dense 2-ball, l <= 8. Let B = G[ball of radius 2 around c]. B is connected, girth >= 5, ecc_B(c) <= 2, and
      non-root leaves of B peel off without breaking 2m <= (l - 1)(n - 1) (l - 1 >= 2). Induced paths of B from c
      are induced in G. So if 2e(B) > (l - 1)(|B| - 1) for some l <= 8, E2-RG+(l) gives L_G(c) >= l + 1, and the
