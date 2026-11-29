@@ -87,3 +87,16 @@ Charging with c(v) = up-degree + half the same-layer degree: N1 = 1, N2 = 1 + s/
 The open part is N3 vertices with no N4 neighbour and N2 vertices with s = 3, 4. Random maximal rooted graphs
 (search/g5avg/rgrand.c, n <= 30) reach only 2m/(n - 1) = 3.43 (l = 6) and 3.72 (l = 7) against bounds 5 and 6,
 so RG+ looks loose for l >= 6; the tight cases are l = 4 (pentagon matchings) and l = 5 (Petersen, 3.33).
+
+## General reducibility lemma (any l >= 5), replaces the case list above
+Minimal counterexample (R, r) to RG+(l). Let X be a set of non-root vertices such that every vertex outside
+X + r keeps >= 2 neighbours outside X, and e_inc(X) (edges with an end in X) <= (l - 1)|X| / 2. Then R is not a
+counterexample. Proof: K_0 = component of r in R - X is in the class and smaller, so 2e(K_0) <= (l - 1)(|K_0| - 1).
+Any other component K has a vertex k closest to r, at distance d >= 2, reached through some x in X; the prefix of a
+shortest r-x path touches K only at x, so K + x rooted at x has L <= l - (d - 1) <= l - 1, is in the class, and is
+smaller: 2e(K + x) <= (l - 1)|K|. Summing, 2m <= (l - 1)(n - 1 - |X|) + 2 e_inc(X) <= (l - 1)(n - 1).
+Consequences for l = 6 (bound 2.5 edges per removed vertex):
+- no non-root vertex of degree <= 2 (threads, single vertices);
+- no two adjacent degree-3 vertices (5 edges for 2 vertices; the other neighbours lose <= 1 each, no triangle);
+- no vertex of degree 4 with >= 3 degree-3 neighbours, no vertex of degree 5 with 5 degree-3 neighbours;
+- so N4 is empty (each N4 vertex has degree 3 with degree-3 neighbours), ecc(r) <= 3.
