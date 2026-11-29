@@ -54,3 +54,12 @@ OPEN: the "perfect" case, where V2(w) has only s = 5 vertices with all neighbour
 so L(r) <= 8 must kill it through longer paths, e.g. r q_j1 v b_t u_t w u_k y (8 vertices, end y): each of
 the 4 other neighbours of y touches exactly one of q_j1, v, b_t, u_t. A counting argument over the many valid
 (v, t) looks plausible but is not done.
+
+## Ball lemma (03:00 CET)
+For any w in N2 with parent P, B(w) = {w} + S(w) + V2(w) contains no sibling of w (a sibling at distance <= 2
+gives a triangle or C4), so every induced path of H[B(w)] from w extends through r P: L_B(w) <= l - 2, and
+E2-RG+(l - 2) gives 2e(B(w)) <= (l - 3)(|B(w)| - 1), i.e. 2e(H[V2(w)]) <= (l - 5)(s(w) + |V2(w)|).
+For l = 8 and s(w) = 6 this bounds the R5 vertices of V2(w): |A| <= 18 + sum over low v in V2(w) of (3 - deg in V2),
+and with Lambda = low part of V2(w) the deficit (5 - s) summed over S(w) and Lambda is >= max(|Lambda|, 6 - E),
+E = number of edges from Lambda to outside B(w). This gives deficit >= 2 near every s = 6 vertex but the simple
+receiving count needs about 5, so the s = 6 case is still OPEN.
