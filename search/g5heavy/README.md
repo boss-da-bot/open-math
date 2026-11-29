@@ -151,3 +151,5 @@ S7 degree-free lemmas (to make S7 independent of "N3 degree 4"): spec_s7_u2.py (
 - 18:15 CET: b5x pathprop UNSAT (check running). Depth-0 n4 SAT: spurious (h has degree 1, slot leaves of degree 1-2);
   replaced by spec_s8_n4b (h degree >= 8, depth-1 slots on p, x, z). Running: u3x, n4b, u1y, u2y, u2yx.
 - 18:30 CET: b5x checker hit MemoryError at the 4 GB cap (Glucose4 replay); deferred, since u3x (general L2) subsumes it.
+- 18:56 CET: u4x (L1 general, u >= 4) drat-trim s VERIFIED (blk/chk_s8_u4x.txt): L1 CLOSED (SAT-verified, local lemma).
+  u3x (L2) and u2y (L3) pathprop UNSAT; certificates being checked.
