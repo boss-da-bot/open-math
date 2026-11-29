@@ -248,7 +248,7 @@ So every N3 vertex has degree <= 7, and degree 7 forces |U| = 5, |S| = 2, no chi
 "Type I-IV" = the four ways a 7-path can reach x through an up e_i (lateral-lateral-lateral, lateral-child-up,
 child-up-lateral, child-lateral-up); each forces its third vertex into U(x) or into C(pi(e_i)).
 
-## Where the method stands (02:50 CET)
+## Where the method stands (02:40 CET)
 - The l = 6 proof works because a vertex at position l of an induced l-path has only l - 3 "slots" (path vertices
   its other neighbours may touch), a minimal counterexample has non-root degree >= floor((l - 1)/2) + 1, and each
   "never at position l" fact kills one slot. Slack = slots - (min degree - 1): l = 6: 3 - 2 = 1, l = 7: 4 - 3 = 1,
