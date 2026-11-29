@@ -857,3 +857,41 @@ beyond that analysis.
 
 PROVEN this round: nothing new in Lean. RC2 and G5 remain open; two natural proof routes are now ruled out by
 explicit graphs. The exhaustive G5 run at n = 18 (g5_n18.log) is still running in the background.
+
+## 2026-11-29 01:21 CET weighted counting, rooted conjectures RH and RG+, closure fails again at a hub
+
+WEIGHTED COUNTING (search/g5avg/endw.c). Path weight w(P) = deg(v1)^g * prod over v2..vk of (deg - 1)^b. Claim: for
+4 <= k < avgdeg + 2, sum over induced k-paths of w(P) (deg(end) - k + 2) > 0. This is sufficient for G5, since some
+k-path then has an end of degree >= k - 1 and extends (girth-5 end count).
+- Alon-Hoory-Linial style non-backtracking weights (b = -1) FAIL on all 14 bad n = 17 graphs (search/g5avg/cc_bad17.g6).
+- Degree-favouring weights (b = 0.5, 1, 2, 4) pass all girth-5 graphs with min degree >= 2 for n <= 17 (36,018,317 at
+  n = 17, endw_n17.log; worst ratio 0.029 at b = 0.5) and the random 2-cores. But positivity of any weighted sum is
+  only an existence statement ("some k-path ends at a vertex of degree >= k - 1"). No provable estimate of the
+  weighted end-degree distribution was found, so this is not yet a proof route. Margins shrink slowly with n.
+
+NEW ROOTED CONJECTURES (both imply G5; girth >= 5, connected, has a cycle):
+- RH (rh.c, rhbig.c): with D = ceil(avgdeg), every vertex of degree >= D starts an induced path on D + 1 vertices.
+  Then the girth-5 end count extends that path at its start: path >= D + 2 >= avgdeg + 2. Held for all min degree >= 2
+  graphs n <= 17 (rh_n17.log, 36,018,317 graphs, no failures), the 14 bad graphs, all graphs in search/g5 and the
+  4081-vertex hub graphs. n = 18 is running. A purely local version is false: a vertex of any degree can have
+  L = 4 when avgdeg < 3. The plain max-degree greedy fails at n = 15 (27 graphs) but greedy with tie branching works.
+- RG+ (glue.c, rgbig.c): for every vertex r (all other vertices of degree >= 2), L(r) >= 2m/(n - 1) + 1. This is a
+  rooted induced Erdos-Gallai statement for girth 5, the induced analogue of the rooted EG lemma (tight for
+  cliques glued at r). It implies RH, and gluing k copies of (R, r) at r shows RH needs exactly this.
+  Held for every rooted connected girth-5 graph n <= 16 (54,357,612 rooted graphs at n = 16, min slack 0.125)
+  and all big test graphs. Near-tight family: root, children, grandchildren, and degree-2 vertices linking back,
+  where L(r) = 4 and 2m/(n - 1) -> 3 from below.
+- Rooted G5 (every v has L(v) >= avgdeg + 2) is FALSE already at n = 10 (I?`@C`oF_, rg5.c).
+
+BRANCH INDUCTION WITH RH TERMS (clos2.c, closrh.py). Invariant F = max(ecc + 1, [RH on the 2-core component]
+ceil(avgdeg) + 1, optionally RC2 rounded). This closes on all connected girth-5 graphs n <= 14, rx.g6, rnd.g6, ce.g6
+and the first hub graph (11 vs 11, tight). It FAILS on a second hub graph (closbig2_4.edges: C has 4000 vertices with
+avgdeg 7.3, hub degree 80, n = 4081): F(G, hub) = 11 but 1 + max over branches = 10, while RH itself holds there.
+Reason: hub edges raise avgdeg by almost 2 (9.16 vs 7.33 in each branch), and any branch bound capped by the
+branch's own density loses that. Degree-based boosts cannot fix it: a flower of pentagons has a centre of huge
+degree with L = 4. So one-step branch induction with density, eccentricity or degree invariants is dead. The deletion
+(Erdos-Gallai style) proof of RG+ also stalls, because it reduces to "girth 5 and min degree d give an induced path of
+about 2d vertices from r", which is false (Petersen) and in any case open.
+
+LEAN: no new file. The girth >= avgdeg + 3 => G5 item needs a shortest-cycle-is-induced lemma for Mathlib walks.
+That is not cheap, adds no 133 coverage, and compiling now would compete for memory with the running P7T build.
