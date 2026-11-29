@@ -173,3 +173,4 @@ S7 degree-free lemmas (to make S7 independent of "N3 degree 4"): spec_s7_u2.py (
   L0: n4s_22 SAT, spurious (y's degree met by degree-2 leaves of x's slot tree). New split v2 (gen_n4t.py, 60 cases):
   y's three further neighbours labelled with degree >= 4 and depth-1 slots. Running 2 at a time, 2 h caps.
   Note: drat-trim prints "\rs VERIFIED"; scripts now grep '^.?s VERIFIED'.
+- 23:20 CET: L0 split v2: 10 of the first 11 n4t cases UNSAT (all except 22_333, still running). u1yx (L4 unsplit) timed out; irrelevant now that the L4 split closed. 3 n4t workers with locking.
