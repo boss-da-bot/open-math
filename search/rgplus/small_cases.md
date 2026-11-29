@@ -199,4 +199,6 @@ Consequence: G5 holds for avgdeg <= 6 (same argument as for 5: with D = 6 and x 
 give avgdeg < 5). For 133: triangle-free, C4-free graphs of radius 2 with l = avgdeg <= 6 satisfy path >= rad + l.
 Not in Lean. Small-graph data cannot stress Lemmas A and B (rooted graphs with L <= 6 and non-root degrees >= 3
 are very rare for n <= 16: 8 in total), so the check is by careful reading only; l6lem.c and rglem.c run the
-lemma statements on what data exists, with no failures.
+lemma statements on what data exists, with no failures. l6local.c tests local forms (deg >= 5 at depth 3, or at
+depth 2 without the (2,2) shape, forces a low-degree vertex or adjacent degree-3 pair within distance 2) on all rooted
+graphs n <= 15: 116 + 753 premises, no failures, but every premise had such an escape, so this is weak evidence.
