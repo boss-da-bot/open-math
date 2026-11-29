@@ -130,3 +130,6 @@ S7 degree-free lemmas (to make S7 independent of "N3 degree 4"): spec_s7_u2.py (
   running (cert_s7_u1.json.gz). spec_s7_u3d5.py (u >= 3, deg >= 5) running. With N4 (certified) and the main
   certificate (u >= 3, deg 4) this would make S7 independent of k4_n4.md's "N3 degree 4" theorem.
 - S8 runs: u2, u3, b5_d1 hit the memory cap (bad_alloc) unresolved; n4, u1, a4_d1 still unresolved.
+- 14:15: spec_s7_u1.py certified: drat-trim s VERIFIED (813 s, 1,302,552 clauses). Remaining for a degree-free S7:
+  spec_s7_u3d5.py (u >= 3, deg >= 5), three runs unresolved so far.
+- S8: all runs ended unresolved (memory caps). L0-L4 OPEN.
