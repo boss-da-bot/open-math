@@ -1,0 +1,15 @@
+# S8 minimal counterexample (P10-free, heavy root h of degree >= 8, L(h) <= 8), assuming N4(h) empty:
+# an N3 vertex t with 3 up-neighbours x1, x2, x3 (parents p1, p2, p3) and a 4th neighbour f. Degree of t free.
+LP, LH = 10, 9
+NQ = 0
+LABELLED = ['h', 't', 'f'] + [f'{c}{i}' for c in 'px' for i in (1, 2, 3)] + [f's{i}{j}' for i in (1, 2, 3) for j in (1, 2)]
+LABELLED += [f'q{j}' for j in range(1, NQ + 1)]
+EDGES = [('h', f'p{i}') for i in (1, 2, 3)] + [(f'p{i}', f'x{i}') for i in (1, 2, 3)] + [('t', f'x{i}') for i in (1, 2, 3)]
+EDGES += [('t', 'f')] + [(f'p{i}', f's{i}{j}') for i in (1, 2, 3) for j in (1, 2)] + [('h', f'q{j}') for j in range(1, NQ + 1)]
+NONEDGES = []
+MINDEG = {v: 4 for v in ['t', 'x1', 'x2', 'x3', 'f'] + [f's{i}{j}' for i in (1, 2, 3) for j in (1, 2)] + [f'q{j}' for j in range(1, NQ + 1)]}
+LAYERS = {'h': 0, 'p1': 1, 'p2': 1, 'p3': 1, 'x1': 2, 'x2': 2, 'x3': 2, 't': 3,
+          's11': 2, 's12': 2, 's21': 2, 's22': 2, 's31': 2, 's32': 2}
+for j in range(1, NQ + 1): LAYERS[f'q{j}'] = 1
+LB = {'f': 2}
+UB = {'f': 3}
