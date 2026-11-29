@@ -108,3 +108,10 @@ spec_s8_n4.py is N4 empty. Symmetry images of blocking clauses (NIMG) are sound 
 forbids induced P10 among all its vertices.
 Status 12:55: all five S8 runs unresolved after thousands of CEGAR rounds. Calibration: the same k=3 model with
 P11 instead of P10 is also unresolved after 1500 rounds, so slow progress is not evidence either way.
+
+## S8 local runs, 13:25 CET
+- Memory: the full-size S8 runs grow to several GB of clauses (one OOM kill, two bad_alloc at a 3 GB cap) without a
+  verdict after 10k-30k rounds: spec_s8_n4, u2, u3, a4, b5 all UNRESOLVED.
+- Small relaxations (one sibling per parent, no extra root neighbours, leaf slots): spec_s8_a4_small.py and
+  spec_s8_b5_small.py are SAT. The witnesses rely on degree-1 leaf slots, so this only says the radius is too
+  small; it does not refute the lemmas. Depth-1 slot trees (spec_s8_*_d1.py, ~100 vertices) are running.

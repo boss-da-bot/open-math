@@ -176,17 +176,18 @@ while True:
     added = 0
     # lazy girth
     for a in range(N):
+        if added > 20000: break
         for b in adj[a]:
             if b < a: continue
             for c in adj[b]:
                 if c == a: continue
                 if c in adj[a] and c > b:
                     S.add_clause([-E(a, b), -E(b, c), -E(a, c)]); added += 1
-                    if (a, b, c) not in CYCSET: CYCSET.add((a, b, c)); CYC.append([a, b, c])
+                    if os.environ.get('PATHS_OUT') and (a, b, c) not in CYCSET: CYCSET.add((a, b, c)); CYC.append([a, b, c])
                 for d in adj[c]:
                     if d != b and d != a and d in adj[a] and min(a, b, c, d) == a and b < d:
                         S.add_clause([-E(a, b), -E(b, c), -E(c, d), -E(d, a)]); added += 1
-                        if (a, b, c, d) not in CYCSET: CYCSET.add((a, b, c, d)); CYC.append([a, b, c, d])
+                        if os.environ.get('PATHS_OUT') and (a, b, c, d) not in CYCSET: CYCSET.add((a, b, c, d)); CYC.append([a, b, c, d])
     if added == 0:
         P = []
         paths(adj, act, LH, idx['h'], KBLOCK, P)
@@ -197,7 +198,7 @@ while True:
             for R in (images([names[v] for v in p]) if NIMG and gens else [tuple(names[v] for v in p)]):
                 PP.append([idx[v] for v in R])
         for p in PP:
-            BLOCKED.append([names[v] for v in p])
+            if os.environ.get('PATHS_OUT'): BLOCKED.append([names[v] for v in p])
             c = [-E(p[i], p[i + 1]) for i in range(len(p) - 1)]
             c += [E(p[i], p[j]) for i in range(len(p)) for j in range(i + 2, len(p))]
             S.add_clause(c); added += 1
