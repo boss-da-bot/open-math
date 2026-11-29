@@ -33,3 +33,12 @@ Script check (centre 0): t_15_6: a 15, b 90 <= 195, H connected, D = 8. t_20_5: 
 D = 8. Both covered: G5 and WOWII 133 hold for them by theorem (avgdeg 7.34, 7.59).
 In tree2(D, t) terms the condition is t <= D - 2.
 t_12_10 (a 12, b 120 = a(a - 2), D = 9) would follow from full RG+(7). t_8_12 (b 96 > 48) is not covered.
+
+## Corollary (G5 and 133, radius 2)
+Let G be connected, girth >= 5, min degree >= 2, D = ceil(avgdeg(G)) <= 8, and c a vertex with ecc(c) = 2,
+d = deg(c) >= D, G - N[c] connected and n - 1 - d <= d(d - 2). Then G has an induced path on >= avgdeg + 2
+vertices (Theorem B at root c gives L(c) >= D + 1, then extend at c). For triangle-free C4-free G of radius 2 this
+is WOWII 133. Without the size condition the same holds for D <= 7 (e2_rgplus7_proof.md).
+Disconnected G - N[c]: the argument runs per component Q of H with a parent class meeting Q; components meeting
+<= 2 classes are single vertices or edges. A sufficient condition is sum over components Q meeting a_Q >= 3
+classes of |Q|/(a_Q - 2) <= |N1|.

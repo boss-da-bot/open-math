@@ -112,8 +112,9 @@ Since |S(w)| + |D(w)| = deg(w) - 1 >= 4: if |S(w)| <= 1 then |D(w)| >= 3, agains
 |S(w)| = 2 by (iii), |D(w)| = 2 by (ii), deg(w) = 5, and both children have degree 3.
 
 ## Step 5. Discharging
-Each y in N3 has 3 <= deg(y) <= 4 (Lemma A) and sends (5 - deg(y))/|U(y)| >= 0 to each of its up-neighbours. This
-moves charge without changing Phi. Afterwards every N3 vertex has charge 0; an N2 vertex of degree <= 4 has charge
+Each y in N3 has 3 <= deg(y) <= 4 (Lemma A), so its charge deg(y) - 5 is negative; it passes this deficit on,
+lowering the charge of each of its up-neighbours by (5 - deg(y))/|U(y)| and raising its own to 0. This moves charge
+without changing Phi. Afterwards every N3 vertex has charge 0; an N2 vertex of degree <= 4 has charge
 <= 0; an N2 vertex of degree >= 5 has degree 5 and two children of degree 3 with at most 3 up-neighbours each, so its
 charge is <= 1 - 2(2/3) < 0. So Phi <= 0 < 3|N1|, i.e. 2m < 5(n - 1), contradicting the choice of (R, r).
 (As usual, if N1 were empty R = {r} and there is nothing to prove.)
