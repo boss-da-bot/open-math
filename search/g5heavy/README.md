@@ -136,3 +136,13 @@ S7 degree-free lemmas (to make S7 independent of "N3 degree 4"): spec_s7_u2.py (
 - 14:40 final: S8 last attempt (spec_s8_a4 = L1 degree-4 case, 120k rounds; spec_s8_n4 = L0, 92k rounds; 3.5 GB
   caps, no images) unresolved. spec_s7_u3d5 (S7 u >= 3, deg >= 5) unresolved after 15k-20k rounds, solves now
   minutes each. S8 lemmas L0-L4 remain OPEN.
+
+## Round "grind 8" (2026-11-29)
+- pathprop.cpp: CaDiCaL + IPASIR-UP propagator (lazy C4 / induced-path clauses, every clause logged to .pblk;
+  re-verified independently by check_loc2.py + Glucose4 DRUP + drat-trim). Up to 256 vertices (std::bitset).
+- S7 degree-free: spec_s7_u3d5 (N3 vertex, u >= 3, deg >= 5) UNSAT, drat-trim VERIFIED (blk/s7_u3d5.pblk.gz).
+  With the earlier certificates this removes the dependence of S7 on the "N3 degree 4" theorem (k4_n4.md).
+  S7 still relies on E2-RG+(7).
+- S8 lemmas on the depth-0 slot model: u1, a4, b5, u4 SAT. Models are trees whose slot leaves have degree 1;
+  not genuine obstructions (leaves violate delta >= 4). Depth-0 local balls are too small for P10.
+  Next: deeper slot trees (spec_s8_a4x, spec_s8_a4xs), model2.py parent chains.
