@@ -56,3 +56,34 @@ with D + 2 >= avgdeg + 2 vertices. Graphs with a cycle and leaves reduce to the 
 not lower avgdeg when m >= n).
 For 133 this gives: triangle-free, C4-free graphs of radius 2 with l = avgdeg <= 5 satisfy path >= rad + l
 (only l <= 4 was covered before). Not yet in Lean.
+
+## Reduction lemma (any l >= 5)
+Let (R, r) be a counterexample to RG+ for a fixed l (2m > (l - 1)(n - 1), L(r) <= l) with n minimal. Then every
+vertex other than r has degree >= 3 and > (l - 1)/2.
+- Degree 2: take a maximal thread T = v_1..v_t of non-root degree-2 vertices, attached to u and w.
+  If u != w and R - T stays connected, delete T: t vertices, t + 1 edges, 2(t + 1) <= (l - 1)t for l >= 5, u and
+  w keep degree >= 2, and L does not grow (induced subgraph). If R - T splits, split R into the side R_u that
+  contains r and the piece T + R_w + u, rooted at u: an induced path from u in the piece extends a shortest r-u
+  path (no edges between the two sides except u v_1), so its L is <= l; apply minimality to both parts and add.
+  If u = w (T + u is a cycle of length >= 5, so t >= 4): delete T, and if u drops to degree 1, also u and the
+  leaf chain this creates; every deletion here costs at most (l - 1)/2 edges per vertex.
+- Degree 3 <= d <= (l - 1)/2 (only for l >= 7): delete v; neighbours have degree >= 3, so they keep >= 2. Pieces
+  of R - v not containing r are rooted at v and handled by minimality the same way.
+So for l = 5, 6 it suffices to treat non-root minimum degree >= 3.
+
+l = 5 again, short: with non-root degrees >= 3, (a) and (b) above force N3 to be empty, (c) forces every N2 vertex
+to have exactly 2 neighbours in N2, so 2m = 2|N1| + 4|N2| = 4(n - 1) - 2|N1|.
+
+## l = 6 (partial, non-root degrees >= 3)
+ecc(r) <= 4. Proven so far:
+- Every N4 vertex y has exactly 3 neighbours, all in N3. Each of them has degree 3, its other two neighbours are in
+  N2, and it is adjacent to no other N4 vertex. (A neighbour z of y off a chain r p a x y ends the maximal path
+  r p a x y z, so N(z) = {y, a child of p, a neighbour of a}; comparing three chains forces the parents to
+  differ and caps deg(y) at 3.)
+- Every N3 vertex has at most 4 neighbours in N2, and every N2 vertex has at most 4 neighbours in N2. (Index
+  argument: a third neighbour u of a_i must end maximal 6-paths for all but one other index j, and a vertex can be
+  adjacent to at most one p_j and one a_j without a 4-cycle.)
+Charging with c(v) = up-degree + half the same-layer degree: N1 = 1, N2 = 1 + s/2, the N4 groups average 9/4.
+The open part is N3 vertices with no N4 neighbour and N2 vertices with s = 3, 4. Random maximal rooted graphs
+(search/g5avg/rgrand.c, n <= 30) reach only 2m/(n - 1) = 3.43 (l = 6) and 3.72 (l = 7) against bounds 5 and 6,
+so RG+ looks loose for l >= 6; the tight cases are l = 4 (pentagon matchings) and l = 5 (Petersen, 3.33).
