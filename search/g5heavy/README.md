@@ -157,3 +157,4 @@ S7 degree-free lemmas (to make S7 independent of "N3 degree 4"): spec_s7_u2.py (
 - 20:40 CET: Glucose4 hits its int32 allocator limit on the u2y CNF; added cert_cadical.sh (independent CNF rebuild by check_loc2 NOSOLVE=1, standalone CaDiCaL DRAT, drat-trim).
 - 21:13 CET: u2y, u3x certificates: CNFs rebuilt (12.7M / 14.6M clauses), standalone CaDiCaL solving (DRAT 3.8 / 2.6 GB so far). b5x drat-trim still running. n4b, u1y, u1yx unresolved.
 - 21:45 CET: u1y (L4) timed out at 4 h, no answer. u2y drat-trim MEMOUT at 4.5 GB; rerunning with 9 GB. New L4 model spec_s8_u1yxf (depth-1 slots on x1, y's, f's).
+- 22:02 CET: u3x (L2) independently rebuilt CNF (14.6M clauses) is UNSAT under standalone CaDiCaL; drat-trim on the 5 GB DRAT now running (7 GB cap). n4b (L0) timed out at 4 h, unresolved. Still running: u1yx, u1yxf (L4), u2y CaDiCaL re-solve (L3), b5x drat-trim.
