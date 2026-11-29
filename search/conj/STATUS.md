@@ -1075,3 +1075,15 @@ Details and proofs: search/rgplus/small_cases.md.
   has locally consistent neighbourhoods, so a global argument is needed); the ecc-2 part of (K4) (greedy in G[N2]
   guarantees only 4 vertices, 6 are needed).
 - Stopping here: the next step is a multi-hour Lemma B7 plus discharging, better done fresh with a second reader.
+
+## Round "G5 first" (started 11:48 CET, 2026-11-29), checkpoint 12:20 CET
+- NEW: G5 for average degree <= 7 (Theorem S7, search/g5heavy/README.md, de8df3c). Global minimal-counterexample
+  argument instead of a rooted one: the S7 minimal counterexample has delta >= 4, degree-4 vertices form a forest,
+  and every heavy vertex h (degree >= 7) has L(h) <= 7 by single extension, so (H4) holds at h; k4_n4.md then gives
+  ecc(h) <= 3 and N3 degrees 4; N3 empty contradicts E2-RG+(7); N3 nonempty gives a leaf t with 3 up-neighbours,
+  and a local SAT relaxation (girth 5, degrees >= 4, no induced 9-path anywhere, no induced 8-path from h) is UNSAT,
+  re-checked by an independent encoding with Glucose4 + drat-trim (s VERIFIED).
+  Status: paper + verified SAT certificate; depends on k4_n4.md and E2-RG+(7) (both referee CORRECT) and the new
+  soundness argument of the relaxation (needs a second read). Not in Lean.
+- Theorem N4 independently re-proved by SAT in the S7 setting (locsat.py, spec_s7_n4.py, 5e87e8d).
+- Next: S8 (average degree in (7, 8], P10-free). Testing whether the same local lemmas hold with P10.
