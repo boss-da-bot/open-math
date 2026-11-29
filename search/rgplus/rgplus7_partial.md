@@ -24,6 +24,38 @@ among positions 1..4. So deg(end) <= 5 and a vertex of degree >= 6 never ends an
      or b_j (from depth 3 or 4): deg(x_i) <= 3, against (P1).
 So the MC has ecc(r) <= 4: layers N1, N2, N3, N4.
 
+## The last layer N4 (03:54 CET)
+Notation: for x in N3, U(x) = N2-neighbours, S(x) = N3-neighbours, D(x) = N4-neighbours; for y in N4, U(y) = N3-
+neighbours, S(y) = N4-neighbours.
+(L2) G[N4] is a matching. If y z t is a path in N4, take x in U(y), a in U(x), p = pi(a): r p a x y z t is induced
+     (t ~ x is a C4, z ~ x a triangle), and t's other neighbours (in N3 u N4) can only touch a or x: deg(t) <= 3.
+     So every y in N4 has |U(y)| >= 3.
+(L1) Every x in N3 has |D(x)| <= 1. Let y in D(x), x' in U(y) - x, a in U(x), p = pi(a); x' is not adjacent to a
+     (C4 a x y x'). For t in D(x') - y, r p a x y x' t is induced (t ~ x is a C4) and t can only touch a or x:
+     deg(t) <= 3. So D(x') = {y} for every x' in U(y) (each y has |U(y)| >= 2).
+Lemma A7. Every y in N4 has degree <= 5.
+Proof. Let deg(y) >= 6, so y ends no induced 7-path and k = |U(y)| >= 5; U(y) = {x_1..x_k}, D(x_i) = {y}.
+Step 1: no x_i has an N3-neighbour. Let u in S(x_i). For j != i and a in U(x_j) with u not ~ a, the path
+  r pi(a) a x_j y x_i u is induced (u ~ x_j is a C4 through y), so u's other neighbours touch distinct vertices among
+  pi(a), a, x_j (r is out of reach from N3): deg(u) = 4 and some neighbour of u touches x_j. Call j valid if such
+  an a exists. For invalid j every N2-neighbour of x_j is adjacent to u, so x_j has exactly one, a_j, and u ~ a_j.
+  The vertices touching x_j (valid j) and the a_j (invalid j) are 2k - 2 distinct... precisely, they are k - 1
+  distinct neighbours of u (two of them coinciding gives a C4 through y), so a valid j gives deg(u) >= k >= 5 > 4.
+  Hence all j != i are invalid. For distinct j, j' != i the path r pi(a_j) a_j u x_i y x_j' is induced; x_j' has
+  neighbours y, a_j' (adjacent to u) and N3-neighbours, which can only touch a_j (u is already touched by a_j', and
+  pi(a_j) is out of reach from N3): deg(x_j') <= 3. Contradiction.
+Step 2: so each x_i has U(x_i) = N(x_i) - y, of size >= 3. Fix u in U(x_i).
+  (i) Every N3-neighbour e of u has U(e) = {u}: for a in U(e) - u, r pi(a) a e u x_i y is induced (pi(a) = pi(u) is a
+      C4 a e u pi(u); a ~ x_i is a C4 a x_i u e; e ~ y is a C4 e y x_i u) and would end at y.
+  (ii) Every N2-neighbour e of u has S(e) = {u}: for a in S(e) - u, r pi(a) a e u x_i y is induced (pi(a) = pi(u)
+      is a C4 pi(u) a e u) and would end at y.
+  For j != i pick a in U(x_j) with a not ~ u and pi(a) != pi(u) (x_j has >= 3 N2-neighbours, at most one of each
+  kind by C4). Then r pi(a) a x_j y x_i u is induced, so u's other neighbours touch distinct vertices among
+  r, pi(a), a, x_j. pi(u) takes r; by (i) an N3-neighbour of u touches none of pi(a), a, x_j (x_j has no
+  N3-neighbour by Step 1); by (ii) an N2-neighbour of u touches pi(a) or x_j but not a. With deg(u) >= 4, u has
+  exactly two neighbours besides x_i and pi(u): one in C(pi(a)) and one in U(x_j). That holds for each of the
+  k - 1 >= 4 indices j, and the U(x_j)-neighbours differ for different j (C4 through y): contradiction. QED.
+
 ## Degree form
 Sum over N1 of degrees = |N1| + |N2|, so 2m <= 6(n - 1) iff
   Phi := sum_{N2} (deg - 5) + sum_{N3 u N4} (deg - 6) <= 4|N1|.
