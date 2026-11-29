@@ -142,3 +142,61 @@ a_b a child of P.
 q_j, and then b ends a maximal path, so a_b is adjacent to q_j or u_j; a_b is a child of P != q_j, so a_b ~ u_j.
 b is a child of at most one q_j, so with s(w) >= 4 there are two indices j, k with a_b ~ u_j, u_k, and
 w u_j a_b u_k is a 4-cycle. Contradiction.
+
+## RG+(6) is proved (paper proof, 2026-11-29 03:30 CET)
+Statement: (R, r) connected, girth >= 5, non-root degrees >= 2, L(r) <= 6  =>  2m <= 5(n - 1).
+Take a minimal counterexample. By the lemmas above: non-root degrees >= 3, no two adjacent non-root degree-3
+vertices, ecc(r) <= 3 (layers N1, N2, N3), every N2 vertex has exactly one N1 neighbour (its parent pi).
+Notation: for a in N2, S(a) = neighbours in N2, D(a) = neighbours in N3 (children), C(p) = children of p in N1;
+for y in N3, U(y) = neighbours in N2, S(y) = neighbours in N3. A vertex at position 6 of an induced 6-path from r
+ends a maximal path, so its other neighbours touch distinct path vertices among positions 1..3 and its degree is
+<= 4. Every "path is induced" claim below is checked chord by chord: each chord closes a triangle or a 4-cycle,
+or joins depth classes that differ by 2, except the ones named.
+Degree form: 2m = |N1| + sum_{v != r} deg(v), and sum over N1 of (deg - 5) = |N2| - 4|N1|, so 2m <= 5(n - 1) iff
+  Phi := sum_{a in N2} (deg(a) - 4) + sum_{y in N3} (deg(y) - 5) <= 3|N1|.
+
+Lemma A. Every y in N3 has degree <= 4.
+Suppose deg(y) >= 5, so y is never at position 6. Then:
+(a1) x in U(y), b in S(x): S(b) = {x}  [else r pi(a) a b x y is induced, a in S(b) - x].
+(a2) x in U(y), y'' in D(x) - y: U(y'') = {x}  [else r pi(c) c y'' x y, c in U(y'') - x].
+(b1) z in S(y), c in U(z): S(c) is empty  [else r pi(a) a c z y].
+(b2) z in S(y): S(z) = {y}  [else r pi(c') c' z' z y, z' in S(z) - y, c' in U(z')].
+If z in S(y) exists: deg(z) >= 3 gives two up-neighbours c_1, c_2. Fix x in U(y). If some c = c_i is not a child
+of pi(x), r pi(x) x y z c is induced (c not ~ x by (b1)), so c's children other than z are children of x, at most
+one; deg(c) >= 3 forces D(c) = {z, e} with e in D(x) - y and U(e) containing c, against (a2). So c_1, c_2 are both
+children of pi(x): 4-cycle. Hence S(y) is empty and t = |U(y)| = deg(y) >= 5. For x_i in U(y) and a neighbour u of
+x_i other than y and its parent: if u in D(x_i), (a2) leaves u only N3 neighbours besides x_i, and for each j != i
+the induced path r p_j x_j y x_i u makes each of them adjacent to x_j; two indices j give a 4-cycle, so deg(u) = 1.
+If u in S(x_i), (a1) gives N(u) = {pi(u), x_i} + D(u); for every j != i with u not a child of p_j, the induced
+path r p_j x_j y x_i u puts D(u) inside D(x_j); t >= 5 leaves two such j, a 4-cycle unless D(u) is empty, so
+deg(u) = 2. Either way deg(u) < 3, so deg(x_i) = 2. Contradiction.
+
+Lemma B. If w in N2 has degree >= 5, then deg(w) = 5, |S(w)| = |D(w)| = 2 and both children have degree 3.
+Let P = pi(w); w is never at position 6, which gives (each by the 6-path in brackets):
+F1 u in S(w), b in S(u) - w: S(b) - u lies in C(P)   [r pi(a) a b u w]
+F2 u in S(w), y' in D(u): U(y') - u lies in C(P)     [r pi(c) c y' u w]
+F3 y in D(w), x' in U(y) - w: S(x') lies in C(P)     [r pi(b) b x' y w]
+F4 y in D(w), z in S(y): U(z) lies in C(P), so U(z) = {c_z} is a single child of P.
+(i) Every child y of w has |U(y)| >= 2. If U(y) = {w}, y has lateral z_1, z_2 with distinct c_1, c_2 in C(P), and
+r P c_1 z_1 y z_2 is induced, so N(z_2) = {y, c_2, z'} with z' ~ c_1. deg(z_1) = 3 too. If |S(y)| = 2 then y and
+z_1 are adjacent degree-3 vertices; if |S(y)| >= 3 the path through c_3 forces z' ~ c_3 as well, a 4-cycle P c_1 z' c_3.
+(ii) |D(w)| <= 2, and if it is 2 both children have degree 3. For children y_k != y_k' pick x'_k in U(y_k) - w,
+Q_k = pi(x'_k) != P. r Q_k x'_k y_k w y_k' is induced, so y_k' has degree 3 with one neighbour in C(Q_k) and one
+adjacent to x'_k. With three children, the two readings for y_1 (from k = 2, 3) either put one vertex next to two
+children of the same Q, or put a child of Q_3 into S(f) for some f in U(y_1) - w, against F3.
+(iii) If |S(w)| >= 2 then the u_i in S(w) have no children: for y' in D(u_i) and j != i, r q_j u_j w u_i y' is
+induced (q_j = pi(u_j)); by F2 the other N2 neighbours of y' are children of P, which touch neither q_j nor u_j,
+so deg(y') <= 2. So each u_i has some b in S(u_i) - w, and if b is not a child of q_j, r q_j u_j w u_i b is induced
+and (F1, D(u_j) empty) leaves N(b) = {pi(b), u_i}. So b is a child of every q_j, j != i, and |S(w)| <= 2.
+Since |S(w)| + |D(w)| = deg(w) - 1 >= 4, (ii) and (iii) give |S(w)| = |D(w)| = 2.
+
+Discharging. Each y in N3 sends (5 - deg(y))/|U(y)| >= 0 (Lemma A) to each up-neighbour. N3 vertices end at 0.
+An N2 vertex of degree <= 4 ends <= 0. An N2 vertex of degree >= 5 has degree 5 and two degree-3 children with at
+most 3 up-neighbours each, so it ends at <= 1 - 2(2/3) < 0. Hence Phi <= 0 < 3|N1|, so 2m < 5(n - 1): the minimal
+counterexample does not exist. RG+(6) holds.
+
+Consequence: G5 holds for avgdeg <= 6 (same argument as for 5: with D = 6 and x of maximum degree, L(x) <= 6 would
+give avgdeg < 5). For 133: triangle-free, C4-free graphs of radius 2 with l = avgdeg <= 6 satisfy path >= rad + l.
+Not in Lean. Small-graph data cannot stress Lemmas A and B (rooted graphs with L <= 6 and non-root degrees >= 3
+are very rare for n <= 16: 8 in total), so the check is by careful reading only; l6lem.c and rglem.c run the
+lemma statements on what data exists, with no failures.

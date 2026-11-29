@@ -896,3 +896,14 @@ about 2d vertices from r", which is false (Petersen) and in any case open.
 
 LEAN: no new file. The girth >= avgdeg + 3 => G5 item needs a shortest-cycle-is-induced lemma for Mathlib walks.
 That is not cheap, adds no 133 coverage, and compiling now would compete for memory with the running P7T build.
+
+## 2026-11-29 03:35 CET: rooted conjecture RG+ for small L (paper proofs, no Gemini)
+Details and proofs: search/rgplus/small_cases.md.
+- RG+ (girth >= 5, root r, other degrees >= 2, L(r) <= l => 2m <= (l - 1)(n - 1)) is PROVEN ON PAPER for l <= 6:
+  l = 4 exactly (2m = 3(n - 1) - |N1|), l = 5, and l = 6 via a minimal-counterexample argument (general
+  reducibility lemma, depth lemma ecc <= l - 3, then two local lemmas and a short discharging).
+- Consequence (paper): G5 holds for avgdeg <= 6, so WOWII 133 holds for triangle-free, C4-free graphs of radius 2
+  with l = avgdeg <= 6. Lean still covers only l <= 4; nothing new in Lean (P7T build holds most of the RAM).
+- Checks: l = 4, 5 statements verified on all rooted graphs n <= 16 (l45check.c). The l = 6 lemmas are only
+  lightly testable (few small graphs with non-root degrees >= 3 and L <= 6); no failures (l6lem.c, rglem.c).
+- Open: general l. The reducibility and depth lemmas hold for every l >= 5; the local lemmas are l = 6 specific.
