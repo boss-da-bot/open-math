@@ -914,3 +914,18 @@ Details and proofs: search/rgplus/small_cases.md.
 - 02:32 CET: self-contained write-up of RG+(6) and G5 for avgdeg <= 6: search/rgplus/rgplus6_proof.md.
   l = 7 in progress in small_cases.md: bottom layer N4 has degree <= 5 (proved); N3 vertices of degree >= 6 have
   <= 1 child and <= 2 laterals (proved); the up-neighbour class, N2 lemma and discharging are open.
+
+## 2026-11-29 02:46 CET checkpoint: E2-RG+(7) proven on paper; one more rad-2 family member covered
+
+- NEW (paper, search/rgplus/e2_rgplus7_proof.md): RG+(7) for roots of eccentricity <= 2. Minimal counterexample
+  has s >= 3 on N2 (peeling inside the class), s <= 5 (two families of 7-vertex induced paths through a vertex w
+  with s(w) >= 6 force a C4), and vertices with s = 5 are surrounded by >= 10 vertices with s = 3; discharging
+  gives sum s <= 4|N2|. Not in Lean (P7T build still holds most of the RAM).
+- Consequence via the centre shortcut: G5, hence 133, holds for rad-2 family member t_10_8 (avgdeg 6.90).
+  Checked by script: all 7 family graphs have rad 2, girth 5, and centre 0 of degree D >= ceil(avgdeg).
+- CORRECTION: the 02:22 addendum and rgplus6_proof.md named the wrong files (t_10_8, t_12_10). RG+(6) covers
+  t_6_5 (4.92) and t_8_6 (5.68). Fixed in both files.
+- Family now: covered t_6_5, t_8_6, t_10_8. Open: t_8_12, t_15_6, t_20_5 (need E2-RG+(8)), t_12_10 (needs E2-RG+(9)).
+- Next: E2-RG+(8). Started: minimal counterexample has s >= 3, no two adjacent s = 3 vertices, and s <= 7
+  (sketch: s >= 8 forces s = 3 on both ends of an edge). Open: discharging for s = 6, 7.
+- Background: g5_n18 and rh_n18 still running.
