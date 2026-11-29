@@ -115,3 +115,12 @@ P11 instead of P10 is also unresolved after 1500 rounds, so slow progress is not
 - Small relaxations (one sibling per parent, no extra root neighbours, leaf slots): spec_s8_a4_small.py and
   spec_s8_b5_small.py are SAT. The witnesses rely on degree-1 leaf slots, so this only says the radius is too
   small; it does not refute the lemmas. Depth-1 slot trees (spec_s8_*_d1.py, ~100 vertices) are running.
+
+## Soundness fix (13:30 CET)
+The first u = 1 / u = 2 specs labelled both the siblings s_ij of p_i and the up-neighbours y_j of t's N3
+neighbours as distinct vertices. They can coincide (p_i s f_j t x_i is a 5-cycle, allowed), so those specs were
+UNSOUND; no result from them is used. Fixed: siblings removed, p_i gets degree slots (depth 1) instead, so the
+greedy choice may reuse an already chosen y_j. All labelled vertices in the other specs are provably distinct
+(C3/C4 or layer arguments, see s7_proof.md section 3 and the spec headers).
+S7 degree-free lemmas (to make S7 independent of "N3 degree 4"): spec_s7_u2.py (u = 2, deg >= 5) is UNSAT
+(6784 rounds, fixed spec, certificate pending); spec_s7_u3.py, spec_s7_u1.py running.
