@@ -954,3 +954,12 @@ Details and proofs: search/rgplus/small_cases.md.
   t_20_5 (E2-RG+(8)). Open: t_12_10 (avgdeg 8.11, needs E2-RG+(9) or full RG+(7) via class deletion).
 - Random search (e2sa.c) for E2 instances with L(r) <= 7, 8: best margins -134 .. -195, far from tight.
 - Next: E2-RG+(9) (min s is 4 there and adjacent low pairs are not reducible; 5-cycles of s = 4 vertices are).
+
+## 2026-11-29 03:09 CET checkpoint: all 7 rad-2 family graphs covered on paper
+- NEW (paper, search/rgplus/double_extension.md): at a centre c of eccentricity 2, an induced path from c on L0
+  vertices extends by two at the c end (a fresh neighbour z of c, then a child of z) when deg(c) >= L0 - 1 and all
+  neighbours of c have degree >= L0. With E2-RG+(8) this gives G5 for 7 < avgdeg <= 9 under those degree conditions.
+- t_12_10 (avgdeg 8.105) is covered this way. Table: search/rad2/coverage_table.md (script coverage.py): every family
+  graph is covered by RG+(D <= 6), E2-RG+(7), E2-RG+(8), or E2-RG+(8) + double extension. All paper, none in Lean.
+- Caveat: the family tree2(D, t) is infinite and its avgdeg grows with D and t; members with avgdeg > 9 need
+  E2-RG+(l) for larger l. The seven explicit graphs are covered.
