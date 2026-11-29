@@ -126,4 +126,4 @@ avgdeg = 2m/n < 5, false; so L(x) >= 7 = D + 1. Take an induced path on D + 1 ve
 (reverse it): x has >= D - 1 neighbours besides its path neighbour, at most D - 2 of them are blocked by (E)-type
 counting, so the path extends to D + 2 >= avgdeg + 2 vertices.
 WOWII 133 (path >= rad + l, l = avgdeg for girth >= 5): holds on paper for every triangle-free, C4-free graph of
-radius 2 with l <= 6 (and radius 1 is a star). This covers the rad-2 family members t_10_8 and t_12_10.
+radius 2 with l <= 6 (and radius 1 is a star). This covers the rad-2 family members t_6_5 (avgdeg 4.92) and t_8_6 (avgdeg 5.68). (Corrected 02:44 CET; an earlier version named the wrong files.)

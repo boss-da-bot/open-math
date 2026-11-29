@@ -907,7 +907,7 @@ Details and proofs: search/rgplus/small_cases.md.
 - Checks: l = 4, 5 statements verified on all rooted graphs n <= 16 (l45check.c). The l = 6 lemmas are only
   lightly testable (few small graphs with non-root degrees >= 3 and L <= 6); no failures (l6lem.c, rglem.c).
 - Open: general l. The reducibility and depth lemmas hold for every l >= 5; the local lemmas are l = 6 specific.
-- 02:22 CET addendum: covered by this on paper: the rad-2 family members t_10_8 (l 4.92) and t_12_10 (l 5.68).
+- 02:22 CET addendum: covered by this on paper: the rad-2 family members t_6_5 (l 4.92) and t_8_6 (l 5.68). [Label corrected at 02:44 CET: an earlier version wrongly named t_10_8 and t_12_10.]
   Tried a shortcut for radius 2 (root = centre, claim L(c) >= avgdeg + 2): FALSE, already with min degree >= 2
   (n = 8, G?qa`o, slack -2; n = 14 slack -8; search/g5avg/ecc2.c). So radius 2 still needs RG+ for larger l.
   Next: RG+(7) (min counterexample has non-root degrees >= 4, ecc <= 4) by the same scheme as l = 6.
