@@ -126,6 +126,39 @@ def paths(adj, act, L, start, limit, out):
                 path.append(w); on.add(w); rec(); path.pop(); on.discard(w)
         rec()
         if len(out) >= limit: return
+# symmetry images of blocking clauses. Every path clause is valid for ANY vertex sequence (the model forbids induced
+# LP-paths everywhere and induced LH-paths from h), so images are always sound; generators only matter for usefulness.
+import random
+random.seed(1)
+NIMG = int(os.environ.get('NIMG', '0'))
+gens = []
+def rename_fn(mp):
+    def f(v):
+        head, dot, tail = v.partition('.')
+        return mp.get(head, head) + dot + tail
+    return f
+for mp in spec.get('SYMGEN', []):
+    gens.append(rename_fn(mp))
+kids = {}
+for sl, o in owner.items(): kids.setdefault(o, []).append(sl)
+def swap_fn(o, i, j):
+    pi, pj = f'{o}.{i}', f'{o}.{j}'
+    def f(v):
+        if v == pi or v.startswith(pi + '.'): return pj + v[len(pi):]
+        if v == pj or v.startswith(pj + '.'): return pi + v[len(pj):]
+        return v
+    return f
+for o, ks in kids.items():
+    for i in range(len(ks) - 1):
+        gens.append(swap_fn(o, i, i + 1))
+def images(P):
+    out = {tuple(P)}; frontier = [tuple(P)]; tries = 0
+    while len(out) < NIMG and tries < NIMG * 4:
+        tries += 1
+        Q = random.choice(list(out)); g = random.choice(gens)
+        R = tuple(g(v) for v in Q)
+        if all(v in idx for v in R): out.add(R)
+    return out
 t0 = time.time(); it = 0
 while True:
     it += 1
@@ -159,7 +192,11 @@ while True:
         paths(adj, act, LH, idx['h'], KBLOCK, P)
         Q = []
         paths(adj, act, LP, None, KBLOCK, Q)
+        PP = []
         for p in P + Q:
+            for R in (images([names[v] for v in p]) if NIMG and gens else [tuple(names[v] for v in p)]):
+                PP.append([idx[v] for v in R])
+        for p in PP:
             BLOCKED.append([names[v] for v in p])
             c = [-E(p[i], p[i + 1]) for i in range(len(p) - 1)]
             c += [E(p[i], p[j]) for i in range(len(p)) for j in range(i + 2, len(p))]
