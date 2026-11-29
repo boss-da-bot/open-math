@@ -174,3 +174,4 @@ S7 degree-free lemmas (to make S7 independent of "N3 degree 4"): spec_s7_u2.py (
   y's three further neighbours labelled with degree >= 4 and depth-1 slots. Running 2 at a time, 2 h caps.
   Note: drat-trim prints "\rs VERIFIED"; scripts now grep '^.?s VERIFIED'.
 - 23:20 CET: L0 split v2: 10 of the first 11 n4t cases UNSAT (all except 22_333, still running). u1yx (L4 unsplit) timed out; irrelevant now that the L4 split closed. 3 n4t workers with locking.
+- 00:25 CET: L0: 28 of 31 started n4t cases UNSAT; the hard ones have all three v's at distance 3 (vc = 333). Refinement v3 (gen_n4u.py): label the v_i's N2 parents a_i (distinct by girth) and split on their N1 parents (partition + whether p), 7 subcases per 333 case, 35 total, running.
