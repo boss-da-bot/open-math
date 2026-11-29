@@ -1062,3 +1062,16 @@ Details and proofs: search/rgplus/small_cases.md.
   This is the RG+(7) analogue of Lemma A in the RG+(6) proof. Paper only; deserves a careful second read.
 - Consequence: in the degree form Phi = sum_N2 (deg - 5) + sum_N3 (deg - 6) <= 4|N1| all N3 terms are <= 0. What is left
   is the N2 side (Lemma B7: N2 vertices of degree >= 6, which never end an induced 7-path) and the discharging.
+
+## Final checkpoint of the last run (05:27 CET)
+- New since 05:13: lemma nu (6c23305) and lemma xi (ca65956): N3 vertices with 5 or 6 up-neighbours are impossible.
+  THEOREM (paper): under (H4) every N3 vertex has degree exactly 4 (k4_n4.md, summary header c0e56ab).
+- Reduction (5b5888b): in the MC, G[N3] is a forest and sum_{N3}(|U| - 2) = 2 c3 (c3 = number of its components), so
+  RG+(7) follows from c3 <= 2|N1| + (4|N2| - sum_N2 s)/2. Lemma omicron (33eb9ad): each component is a tree of
+  diameter <= 3 (an 8-vertex induced path otherwise).
+- Consolidated state: search/rgplus/rgplus7_state.md (045727c).
+- Tried and not closed: a bound on c3 (needs an N2 Lemma B7 for degree >= 6 plus a discharging merged with the E2
+  one; reducibility only gives lower bounds on c3); (K4) at the N3 layer (a degree-4 N3 vertex with 4 up-neighbours
+  has locally consistent neighbourhoods, so a global argument is needed); the ecc-2 part of (K4) (greedy in G[N2]
+  guarantees only 4 vertices, 6 are needed).
+- Stopping here: the next step is a multi-hour Lemma B7 plus discharging, better done fresh with a second reader.
