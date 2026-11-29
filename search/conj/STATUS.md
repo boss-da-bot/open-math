@@ -1021,3 +1021,12 @@ Details and proofs: search/rgplus/small_cases.md.
   (psi_check.py) is uninformative on random graphs (slack >= 10). N3-layer lemma and discharging still open.
 - E2-RG+(9): still reduced to sigma = 7; the chain method gives U >= -1 there and yields nothing. Stalled.
 - Decision: stop new attacks; report now (both remaining targets need a genuinely new idea, not more case work).
+
+## Checkpoint 04:37 CET
+- New angle: core reformulation (search/dense/README.md, b494d87). RG+(7) follows from (K4): no rooted girth-5 graph
+  with all non-root degrees >= 4 and L(r) <= 7. Dense searches never produce such a core; E2 cores with s >= 3 appear
+  only from l = 9 on. Caveat: (K4) for an arbitrary root implies every girth-5 graph with min degree 4 has an induced
+  path on 8 vertices, which is beyond the known delta + 2 bound, so it may be hard.
+- Tried a local-configuration SAT (search/locsat/locsat.py, CEGAR with a free vertex pool): pool symmetry makes the
+  lazy cuts explode (100k+ rounds even on the trivial depth-6 sanity case). Abandoned.
+- Now: hand proof that N4 is empty under (K4) hypotheses (no counting needed).
