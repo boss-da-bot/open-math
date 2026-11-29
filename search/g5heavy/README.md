@@ -168,3 +168,8 @@ S7 degree-free lemmas (to make S7 independent of "N3 degree 4"): spec_s7_u2.py (
   Case 6_p6 (all six y_j adjacent to p1, so p1 has degree >= 8) SAT on the depth-0 model: a tree with degree-1
   leaves, not a genuine obstruction. Rerunning it with deeper slots (6_p6_d: x1, f's depth 1; 6_p6_dq: + q's).
   Split certificates checked one by one by cert_split.sh (check_loc2 / check2 + Glucose4 DRUP + drat-trim).
+- 22:50 CET: L4 split: case 6_p6 UNSAT on the deeper model 6_p6_d (x1 and f's depth-1 slots). So all 30 L4 cases are
+  pathprop UNSAT; 29 already drat-trim VERIFIED (split/*.chk), 6_p6_d being certified.
+  L0: n4s_22 SAT, spurious (y's degree met by degree-2 leaves of x's slot tree). New split v2 (gen_n4t.py, 60 cases):
+  y's three further neighbours labelled with degree >= 4 and depth-1 slots. Running 2 at a time, 2 h caps.
+  Note: drat-trim prints "\rs VERIFIED"; scripts now grep '^.?s VERIFIED'.

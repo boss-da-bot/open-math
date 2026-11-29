@@ -8,4 +8,4 @@ if [ ! -s /tmp/$v.drat ]; then
     /tmp/cadical/build/cadical -q --binary=false /tmp/$v.cnf /tmp/$v.drat >> chk_s8_$v.log 2>&1 ) || exit 1
 fi
 ( ulimit -v ${3:-10000000}; /tmp/drat-trim/drat-trim /tmp/$v.cnf /tmp/$v.drat -t 40000 2>&1 | grep -v WARN | tail -5 >> chk_s8_$v.log )
-grep -q "^s VERIFIED" chk_s8_$v.log && rm -f /tmp/$v.cnf /tmp/$v.drat
+grep -q "^.\?s VERIFIED" chk_s8_$v.log && rm -f /tmp/$v.cnf /tmp/$v.drat

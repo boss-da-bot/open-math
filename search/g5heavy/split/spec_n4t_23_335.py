@@ -1,0 +1,55 @@
+# S8 minimal counterexample (P10-free, heavy root L(h) <= 8), y at distance 4. UNSAT => N4(h) empty.
+LP, LH = 10, 9
+LABELLED = ['h', 'p', 'x', 'z', 'y']
+EDGES = [('h', 'p'), ('p', 'x'), ('x', 'z'), ('z', 'y')]
+NONEDGES = [('h', 'x'), ('h', 'z'), ('h', 'y'), ('p', 'z'), ('p', 'y'), ('x', 'y')]
+MINDEG = {'p': 4, 'x': 4, 'z': 4, 'y': 4}
+SLOTDEPTH = {'y': 3}
+for i in range(3):
+    NONEDGES += [('h', f'y.{i}'), ('p', f'y.{i}')]
+    for j in range(3):
+        NONEDGES += [('h', f'y.{i}.{j}')]
+for i in range(3):
+    for j in range(3):
+        for k in range(3):
+            pass
+LAYERS = {'h': 0, 'p': 1, 'x': 2, 'z': 3, 'y': 4}
+# n4b: h has degree >= 8 (q1..q7 besides p); p, x, z get depth-1 slots.
+NQ = 7
+LABELLED += [f'q{j}' for j in range(1, NQ + 1)]
+EDGES += [('h', f'q{j}') for j in range(1, NQ + 1)]
+for j in range(1, NQ + 1): MINDEG[f'q{j}'] = 4; LAYERS[f'q{j}'] = 1
+SLOTDEPTH.update({'p': 1, 'x': 1, 'z': 1})
+
+# ---- case n4t_23_335
+SLOTDEPTH.pop('z', None); SLOTDEPTH.pop('y', None)
+MINDEG['z'] = 4
+PARENTED = {}
+NONEDGES = [(a, b) for a, b in NONEDGES if not (a.startswith('y.') or b.startswith('y.'))]
+LABELLED += ['w1']
+EDGES += [('z', 'w1')]
+LAYERS['w1'] = 2
+MINDEG['w1'] = 4
+PARENTED['w1'] = 1
+LABELLED += ['w2']
+EDGES += [('z', 'w2')]
+LAYERS['w2'] = 3
+MINDEG['w2'] = 4
+PARENTED['w2'] = 2
+LABELLED += ['v1']
+EDGES += [('y', 'v1')]
+LAYERS['v1'] = 3
+MINDEG['v1'] = 4
+SLOTDEPTH['v1'] = 1
+PARENTED['v1'] = 2
+LABELLED += ['v2']
+EDGES += [('y', 'v2')]
+LAYERS['v2'] = 3
+MINDEG['v2'] = 4
+SLOTDEPTH['v2'] = 1
+PARENTED['v2'] = 2
+LABELLED += ['v3']
+EDGES += [('y', 'v3')]
+LAYERS['v3'] = 5
+MINDEG['v3'] = 4
+SLOTDEPTH['v3'] = 1
