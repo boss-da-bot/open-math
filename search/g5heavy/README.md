@@ -1,0 +1,75 @@
+# G5 above average degree 6: the minimal-counterexample reduction (WOWII 133, girth 5)
+
+Status labels: PAPER = argued on paper here, not yet independently re-read; DATA = checked by computer only;
+OPEN = not proven.
+
+## Statement S7
+S7: every graph of girth >= 5 with average degree d > 6 has an induced path on 9 vertices.
+S7 is exactly G5 for 6 < d <= 7 (the target there is an induced path on >= d + 2 vertices, i.e. on 9 vertices).
+
+## Minimal counterexample (PAPER)
+Let G be a counterexample to S7 with n minimal. Then:
+- (M1) delta(G) >= 4. Deleting v of degree <= 3 keeps 2m' = 2m - 2deg(v) > 6n - 6 = 6(n - 1), keeps girth >= 5,
+  and an induced path of G - v is induced in G. More generally any set X with e_inc(X) <= 3|X| is deletable.
+- (M2) degree-4 vertices induce a forest: a cycle C of degree-4 vertices has e_inc(C) = 3|C|, deletable by (M1).
+- (M3) every vertex h of degree >= 7 ("heavy"; one exists since d > 6) has L(h) <= 7, where L(h) is the largest
+  number of vertices of an induced path starting at h. Proof: given an induced path h v2 .. v8, h has >= 6
+  neighbours besides v2; v3 sees none of them (C4 through h, v2, v3), each of v4 .. v8 sees at most one (girth 5),
+  so some neighbour w of h is free and w h v2 .. v8 is an induced 9-path.
+- Hence (G, h) satisfies (H4) of k4_n4.md (girth >= 5, non-root degrees >= 4, L(h) <= 7), so by Theorem N4 and
+  "N3 degree 4": ecc(h) <= 3, every N3(h) vertex has degree exactly 4, and G[N3(h)] is a forest whose components
+  are trees of diameter <= 3 (lemma omicron, uses M2).
+- (M4) every vertex of degree >= 5 is at distance <= 2 from every heavy vertex (N3 vertices have degree 4).
+
+## Reduction (PAPER)
+At a heavy root h, the bound from rgplus7_state.md reads 2m <= 6(n - 1) - 4|N1| - (4|N2| - sum s) + 2 c3.
+If N3(h) is empty then E2S(7) strong gives 2m <= 6(n - 1) - 4|N1| < 6n, contradicting d > 6.
+So:  S7 (= G5 for d <= 7)  <==  N3(h) = empty at some heavy vertex h of the S7 minimal counterexample
+                            <==  c3 <= 2|N1| + (4|N2| - sum s)/2 at that h  (the RG+(7) tree-count bound,
+                                 now only needed at heavy roots of a globally P9-free graph).
+The new ingredient against RG+(7) at an arbitrary root: the whole graph is P9-free and h has degree >= 7, so
+paths through h and paths avoiding h both kill configurations. Single-vertex rooted local analysis
+(rgplus7_state.md, "consistent configurations") did not have this.
+
+General form: G5 on (D - 1, D] <== the S_D minimal counterexample (delta >= ceil(D/2), P_{D+2}-free, heavy roots
+with L <= D) has a heavy root where the RG+(D) count closes.
+
+## Local test of N3(h) = empty (n3sat.py)
+Leaf t of an N3 component (or an isolated N3 vertex) has up-neighbours x1, x2, x3 in N2 with distinct parents
+p1, p2, p3 (C4 otherwise) and a 4th neighbour f. n3sat.py encodes a sound local relaxation (labelled vertices,
+up to SLOTS extra neighbours for each designated vertex so its degree is >= 4, girth 5) and blocks induced
+8-paths from h and induced 9-paths anywhere by CEGAR. UNSAT would prove N3(h) = empty and hence S7.
+Results: see RESULTS below.
+
+## RESULTS (12:10 CET, 2026-11-29)
+- n3sat2.py 2 3 3 2 (SLOTS_X = 2, SLOTS_S = 3, SLOTS_F = 3, two siblings per p_i), blocking up to 40 paths per
+  iteration: UNSAT after 1144 CEGAR iterations (8 s), 87,859 blocking paths. Also UNSAT with 3 siblings per p_i
+  (2945 iterations) and with 10 paths per iteration (7391 iterations).
+- Control: the same model with only the rooted condition (no 8-path from h; 9-paths elsewhere allowed, NO9=1) is
+  SAT. So the global P9-freeness is what kills N3, as expected from rgplus7_state.md.
+- Independent check: check_n3.py rebuilds the CNF from the model description with its own numbering and a
+  totalizer cardinality encoding, checks each of the 87,859 blocking clauses is "this induced 8-path from h / this
+  induced 9-path is absent", and Glucose4 returns UNSAT with a DRUP proof; drat-trim: s VERIFIED (447,822 clauses,
+  4.9 s). Certificate: cert_main.json.gz.  Reproduce:
+      python3 n3sat2.py 2 3 3 2 400000 0 3 40        (PATHS_OUT=cert.json to dump the paths)
+      python3 check_n3.py cert.json out.cnf out.drup && drat-trim out.cnf out.drup
+
+## Theorem S7 (G5 for average degree <= 7)
+Every graph of girth >= 5 with average degree d in (6, 7] has an induced path on 9 >= d + 2 vertices.
+Status: PAPER + verified SAT certificate. Dependencies: Theorem N4 and "every N3 vertex has degree 4"
+(k4_n4.md, referee CORRECT in rgplus/REVIEW.md), E2-RG+(7) (referee CORRECT), and the soundness of the local
+relaxation below (new, needs a re-read).
+Proof. Let G be a minimal counterexample to S7 (M1)-(M3); G is connected (a component with average degree > 6
+is a smaller counterexample). Let h be heavy. By (H4), Theorem N4 and "N3 degree 4", ecc(h) <= 3 and N3 vertices
+have degree 4. If N3 is empty, E2-RG+(7) gives 2m <= 6(n - 1) < 6n, contradiction. Otherwise G[N3] is a forest by
+(M2) (a shortest cycle among degree-4 vertices is induced, so e_inc = 3|C|), so some t in N3 has at most one N3
+neighbour, hence >= 3 neighbours x1, x2, x3 in N2 (N4 empty); let f be a fourth neighbour. Parents p_i of x_i
+are distinct (C4), p_i has >= 2 further children s_i1, s_i2 (degree >= 4, girth), and all of h, p_i, x_i, s_ij, t, f
+are distinct (each coincidence gives a C3 or C4 or contradicts layers). Add, for each of x_i, s_ij, f in turn,
+neighbours not yet chosen until it has 4 chosen neighbours; this needs at most 2, 3, 3 new vertices. The induced
+subgraph on the chosen vertices satisfies every clause of the model (girth, degrees, t has exactly these 4
+neighbours, x_i, f, t not adjacent to h) and, being induced, has no induced 9-path and no induced 8-path from h.
+This contradicts the verified UNSAT. So N3 is empty, contradiction.  QED (modulo the dependencies).
+
+So G5 now holds for every average degree <= 7 (RG+(<=6) for d <= 6, S7 for 6 < d <= 7).
+Corollary: radius-2 graphs with low-degree centres and 6 < d <= 7 are covered (they are girth-5 graphs).
