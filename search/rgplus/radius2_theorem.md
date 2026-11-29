@@ -1,6 +1,8 @@
 # What is proven for radius 2 (paper, collected 2026-11-29 03:14 CET)
 
-All statements are paper proofs (files in search/rgplus). None is in Lean yet.
+Paper proofs in search/rgplus. In Lean (lean/OpenMath/DoubleExt.lean, standard axioms, no sorry): single and
+double extension, and the reduction steps radius2_B, radius2_C below for every l >= 2, with E2-RG+(l) at the
+centre taken as a hypothesis. The E2-RG+(l) proofs themselves (l = 7, 8) and RG+(6) are paper only.
 
 ## Ingredients
 - RG+(l) for l <= 6, any root (small_cases.md, rgplus6_proof.md).
