@@ -988,3 +988,12 @@ Details and proofs: search/rgplus/small_cases.md.
   centre need high degree everywhere, where the greedy bound already wins. New parent-rooted reduction (ii):
   RG+(l - 1) gives E2-RG+(l) when H is connected and b <= (l-3)a^2/(a-2); like class deletion it needs RG+ at a
   lower level with arbitrary roots, so E2-RG+ does not feed itself. Unconditional coverage stays at Theorem R2.
+
+## 2026-11-29 03:25 CET checkpoint: answer to "general radius-2 theorem?"
+- general_radius2.md sections 5, 6 (commits 9fe8cd7, 23742ad): (a) at any radius, G5 holds for 6 < avgdeg <= 7 when
+  some vertex has degree >= 6 and all its neighbours degree >= 7 (RG+(6) + double extension); (b) the R2 argument
+  works at any vertex whose radius-2 ball B has 2e(B) > (l-1)(|B|-1), l <= 8; (c) E2-RG+(l) is automatic when
+  deg(r) <= l - 2 (s <= a - 1).
+- E2-RG+(9) not attempted in full: minimum s is 4, s = 4 vertices only induce a forest (cycles reducible), and the
+  chain lemma would need 9-vertex chains; judged too long to do reliably tonight. This is the next step for
+  avgdeg in (8, 10].
