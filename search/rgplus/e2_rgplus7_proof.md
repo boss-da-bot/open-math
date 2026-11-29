@@ -72,3 +72,5 @@ For triangle-free C4-free radius-2 graphs l = avgdeg, so 133 (path >= rad + l) f
 Rad-2 family (search/rad2, checked by script: rad 2, girth 5, min degree >= 3, centre 0 has degree D >= ceil(avgdeg)):
   t_6_5 (4.92), t_8_6 (5.68): covered by RG+(6);  t_10_8 (6.90): NEW, covered by E2-RG+(7);
   t_8_12 (7.12), t_15_6 (7.34), t_20_5 (7.59): need E2-RG+(8);  t_12_10 (8.11): needs E2-RG+(9).
+  [Update 03:12 CET: E2-RG+(8) is now proven (e2_rgplus8_proof.md) and t_12_10 follows from it with
+  double_extension.md; see search/rad2/coverage_table.md.]

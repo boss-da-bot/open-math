@@ -75,4 +75,4 @@ After the moves every vertex has charge <= 5, so sum_{N2} s <= 5|N2|. Contradict
 With the centre shortcut: G5, hence WOWII 133, for girth-5 graphs with min degree >= 2 that have a vertex c with
 ecc(c) <= 2 and deg(c) >= ceil(avgdeg) <= 8. Rad-2 family: t_8_12 (avgdeg 7.12, centre degree 8) is now covered,
 and t_15_6, t_20_5 also follow from this without the size condition of class_deletion.md.
-Only t_12_10 (avgdeg 8.11, needs l = 9) remains.
+t_12_10 (avgdeg 8.11) follows from E2-RG+(8) plus the double extension (double_extension.md).
