@@ -1087,3 +1087,9 @@ Details and proofs: search/rgplus/small_cases.md.
   soundness argument of the relaxation (needs a second read). Not in Lean.
 - Theorem N4 independently re-proved by SAT in the S7 setting (locsat.py, spec_s7_n4.py, 5e87e8d).
 - Next: S8 (average degree in (7, 8], P10-free). Testing whether the same local lemmas hold with P10.
+
+## Checkpoint 12:55 CET
+- s7_proof.md (b398aed): clean write-up of Theorem S7, G5 for avgdeg <= 7. Finish simplified: by E2-RG+(7) on the
+  radius-2 ball, it suffices that every N3 vertex has u <= 2 up-neighbours (no forest step needed).
+- S8 (avgdeg in (7, 8]) reduced on paper to five finite local lemmas at a heavy root (N4 empty; deg + u <= 7 on
+  N3), using E2-RG+(8). SAT runs for them are unresolved so far.

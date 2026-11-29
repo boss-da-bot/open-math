@@ -99,3 +99,12 @@ G[B] is connected, ecc(h) <= 2 there, L_{G[B]}(h) <= L(h) <= D; trimming leaves 
   u >= 4, or u = 3 and deg >= 5, or u = 2 and deg >= 6, or u = 1 and deg >= 7.
   Each of (i), (ii) is a finite local question for locsat.py (spec_s8_*.py). Status: running.
 For D >= 9 the method also needs E2-RG+(D), open for D = 9 (e2_rgplus9_partial.md).
+
+## S8 case split, corrected (12:55 CET)
+The violations of deg + u <= 7 are: (A) u >= 4; (B) u = 3, deg >= 5; (C) u = 2, deg >= 6; (D) u = 1, deg >= 7.
+spec_s8_n3k3.py tested u >= 3 with deg >= 4, which includes the harmless case u = 3, deg = 4 (deg + u = 7); it is
+superseded by spec_s8_u4.py (A) and spec_s8_u3.py (B). spec_s8_u2.py is (C), spec_s8_u1.py is (D),
+spec_s8_n4.py is N4 empty. Symmetry images of blocking clauses (NIMG) are sound for any renaming because the model
+forbids induced P10 among all its vertices.
+Status 12:55: all five S8 runs unresolved after thousands of CEGAR rounds. Calibration: the same k=3 model with
+P11 instead of P10 is also unresolved after 1500 rounds, so slow progress is not evidence either way.
