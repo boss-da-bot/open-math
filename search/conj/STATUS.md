@@ -1045,3 +1045,12 @@ Details and proofs: search/rgplus/small_cases.md.
   attaches to several children of P. Not pursued.
 - Open: the N3 inequality sum_{N3}(2|U| + |S| - 6) <= 4|N1|. Needs control of N3 laterals and of |U| in 3..6;
   an RG+(6)-style Lemma A/B plus discharging looks like the right shape but is several hours of case work.
+
+## Final checkpoint of this run (05:02 CET)
+- Local search for "an N3 vertex whose radius-2 ball has all degrees >= 4" (search/locsearch/n3loc.c): never succeeds,
+  but calibration shows it also fails at L(r) <= 10, where such balls certainly exist, so this is no evidence.
+- Proven tonight on paper (not in Lean): Theorem N4 (k4_n4.md: the RG+(7) MC has ecc <= 3), Lemma U6 (|U(y)| <= 6 on
+  N3), the reduction of RG+(7) to the N3 inequality, and the core reformulation (search/dense/README.md).
+- Dead: weak-form parent passing for sigma = 7 at l = 9 (e2_rgplus9_partial.md); local SAT with a free pool.
+- Open: N3 inequality sum_{N3}(2|U| + |S| - 6) <= 4|N1|; the hard cases are N3 vertices with no N3 neighbours and
+  |U| in 4..6, and N3 vertices with many N3 neighbours. Stopping early: no line of attack left that fits tonight.
