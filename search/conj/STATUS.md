@@ -1102,3 +1102,10 @@ Details and proofs: search/rgplus/small_cases.md.
   "N3 degree 4".
 - S8: reduction written (s8_reduction.md, 0ef8021, PAPER); lemmas L0-L4 unresolved, several runs hit the 2-2.5 GB
   memory caps.
+
+## Final checkpoint of the "G5 first" round (14:40 CET)
+- PROVEN (paper + verified SAT, refereed CORRECT in REVIEW_S7.md 01df6b4): G5 for average degree <= 7 (S7).
+- Certified local lemmas toward a degree-free S7: N4 (SAT), u = 2 deg >= 5, u = 1 deg >= 6 (drat-trim VERIFIED);
+  u >= 3 deg >= 5 open (runs slow), so S7 still uses k4_n4.md "N3 degree 4".
+- S8 reduced on paper to local lemmas L0-L4 (s8_reduction.md); all SAT runs unresolved (memory and CEGAR blow-up).
+- Bug found and fixed: early u1/u2 specs were unsound (sibling vs y_j coincidence); no result from them used.

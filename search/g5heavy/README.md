@@ -133,3 +133,6 @@ S7 degree-free lemmas (to make S7 independent of "N3 degree 4"): spec_s7_u2.py (
 - 14:15: spec_s7_u1.py certified: drat-trim s VERIFIED (813 s, 1,302,552 clauses). Remaining for a degree-free S7:
   spec_s7_u3d5.py (u >= 3, deg >= 5), three runs unresolved so far.
 - S8: all runs ended unresolved (memory caps). L0-L4 OPEN.
+- 14:40 final: S8 last attempt (spec_s8_a4 = L1 degree-4 case, 120k rounds; spec_s8_n4 = L0, 92k rounds; 3.5 GB
+  caps, no images) unresolved. spec_s7_u3d5 (S7 u >= 3, deg >= 5) unresolved after 15k-20k rounds, solves now
+  minutes each. S8 lemmas L0-L4 remain OPEN.
