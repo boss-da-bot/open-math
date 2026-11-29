@@ -1,3 +1,4 @@
+import os
 """Independent checker for locsat.py certificates (PATHS_OUT json). Rebuilds the model from the spec with its own
 code (totalizer cardinality, own numbering), validates every blocking clause (induced LH-path from h, induced
 LP-path, triangle, C4), solves with Glucose4 and writes a DRUP proof for drat-trim.
@@ -97,6 +98,8 @@ for line in open(BLKF):
 with open(sys.argv[3], 'w') as fh:
     fh.write(f'p cnf {pool.top} {len(F)}\n')
     for c in F: fh.write(' '.join(map(str, c)) + ' 0\n')
+if os.environ.get('NOSOLVE'):
+    print('clauses', len(F), 'paths', nP, 'c4', nC, 'cnf written', flush=True); sys.exit(0)
 S = Glucose4(bootstrap_with=F, with_proof=True)
 r = S.solve()
 print('clauses', len(F), 'paths', nP, 'c4', nC, 'result', 'SAT' if r else 'UNSAT', flush=True)

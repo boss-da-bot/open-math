@@ -154,3 +154,4 @@ S7 degree-free lemmas (to make S7 independent of "N3 degree 4"): spec_s7_u2.py (
 - 18:56 CET: u4x (L1 general, u >= 4) drat-trim s VERIFIED (blk/chk_s8_u4x.txt): L1 CLOSED (SAT-verified, local lemma).
   u3x (L2) and u2y (L3) pathprop UNSAT; certificates being checked.
 - 20:00 CET: b5x re-check (streaming checker): Glucose4 UNSAT, drat-trim running. u3x check running. n4b, u1y, u1yx (deeper L4 model) still solving.
+- 20:40 CET: Glucose4 hits its int32 allocator limit on the u2y CNF; added cert_cadical.sh (independent CNF rebuild by check_loc2 NOSOLVE=1, standalone CaDiCaL DRAT, drat-trim).
