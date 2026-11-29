@@ -159,3 +159,8 @@ S7 degree-free lemmas (to make S7 independent of "N3 degree 4"): spec_s7_u2.py (
 - 21:45 CET: u1y (L4) timed out at 4 h, no answer. u2y drat-trim MEMOUT at 4.5 GB; rerunning with 9 GB. New L4 model spec_s8_u1yxf (depth-1 slots on x1, y's, f's).
 - 22:02 CET: u3x (L2) independently rebuilt CNF (14.6M clauses) is UNSAT under standalone CaDiCaL; drat-trim on the 5 GB DRAT now running (7 GB cap). n4b (L0) timed out at 4 h, unresolved. Still running: u1yx, u1yxf (L4), u2y CaDiCaL re-solve (L3), b5x drat-trim.
 - 22:10 CET: L4 case split (gen_u1split.py): 30 cases by the parents of y_1..y_6 in N1 (partition of 6 + whether p1 is a parent). Running 3 at a time with 2 h caps (run_split.sh).
+- 22:30 CET: model2 parent chains made sound without UBALL (a chain element with r steps left is only required to
+  have a parent at distances k <= r + 1; PARENTED dict for selected vertices). check2.py = check_loc2 + chain
+  semantics re-encoded; end-to-end test (S7 n3 + chains) UNSAT, CaDiCaL DRAT, drat-trim VERIFIED; SAT control OK.
+  L0 split (gen_n4split.py): 6 cases by the distances of z's two further neighbours, with parent chains. Running.
+  drat-trim checks serialized (drat_queue.sh): u3x now, then u2y, then b5x.

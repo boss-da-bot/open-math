@@ -1,7 +1,10 @@
 """model2: local relaxation builder v2 (used by export2.py -> pathprop). Adds parent chains.
 Spec keys (python file): LP, LH, LABELLED, EDGES, NONEDGES, ONLY, MINDEG, SLOTDEPTH, SLOTMIN, LAYERS, LB, UB,
 KMAX (distance cap, default 8), UBALL (upper bound on every distance; e.g. 3 when N4(h) is assumed empty),
-PARENTS (True: every vertex except h gets a parent chain), PARCHAIN (chain length, default KMAX - 1).
+PARENTS (True: every vertex except h gets a parent chain), PARCHAIN (chain length, default KMAX - 1),
+PARENTED (dict v -> chain length c for selected vertices). A chain element with r steps of chain left below it
+gets the parent requirement only at distances k <= r + 1 (so a vertex farther out simply has no requirement:
+sound for any KMAX, no UBALL needed).
 Soundness (greedy choice in the real graph G): labelled vertices are given distinct real vertices; then, in order,
 each designated vertex gets real neighbours not yet chosen until its degree in the chosen set reaches MINDEG
 (recorded in its degree slots), and each vertex v with PARENTS gets, if no chosen neighbour is one step closer to h,
@@ -30,15 +33,17 @@ def build(spec):
         k = d - len(fixedadj[v])
         if k > 0: degslots(v, spec.get('SLOTDEPTH', {}).get(v, 0), k)
     chainlen = spec.get('PARCHAIN', (UBALL if UBALL else K) - 1)
-    parented = set()
+    parented = {}   # vertex -> remaining chain length r: the parent requirement is imposed for distances k <= r + 1
+    chains = {}
     if spec.get('PARENTS'):
-        base = [v for v in names if v != 'h']
-        for v in base:
-            cur = v
-            for i in range(chainlen):
-                s = cur + '^'; names.append(s); owner[s] = cur; kind[s] = 'par'
-                parented.add(cur); cur = s
-            parented.add(cur)   # the last chain element still has the requirement (served by h or existing vertices)
+        chains.update({v: chainlen for v in names if v != 'h'})
+    chains.update(spec.get('PARENTED', {}))
+    for v, c in chains.items():
+        cur = v
+        for i in range(c):
+            s = cur + '^'; names.append(s); owner[s] = cur; kind[s] = 'par'
+            parented[cur] = c - i; cur = s
+        parented[cur] = 0   # last element: only k = 1 (edge to h) is required
     N = len(names); idx = {v: i for i, v in enumerate(names)}
     pool = IDPool()
     def E(a, b):
@@ -88,9 +93,9 @@ def build(spec):
             if a != b:
                 for k in range(2, K + 1): cl.append([-E(a, b), -G(a, k), G(b, k - 1)])
     # parent requirement: active v with dist exactly k >= 1 has an active neighbour u with dist exactly k - 1
-    for v in parented:
+    for v, r in parented.items():
         a = idx[v]
-        for k in range(1, K + 1):
+        for k in range(1, min(K - 1, r + 1) + 1):   # k = K means ">= K": never required
             lay = [-A(a), -G(a, k)] + ([G(a, k + 1)] if k + 1 <= K else [])
             if k == 1:
                 cl.append(lay + [E(a, hi)]); continue
