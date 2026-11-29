@@ -110,3 +110,14 @@ Unconditional consequence of this file: none yet beyond structure (E2-RG+(9) sti
 s(w) in {7, 8}: chains with U = 0 (all seven conditions used) give no bound on the end, the same difficulty as
 s = 6 at l = 8, but now two values. If both were shown to make V2(w) low with no shared neighbours between high
 vertices, the l = 8 discharging (w sends (s(w) - 6)/|V2(w)|, a low vertex receives from <= 5 donors) closes it.
+
+## Weak form with sigma = 7 passing to parents (04:50 CET)
+Target (weak form, E2-RG+(9)): X <= 6|N2| + 6a. The weak MC still has (M1) s >= 4 and (M2) (deleting an N2 vertex
+with s <= 3 or a cycle of s = 4 vertices removes <= 4 edges per vertex = (l - 1)/2), so every structural lemma above
+holds in it. Discharge only the sigma in {8, 9} donors to low vertices as above (safe: two such donors never share a
+neighbour, a low vertex gets <= 1/5 per neighbour). Afterwards sum_{N2}(s - 6) <= #{s = 7} - (leftover deficits),
+where an s = 4 vertex keeps a deficit >= 2 - 4/5 = 6/5. Passing 1 from each s = 7 vertex to its parent (budget 6)
+needs #{s = 7} <= 6a + (leftover deficits). This does not follow from anything proven: nothing bounds |N2| in terms
+of a, and many s = 7 siblings do not create long paths (siblings only block paths through their parent). So the s = 7
+vertices must still be paid mostly by low vertices, which is exactly the open donor/receiver count for sigma = 7.
+Verdict: this variant does not avoid the sigma = 7 analysis.
