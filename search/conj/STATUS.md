@@ -935,3 +935,13 @@ Details and proofs: search/rgplus/small_cases.md.
   low (s <= 4); s = 6 vertices have V2(w) with s <= 5 and a rigid shape for s = 5. With "V2(w) low" for all high
   w, the discharging closes (each vertex has <= 1 high neighbour). OPEN: s = 6 with a Hoffman-Singleton-like
   neighbourhood. So E2-RG+(8) is NOT proven; t_8_12, t_15_6, t_20_5 stay uncovered.
+
+## 2026-11-29 02:58 CET checkpoint: class-deletion lemma, two more rad-2 members covered
+- NEW (paper, search/rgplus/class_deletion.md): for ecc(r) <= 2 with H = G[N2] connected,
+  sum_{N2} s <= k|N2| + sum_{C(P)} (2s - k) for every parent P (k = l - 3), using RG+(l - 2) on each component
+  of H - C(P) rooted at one vertex of C(P) (paths r P y ... are induced). Averaging over P gives E2-RG+(l)
+  whenever |N2| <= |N1|(|N1| - 2), for every l <= 8 (needs only the proven RG+(6)).
+- Covered now by theorem (centre shortcut, script-checked hypotheses): t_6_5, t_8_6 (RG+(6)), t_10_8
+  (E2-RG+(7)), t_15_6, t_20_5 (Theorem B, l = 8). Open: t_8_12 (classes too big for Theorem B; E2-RG+(8)
+  unconditional is partial) and t_12_10 (Theorem B with l = 9 would need full RG+(7)).
+- Sanity check: ballcheck.py, 2225 random rooted graphs, no failures.
