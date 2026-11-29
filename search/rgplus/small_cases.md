@@ -224,3 +224,13 @@ adjacent to its first 4 vertices without a 4-cycle or a depth jump). Notation as
   child of pi(a) or adjacent to a; e is adjacent to at most one a in U(x_j) (4-cycle), so two a, a' in U(x_j)
   share e's parent: 4-cycle. Contradiction.
 Still open for l = 7: the N3 and N2 lemmas and the discharging.
+Partial Lemma B7 (proved, 02:50 CET). Let x in N3 with deg(x) >= 6 (so x is never at position 7). Then
+(1) every child y of x has |U(y)| >= 2 (if U(y) = {x}, y has >= 3 laterals z_i, each up c of z_i has a single
+    up in U(x), and r pi(e_1) e_1 c_1 z_1 y z_2 leaves z_2 only 2 slots: deg(z_2) <= 3);
+(2) |D(x)| <= 1 (for children y_k, y_k', r pi(e) e x'_k y_k x y_k' gives deg(y_k') <= 3);
+(3) if |S(x)| >= 2 the laterals b_i have no children (r pi(e_j) e_j b_j x b_i v, v in D(b_i): deg(v) <= 3), and a
+    lateral v of b_i other than x must be a child of every up-neighbour of every other b_j;
+(4) |S(x)| <= 2: with three laterals, (3) gives S(b_i) = {x} (else r pi(e_k) e_k v e_j b_j x), so |U(b_i)| >= 3;
+    an up f of b_i is blocked by at most 2 of the >= 3 ups of b_j, so f has degree 4 with one lateral in U(b_j) and
+    one in U(b_k), and r pi(f_1) f_1 f f_2 b_j x then needs f_1 ~ x: a triangle.
+So |U(x)| >= 3. Remaining for B7: the up-neighbour class, then the N2 lemma and the discharging.
