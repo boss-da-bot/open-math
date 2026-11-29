@@ -123,3 +123,22 @@ not the parent of a, else a 4-cycle), so it is a maximal 6-path and the two othe
 pi(c_i) and a neighbour of c_i. Doing the same with w_i gives {pi(c_j), pi(w_j)} = {pi(c_i), pi(w_i)} = {P, Q}, and
 the Q-child of x_j is adjacent to the P-child of every other x_i. Two such P-children plus P close a 4-cycle.
 This is the kind of local rigidity the discharging needs; the full l = 6 discharging is still open.
+
+## l = 6: degree form and the case N3 empty (2026-11-29 02:50 CET, paper proof)
+Degree form of RG+(l): since deg(r) = |N1|, RG+ says sum over v != r of (deg(v) - (l - 1)) <= -|N1|. So it would
+follow at once if every non-root vertex had degree <= l - 2, and vertices of degree <= l - 2 pay for the rest.
+For l = 6 the engine is: a vertex at position 6 of an induced 6-path from r ends a maximal path, so it has degree
+<= 4. Hence a vertex of degree >= 5 is never at position 6.
+
+Lemma (l = 6, minimal counterexample, N3 empty). Every N2 vertex has at most 3 neighbours in N2. Hence
+2m = 2|N1| + 2|N2| + sum s(a) <= 2|N1| + 5|N2| < 5(n - 1), so a minimal counterexample has N3 nonempty.
+Proof. With N3 empty every N2 vertex a has degree 1 + s(a), so s >= 2. Let w in N2 with s(w) >= 4, P = pi(w),
+neighbours u_1..u_s in N2 (distinct parents q_i, none equal to P).
+(1) For any H-path w u b a in N2 (H = graph on N2), r pi(a) a b u w is an induced 6-path unless pi(a) = P (every
+other chord closes a triangle or a 4-cycle). w has degree >= 5, so it is never at position 6: every such a is a
+child of P. b has at most one neighbour among the children of P (4-cycle), so s(b) = 2, N_H(b) = {u, a_b} with
+a_b a child of P.
+(2) Fix b in N_H(u_i) - w (exists as s(u_i) >= 2). For j != i, r q_j u_j w u_i b is induced unless b is a child of
+q_j, and then b ends a maximal path, so a_b is adjacent to q_j or u_j; a_b is a child of P != q_j, so a_b ~ u_j.
+b is a child of at most one q_j, so with s(w) >= 4 there are two indices j, k with a_b ~ u_j, u_k, and
+w u_j a_b u_k is a 4-cycle. Contradiction.
