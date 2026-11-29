@@ -224,7 +224,7 @@ adjacent to its first 4 vertices without a 4-cycle or a depth jump). Notation as
   child of pi(a) or adjacent to a; e is adjacent to at most one a in U(x_j) (4-cycle), so two a, a' in U(x_j)
   share e's parent: 4-cycle. Contradiction.
 Still open for l = 7: the N3 and N2 lemmas and the discharging.
-Partial Lemma B7 (proved, 02:50 CET). Let x in N3 with deg(x) >= 6 (so x is never at position 7). Then
+Partial Lemma B7 (proved, 02:30 CET). Let x in N3 with deg(x) >= 6 (so x is never at position 7). Then
 (1) every child y of x has |U(y)| >= 2 (if U(y) = {x}, y has >= 3 laterals z_i, each up c of z_i has a single
     up in U(x), and r pi(e_1) e_1 c_1 z_1 y z_2 leaves z_2 only 2 slots: deg(z_2) <= 3);
 (2) |D(x)| <= 1 (for children y_k, y_k', r pi(e) e x'_k y_k x y_k' gives deg(y_k') <= 3);
