@@ -100,3 +100,26 @@ Consequences for l = 6 (bound 2.5 edges per removed vertex):
 - no two adjacent degree-3 vertices (5 edges for 2 vertices; the other neighbours lose <= 1 each, no triangle);
 - no vertex of degree 4 with >= 3 degree-3 neighbours, no vertex of degree 5 with 5 degree-3 neighbours;
 - so N4 is empty (each N4 vertex has degree 3 with degree-3 neighbours), ecc(r) <= 3.
+
+## Depth lemma (any l >= 5): a minimal counterexample has ecc(r) <= l - 3
+(2026-11-29 02:10 CET, paper proof.) ecc(r) <= l - 2 always. Let h = l - 2 and y a vertex at depth h in a minimal
+counterexample (non-root degrees >= 3 by the lemma above).
+- y has no neighbour at depth h: if z were one, r ... y z is an induced l-path, so it is maximal and every other
+  neighbour of z is adjacent to a path vertex at position <= l - 3 (depth <= h - 2); a neighbour of z has depth
+  >= h - 1, so it can only be adjacent to the depth h - 2 vertex of the path. So deg(z) <= 2, contradiction.
+- So y has t = deg(y) >= 3 up-neighbours x_1..x_t. For i != j, r ... x_j y x_i is an induced l-path (x_i adjacent
+  to the parent of x_j would close a 4-cycle), so it is maximal. Every other neighbour w of x_i is adjacent to a
+  path vertex of depth <= h - 2, so w has depth h - 2 or h - 1 and is adjacent to the path vertex of depth h - 3 or
+  h - 2. Hence deg(x_i) <= 3 and y is the only neighbour of x_i at depth h.
+- X = {y, x_1, .., x_t}: e_inc(X) <= t + 2t = 3t, |X| = t + 1, and no two x_i share a neighbour (4-cycle through
+  y), so outside vertices lose at most one neighbour. 3t <= (l - 1)(t + 1)/2 holds for every t when l >= 7, and
+  for t <= 5 when l = 6 (there t <= 3 by the chain comparison above). For l = 5 the x_i even have degree 2.
+So the reducibility lemma removes X, and depth l - 2 is empty. For l = 6 the bottom layer is N3.
+
+## l = 6 bottom layer N3, a small rigidity lemma
+If an N2 vertex a has k children that all have degree 3 with both other neighbours in N2, then k <= 2.
+Proof: for children x_i, x_j with N(x_i) = {a, c_i, w_i}, the path r pi(c_i) c_i x_i a x_j is induced (pi(c_i) is
+not the parent of a, else a 4-cycle), so it is a maximal 6-path and the two other neighbours of x_j are a child of
+pi(c_i) and a neighbour of c_i. Doing the same with w_i gives {pi(c_j), pi(w_j)} = {pi(c_i), pi(w_i)} = {P, Q}, and
+the Q-child of x_j is adjacent to the P-child of every other x_i. Two such P-children plus P close a 4-cycle.
+This is the kind of local rigidity the discharging needs; the full l = 6 discharging is still open.
