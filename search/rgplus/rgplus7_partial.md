@@ -63,6 +63,15 @@ Step 2: so each x_i has U(x_i) = N(x_i) - y, of size >= 3. Fix u in U(x_i).
 (Q2) The root is unbalanced: if R - N[r] is connected and deg(r) = a >= 3, then
      |N2| > a(a - 2) + (a - 6)|N3 u N4|/2 (else rooted_class_deletion.md with RG+(5) gives RG+(7) at r).
 
+(Q3) Per-class form (04:01 CET). Without averaging, the rooted class deletion bound reads, for every P in N1 (F = R - N[r]
+     connected): 2e(F) <= 4(|W| - |C(P)|) + 2 sum_{C(P)} deg_F. Comparing with the target 2e(F) <= 4a + 4|N2| + 6|N3 u N4|,
+     the MC must have, for EVERY P in N1,
+        sum_{y in C(P)} (deg(y) - 3) > 2a + |N3 u N4|.
+(Q4) Parent-rooted form: R_P = R - r - (N1 - P) rooted at P has L <= 6, so RG+(6) gives 2|C(P)| + 2e(F) <= 5|W|; the MC
+     must have |N2| > 4a + |N3 u N4| + 2 max_P |C(P)|.
+These are necessary conditions on the MC root, not a contradiction yet. Also: the RG+(6) proof actually shows
+Phi_6 := sum_{N2}(deg - 4) + sum_{N3}(deg - 5) <= 0 (no |N1| term), so the strong E2 form E2S(6) holds as well.
+
 ## Pattern for general l (RG+(l), l >= 7)
 The MC has non-root degrees >= 4 (peeling degree <= 3 costs <= 3 <= (l - 1)/2 per vertex), and the depth argument
 above works verbatim one level lower each time: a vertex at depth l - 1 has degree 1; at depth l - 2 it has no
