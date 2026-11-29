@@ -234,7 +234,7 @@ Partial Lemma B7 (proved, 02:30 CET). Let x in N3 with deg(x) >= 6 (so x is neve
     an up f of b_i is blocked by at most 2 of the >= 3 ups of b_j, so f has degree 4 with one lateral in U(b_j) and
     one in U(b_k), and r pi(f_1) f_1 f f_2 b_j x then needs f_1 ~ x: a triangle.
 So |U(x)| >= 3. Remaining for B7: the up-neighbour class, then the N2 lemma and the discharging.
-Lemma B7 continued (proved, 02:45 CET). x in N3 with deg(x) >= 7 (so |U(x)| = t >= 4, ups e_i with parents p_i):
+Lemma B7 continued (proved, 02:34 CET). x in N3 with deg(x) >= 7 (so |U(x)| = t >= 4, ups e_i with parents p_i):
 (5) For a child c != x of an up e_i: D(c) is empty (r p_j e_j x e_i c w puts w at position 7 with 2 slots),
     S(c) is empty (a lateral g of c must be a child of every e_j, j != i, using Type IV: an up of g that is a
     child of p_j must be in U(x), so it is e_j), so c has >= 3 further ups h; each h is a child of one p_k, a
