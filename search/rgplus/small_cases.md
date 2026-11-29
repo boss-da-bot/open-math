@@ -102,7 +102,7 @@ Consequences for l = 6 (bound 2.5 edges per removed vertex):
 - so N4 is empty (each N4 vertex has degree 3 with degree-3 neighbours), ecc(r) <= 3.
 
 ## Depth lemma (any l >= 5): a minimal counterexample has ecc(r) <= l - 3
-(2026-11-29 02:10 CET, paper proof.) ecc(r) <= l - 2 always. Let h = l - 2 and y a vertex at depth h in a minimal
+(2026-11-29 02:05 CET, paper proof.) ecc(r) <= l - 2 always. Let h = l - 2 and y a vertex at depth h in a minimal
 counterexample (non-root degrees >= 3 by the lemma above).
 - y has no neighbour at depth h: if z were one, r ... y z is an induced l-path, so it is maximal and every other
   neighbour of z is adjacent to a path vertex at position <= l - 3 (depth <= h - 2); a neighbour of z has depth
@@ -124,7 +124,7 @@ pi(c_i) and a neighbour of c_i. Doing the same with w_i gives {pi(c_j), pi(w_j)}
 the Q-child of x_j is adjacent to the P-child of every other x_i. Two such P-children plus P close a 4-cycle.
 This is the kind of local rigidity the discharging needs; the full l = 6 discharging is still open.
 
-## l = 6: degree form and the case N3 empty (2026-11-29 02:50 CET, paper proof)
+## l = 6: degree form and the case N3 empty (2026-11-29 02:11 CET, paper proof)
 Degree form of RG+(l): since deg(r) = |N1|, RG+ says sum over v != r of (deg(v) - (l - 1)) <= -|N1|. So it would
 follow at once if every non-root vertex had degree <= l - 2, and vertices of degree <= l - 2 pay for the rest.
 For l = 6 the engine is: a vertex at position 6 of an induced 6-path from r ends a maximal path, so it has degree
@@ -143,7 +143,7 @@ q_j, and then b ends a maximal path, so a_b is adjacent to q_j or u_j; a_b is a 
 b is a child of at most one q_j, so with s(w) >= 4 there are two indices j, k with a_b ~ u_j, u_k, and
 w u_j a_b u_k is a 4-cycle. Contradiction.
 
-## RG+(6) is proved (paper proof, 2026-11-29 03:30 CET)
+## RG+(6) is proved (paper proof, 2026-11-29 02:18 CET)
 Statement: (R, r) connected, girth >= 5, non-root degrees >= 2, L(r) <= 6  =>  2m <= 5(n - 1).
 Take a minimal counterexample. By the lemmas above: non-root degrees >= 3, no two adjacent non-root degree-3
 vertices, ecc(r) <= 3 (layers N1, N2, N3), every N2 vertex has exactly one N1 neighbour (its parent pi).

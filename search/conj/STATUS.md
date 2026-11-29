@@ -897,7 +897,7 @@ about 2d vertices from r", which is false (Petersen) and in any case open.
 LEAN: no new file. The girth >= avgdeg + 3 => G5 item needs a shortest-cycle-is-induced lemma for Mathlib walks.
 That is not cheap, adds no 133 coverage, and compiling now would compete for memory with the running P7T build.
 
-## 2026-11-29 03:35 CET: rooted conjecture RG+ for small L (paper proofs, no Gemini)
+## 2026-11-29 02:18 CET: rooted conjecture RG+ for small L (paper proofs, no Gemini)
 Details and proofs: search/rgplus/small_cases.md.
 - RG+ (girth >= 5, root r, other degrees >= 2, L(r) <= l => 2m <= (l - 1)(n - 1)) is PROVEN ON PAPER for l <= 6:
   l = 4 exactly (2m = 3(n - 1) - |N1|), l = 5, and l = 6 via a minimal-counterexample argument (general
