@@ -203,7 +203,7 @@ lemma statements on what data exists, with no failures. l6local.c tests local fo
 depth 2 without the (2,2) shape, forces a low-degree vertex or adjacent degree-3 pair within distance 2) on all rooted
 graphs n <= 15: 116 + 753 premises, no failures, but every premise had such an escape, so this is weak evidence.
 
-## l = 7 in progress (paper, 2026-11-29 ~02:45 CET)
+## l = 7 in progress (paper, 2026-11-29 02:25 CET)
 Minimal counterexample: non-root degrees >= 4, ecc <= 4 (N1..N4). Position-7 vertices have degree <= 5.
 Degree form target: Phi7 = sum_{N2}(deg - 5) + sum_{N3}(deg - 6) + sum_{N4}(deg - 6) <= 4|N1|.
 Lemma A7 (proved). Every y in N4 has degree <= 5.
