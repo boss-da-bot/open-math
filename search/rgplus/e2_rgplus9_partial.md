@@ -70,8 +70,29 @@ Let v in V2(w), v ~ u_i, s(v) >= 6. Every chain ending at v has U = 0 (else s(v)
     impossible (it forces d ~ u_k), so U = 1 and all six other conditions hold, rho(v) among them.
 So s(v) - 1 <= |[8] - {i, rho(v)}| = 6: every vertex of V2(w) has s <= 7, and s >= 6 forces the rigid shape
 (all non-u_i neighbours attached to distinct u's, parent among the q's).
-Still needed: s(v) <= 6 on V2(w) and at least 10 low vertices in V2(w) (|V2(w)| >= 24).
-For s(w) = 7 already (a) fails: 7 blocking conditions on 6 indices leave U = 0 possible everywhere.
+(d) (03:47 CET) Every c in S(b) - {v, u_iota(b)} (b in S(v) - u_i, s(v) >= 6) has iota(c) defined (both cases of (c)
+    list iota(c) among the conditions that hold), so c is in V2(w). Moreover s(c) <= 5:
+    S(c) = {b} + {u_iota(c)} + (at most one vertex of S(u_i)) + D, D = the rest. For d in D the chain
+    (i; v, b, c, d) is valid. If iota(d) were undefined, that chain has <= 6 conditions, U >= 1; U >= 2 forces
+    d ~ some u (contradiction), so U = 1 and Lemma C_9 gives S(d) - c inside S(u_i) + S(v) + {a*}, so s(d) = 4 and
+    d ~ z in S(v) - b, z != u_i, i.e. z = b' in S(v) - u_i; but then d is a "c" for b' and has iota(d) defined by
+    the first sentence: contradiction. So iota(d) = k is defined and (k; d, c, b, v) is a chain ending at v, U = 0:
+    {rho(d), k} is the 2-set [8] - {rho(c), rho(b), rho(v), iota(c), iota(b), i}. Different d in D have different
+    k (C4 at c), so |D| <= 2 and s(c) <= 1 + 1 + 1 + 2 = 5.
+(e) Low count. If some v in V2(w) has s(v) >= 6, its >= 5 neighbours b != u_i each have >= 2 such c (s(b) >= 4),
+    all distinct (C4 at v), all in V2(w), all low. Otherwise all of V2(w) is low. So |Lambda(w)| >= 10, where
+    Lambda(w) = low vertices of V2(w); w can send (8 - 6)/10 = 1/5 to each.
+Still needed for s(w) = 8: nothing more for the donor side; V2(w) may contain s = 7 vertices (rigid shape), which
+matters on the receiving side (two high vertices sharing a neighbour). For s(w) = 7 already (a) fails: 7
+blocking conditions on 6 indices leave U = 0 possible everywhere.
+
+## Discharging plan for l = 9 (status)
+Each high w sends (s(w) - 6)/|Lambda(w)| to each low vertex of V2(w): s = 9: 3/27 = 1/9 (Step 2, all of V2 low);
+s = 8: <= 1/5 (above); s = 7: needs |Lambda(w)| >= 5 (OPEN). A low x (deficit 6 - s(x) >= 1) receives through
+each neighbour y from the high neighbours of y. If no y has two high neighbours, x gets <= 5 * 1/5 = 1: done.
+Two high vertices with a common neighbour must both have s in {7, 8} with not both 8 (Step 2 and (c): V2 of an
+s = 8 vertex has s <= 7). So the remaining work is all at s = 7: a low-vertex count in V2(w), and a bound for
+receivers next to two high vertices of types (7, 7) or (8, 7).
 
 ## Open for l = 9
 s(w) in {7, 8}: chains with U = 0 (all seven conditions used) give no bound on the end, the same difficulty as
