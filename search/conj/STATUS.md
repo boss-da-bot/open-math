@@ -1093,3 +1093,12 @@ Details and proofs: search/rgplus/small_cases.md.
   radius-2 ball, it suffices that every N3 vertex has u <= 2 up-neighbours (no forest step needed).
 - S8 (avgdeg in (7, 8]) reduced on paper to five finite local lemmas at a heavy root (N4 empty; deg + u <= 7 on
   N3), using E2-RG+(8). SAT runs for them are unresolved so far.
+
+## Checkpoint 14:05 CET
+- REVIEW_S7.md (01df6b4, independent referee): Theorem S7 CORRECT conditional on its refereed paper inputs;
+  certificate re-verified with a separate encoding, solver and drat-trim. G5 now holds for avgdeg <= 7.
+- S7 degree-free lemmas: u = 2, deg >= 5 certified (drat-trim VERIFIED); u = 1, deg >= 6 UNSAT, independent
+  checker UNSAT, drat-trim re-run in progress; u >= 3, deg >= 5 still running. Goal: drop the dependence on
+  "N3 degree 4".
+- S8: reduction written (s8_reduction.md, 0ef8021, PAPER); lemmas L0-L4 unresolved, several runs hit the 2-2.5 GB
+  memory caps.
