@@ -57,6 +57,12 @@ Step 2: so each x_i has U(x_i) = N(x_i) - y, of size >= 3. Fix u in U(x_i).
   exactly two neighbours besides x_i and pi(u): one in C(pi(a)) and one in U(x_j). That holds for each of the
   k - 1 >= 4 indices j, and the U(x_j)-neighbours differ for different j (C4 through y): contradiction. QED.
 
+## The root (03:59 CET)
+(Q1) deg(r) >= 2: if N1 = {P}, R - r rooted at P has L <= 6, so RG+(6) gives 2(m - 1) <= 5(n - 2), and
+     5(n - 2) + 2 <= 6(n - 1). (In general RG+(l - 1) gives RG+(l) at roots of degree 1.)
+(Q2) The root is unbalanced: if R - N[r] is connected and deg(r) = a >= 3, then
+     |N2| > a(a - 2) + (a - 6)|N3 u N4|/2 (else rooted_class_deletion.md with RG+(5) gives RG+(7) at r).
+
 ## Pattern for general l (RG+(l), l >= 7)
 The MC has non-root degrees >= 4 (peeling degree <= 3 costs <= 3 <= (l - 1)/2 per vertex), and the depth argument
 above works verbatim one level lower each time: a vertex at depth l - 1 has degree 1; at depth l - 2 it has no
