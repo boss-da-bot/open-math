@@ -13,3 +13,4 @@ for i in range(3):
     for j in range(3):
         for k in range(3):
             pass
+LAYERS = {'h': 0, 'p': 1, 'x': 2, 'z': 3, 'y': 4}

@@ -72,9 +72,46 @@ for v, d in mindeg.items():
         for x in g:
             cl.append([x, ACT(a)]); cl.append([-x, -ACT(a)])
         cl.extend(CardEnc.atleast(lits=lits + g, bound=d, vpool=pool, encoding=EncType.seqcounter).clauses)
+# distance bounds from the root (sound: real distances satisfy |d(u) - d(v)| <= 1 on edges)
+if 'LAYERS' in spec:
+    lb, ub = {}, {}
+    for v in spec['LABELLED']:
+        if v in spec['LAYERS']: lb[v] = ub[v] = spec['LAYERS'][v]
+        else: lb[v], ub[v] = 1, 10**6
+    for v, b in spec.get('LB', {}).items():
+        if v in lb: lb[v] = max(lb[v], b)
+    for v, b in spec.get('UB', {}).items():
+        if v in ub: ub[v] = min(ub[v], b)
+    for s in names:
+        if s in owner:
+            o = owner[s]; lb[s] = max(1, lb[o] - 1, spec.get('LB', {}).get(s, 1)); ub[s] = min(ub[o] + 1, spec.get('UB', {}).get(s, 10**6))
+    for a in range(N):
+        for b in range(a + 1, N):
+            u, v = names[a], names[b]
+            if lb[u] > ub[v] + 1 or lb[v] > ub[u] + 1:
+                cl.append([-E(a, b)])
+# dynamic distance (order encoding): G(v, k) = [dist(h, v) >= k]; edges are 1-Lipschitz. Sound for real distances.
+if 'LAYERS' in spec:
+    K = spec.get('KMAX', 8)
+    def G(a, k): return pool.id(('d', a, k))
+    for a in range(N):
+        v = names[a]
+        for k in range(2, K + 1): cl.append([-G(a, k), G(a, k - 1)])
+        if v == 'h': cl.append([-G(a, 1)])
+        else: cl.append([G(a, 1)])
+        if v in spec['LAYERS']:
+            d = spec['LAYERS'][v]
+            if d >= 1: cl.append([G(a, d)])
+            if d + 1 <= K: cl.append([-G(a, d + 1)])
+        if v in spec.get('LB', {}) and spec['LB'][v] <= K: cl.append([G(a, spec['LB'][v])])
+        if v in spec.get('UB', {}) and spec['UB'][v] + 1 <= K: cl.append([-G(a, spec['UB'][v] + 1)])
+    for a in range(N):
+        for b in range(N):
+            if a != b:
+                for k in range(2, K + 1): cl.append([-E(a, b), -G(a, k), G(b, k - 1)])
 print('vertices', N, 'clauses', len(cl), flush=True)
 S = Cadical153(bootstrap_with=cl)
-BLOCKED = []; CYC = []
+BLOCKED = []; CYC = []; CYCSET = set()
 def paths(adj, act, L, start, limit, out):
     starts = [start] if start is not None else [v for v in range(N) if act[v]]
     for s0 in starts:
@@ -111,10 +148,12 @@ while True:
             for c in adj[b]:
                 if c == a: continue
                 if c in adj[a] and c > b:
-                    S.add_clause([-E(a, b), -E(b, c), -E(a, c)]); CYC.append([a, b, c]); added += 1
+                    S.add_clause([-E(a, b), -E(b, c), -E(a, c)]); added += 1
+                    if (a, b, c) not in CYCSET: CYCSET.add((a, b, c)); CYC.append([a, b, c])
                 for d in adj[c]:
                     if d != b and d != a and d in adj[a] and min(a, b, c, d) == a and b < d:
-                        S.add_clause([-E(a, b), -E(b, c), -E(c, d), -E(d, a)]); CYC.append([a, b, c, d]); added += 1
+                        S.add_clause([-E(a, b), -E(b, c), -E(c, d), -E(d, a)]); added += 1
+                        if (a, b, c, d) not in CYCSET: CYCSET.add((a, b, c, d)); CYC.append([a, b, c, d])
     if added == 0:
         P = []
         paths(adj, act, LH, idx['h'], KBLOCK, P)

@@ -10,3 +10,4 @@ for i in range(3):
     NONEDGES += [('h', f'y.{i}'), ('p', f'y.{i}')]
     for j in range(3):
         NONEDGES += [('h', f'y.{i}.{j}')]
+LAYERS = {'h': 0, 'p': 1, 'x': 2, 'z': 3, 'y': 4}

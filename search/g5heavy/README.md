@@ -82,3 +82,20 @@ slot trees (SLOTDEPTH); girth is enforced lazily (C3/C4 clauses added by CEGAR, 
   tree of degree->=4 neighbours, distance facts y's neighbours not adjacent to h, p; their neighbours not
   adjacent to h): UNSAT in 343 iterations (5 s). This is an independent computer re-proof of Theorem N4 in the
   S7 setting (P9-free globally), consistent with the referee-checked paper proof. Control: SAT.
+
+## A simpler finish for S7, and the S8 reduction (PAPER, 12:28 CET)
+Layer count. Let h be heavy in the S_D minimal counterexample (S_D: girth >= 5, 2m > (D - 1)n => induced P_{D+2}),
+assume N4(h) is empty, and let B = {h} + N1 + N2. For t in N3 write u(t) = |N(t) & N2|, w(t) = |N(t) & N3|. Then
+    2m = 2e(B) + sum_{t in N3} (2u(t) + w(t)).
+G[B] is connected, ecc(h) <= 2 there, L_{G[B]}(h) <= L(h) <= D; trimming leaves only adds slack, so E2-RG+(D)
+(known for D = 7, 8; referee CORRECT) gives 2e(B) <= (D - 1)(|B| - 1). Hence
+    if every N3 vertex has deg(t) + u(t) <= D - 1, then 2m <= (D - 1)(n - 1), contradiction.
+(The E2 proofs prove sum_{N2} s <= (D - 3)|N2|, so
+2e(B) <= (D - 1)(|B| - 1) - (D - 3)|N1|; this slack is unused so far.)
+- S7 (D = 7): N3 vertices have degree 4 (k4_n4.md), so the condition is u(t) <= 2, which is exactly the UNSAT
+  lemma above (it allows any 4th neighbour f). So the forest step (M2) is not even needed.
+- S8 (D = 8): S8 holds if, at a heavy root h (degree >= 8, L(h) <= 8 by single extension) of the S8 minimal
+  counterexample (delta >= 4, P10-free), (i) N4(h) is empty and (ii) no N3 vertex has
+  u >= 4, or u = 3 and deg >= 5, or u = 2 and deg >= 6, or u = 1 and deg >= 7.
+  Each of (i), (ii) is a finite local question for locsat.py (spec_s8_*.py). Status: running.
+For D >= 9 the method also needs E2-RG+(D), open for D = 9 (e2_rgplus9_partial.md).
