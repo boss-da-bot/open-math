@@ -1,0 +1,55 @@
+# E2-RG+(9): minimal-counterexample structure (paper, started 2026-11-29 03:30 CET, written 03:43 CET)
+
+Status: paper, partial. Not in Lean. Large-s case closed (s <= 9); s = 7, 8 open.
+
+## Strong form E2S(l) and reducible sets (any l, k = l - 3)
+E2S(l): (R, r) rooted, girth >= 5, ecc(r) <= 2, L(r) <= l  =>  X = sum_{N2} s <= k |N2|.
+E2S(l) implies E2-RG+(l) (2m = 2|N1| + 2|N2| + X). No degree condition is needed, and deleting N2 vertices
+keeps ecc(r) <= 2 and L(r) <= l. Take a counterexample with |N2| minimal (MC).
+(Red) A nonempty Y in N2 cannot satisfy 2(sum_Y s - e(Y)) <= k|Y| (else delete Y and use minimality).
+  l = 9 (k = 6): (M1) s >= 4 (Y = one vertex with s <= 3);
+                 (M2) the vertices with s = 4 induce a forest (Y = a cycle of them: 2(4|Y| - |Y|) = 6|Y|).
+Sanity: rooted Petersen graph is tight for E2S(5) (L = 5, X = 12 = 2 * 6), checked with search/e2s/e2sub.c.
+
+## Lemma C_l (any l >= 7, t = l - 5)
+w in N2 with s(w) = sigma >= l - 2, P = pi(w), S(w) = {u_1..u_sigma}, q_j = pi(u_j). A chain (i; x_1..x_t) is an
+induced H-path w u_i x_1 .. x_t. Write x_-1 = w, x_0 = u_i. Index j != i is blocked if pi(x_m) = q_j for some
+m in 1..t, or u_j ~ x_m for some m in 2..t (u_j ~ x_1 is a C4). U = number of unblocked j >= sigma - 2t.
+Claim. If U >= 2, then S(x_t) - x_{t-1} lies in S(x_-1) u S(x_0) u ... u S(x_{t-3}), at most one vertex in each,
+so s(x_t) <= t. If U = 1 (unblocked j), at most one further vertex, and it lies in S(u_j).
+Proof. (F2) For unblocked j, A_j = r q_j u_j w u_i x_1 .. x_t is induced (q_j != P, q_j != q_i, the u's are
+pairwise non-adjacent, and the only possible chords are the blocking conditions). It has l vertices, so by the
+end rule every a in S(x_t) - x_{t-1} touches one of q_j, u_j, x_-1, .., x_{t-3}, distinct a's distinct vertices
+(C4), and pi(x_t) uses r.
+(F1) B_a = r pi(a) a x_t .. x_1 u_i w has l vertices and ends at w with deg(w) - 1 = sigma >= l - 2 > l - 3, so it
+is not induced. Its possible chords: a ~ x_m (m <= t - 3; t - 1 is a triangle, t - 2 a C4), a ~ u_i, a ~ w, or
+pi(a) in {pi(x_1), .., pi(x_{t-2}), q_i, P} (pi(x_{t-1}), pi(x_t) give a C4 or a triangle).
+If a misses S(x_-1) .. S(x_{t-3}), then pi(a) is in that set and by (F2) a touches q_j or u_j. a in C(q_j) would
+make j blocked (q_j is not q_i or P), so a ~ u_j, and pi(a) != P (C4 a P w u_j). Two unblocked j, j' would give
+the C4 a u_j w u_j'. QED.
+Existence: from any w u_i x_1, a chain exists if s(x_{m-1}) >= m for m = 2..t (each of w, u_i, x_1..x_{m-4} blocks
+at most one neighbour of x_{m-1}, and x_{m-3} none). In the l = 9 MC (s >= 4 = t) chains start at every
+x_1 in V2(w). From l = 10 on, MC only gives s >= floor(k/2) + 1 < t, so the method as is stops at l = 9.
+Consistency: l = 7 (t = 2) gives s(x_2) <= 2 < 3 (E2-RG+(7) Step 2), l = 8 (t = 3) gives Lemma C of
+e2_rgplus8_proof.md.
+
+## l = 9, Step 1: s <= 9 in the MC
+Let sigma = s(w) >= 10, so every chain has U >= sigma - 8 >= 2. Take a chain (i; v, b, c, d) (exists by (M1)).
+s(d) <= 4 = min, so S(d) = {c, u_k, y, z} with u_k in S(w) (k != i), y in S(u_i) - v, z in S(v) - b.
+The following are chains (each pair checked: every chord closes a triangle, a C4, or contradicts an earlier
+non-adjacency), so their ends have s = 4 with the same forced shape:
+  (k; d, c, b, v) -> s(v) = 4;  (i; v, z, d, c) -> s(c) = 4;  (k; d, z, v, b) -> s(b) = 4, and b ~ some u_m;
+  (m; b, c, d, z) -> s(z) = 4.
+Then v b c d z is a 5-cycle of s = 4 vertices, contradicting (M2). So s <= 9.
+
+## l = 9, Step 2: s(w) = 9 => every vertex of V2(w) has s <= 5
+Now U >= 1 for every chain. For a chain (i; v, b, c, d): if U >= 2, d ~ some u_k (Step 1 shape); if U = 1 the
+seven blocking conditions hit the seven blocked indices one each, so all hold, including u_j ~ d. So d ~ u_k,
+and (k; d, c, b, v) is a chain with U >= 1, giving s(v) <= t + 1 = 5. Every v in V2(w) starts a chain.
+Also: two vertices with s = 9 never share a neighbour (one would be in V2 of the other).
+|V2(w)| = sum_i (s(u_i) - 1) >= 27.
+
+## Open for l = 9
+s(w) in {7, 8}: chains with U = 0 (all seven conditions used) give no bound on the end, the same difficulty as
+s = 6 at l = 8, but now two values. If both were shown to make V2(w) low with no shared neighbours between high
+vertices, the l = 8 discharging (w sends (s(w) - 6)/|V2(w)|, a low vertex receives from <= 5 donors) closes it.
