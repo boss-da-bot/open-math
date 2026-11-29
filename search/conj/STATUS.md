@@ -1015,3 +1015,9 @@ Details and proofs: search/rgplus/small_cases.md.
   With RG+(5), RG+(6): RG+(7), RG+(8) at such roots. Corollary: G5 for any girth-5 graph (any radius) with
   avgdeg <= 8 having a vertex c with deg(c) >= ceil(avgdeg), average neighbour degree <= deg(c) - 1 and G - N[c]
   connected; and for 8 < avgdeg <= 9 with the double-extension degree condition at c.
+
+## Checkpoint 04:01 CET
+- RG+(7): added (Q3) per-class and (Q4) parent-rooted necessary conditions on the MC root (52cb448). Psi-decomposition test
+  (psi_check.py) is uninformative on random graphs (slack >= 10). N3-layer lemma and discharging still open.
+- E2-RG+(9): still reduced to sigma = 7; the chain method gives U >= -1 there and yields nothing. Stalled.
+- Decision: stop new attacks; report now (both remaining targets need a genuinely new idea, not more case work).
