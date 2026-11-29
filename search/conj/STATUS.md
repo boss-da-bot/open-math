@@ -1054,3 +1054,11 @@ Details and proofs: search/rgplus/small_cases.md.
 - Dead: weak-form parent passing for sigma = 7 at l = 9 (e2_rgplus9_partial.md); local SAT with a free pool.
 - Open: N3 inequality sum_{N3}(2|U| + |S| - 6) <= 4|N1|; the hard cases are N3 vertices with no N3 neighbours and
   |U| in 4..6, and N3 vertices with many N3 neighbours. Stopping early: no line of attack left that fits tonight.
+
+## Checkpoint 05:13 CET (run until about 07:20)
+- Theorem A7 on paper (search/rgplus/k4_n4.md, f586382): in the RG+(7) minimal counterexample every N3 vertex has
+  degree <= 6, and an N3 vertex of degree >= 5 has all its neighbours in N2. Proof: lemmas theta (88b95b5), kappa
+  (3460c29, k = 3, 4), lambda (ba0fb35, k = 2), mu (f586382, k = 1), with epsilon (k >= 5) and U6 from before.
+  This is the RG+(7) analogue of Lemma A in the RG+(6) proof. Paper only; deserves a careful second read.
+- Consequence: in the degree form Phi = sum_N2 (deg - 5) + sum_N3 (deg - 6) <= 4|N1| all N3 terms are <= 0. What is left
+  is the N2 side (Lemma B7: N2 vertices of degree >= 6, which never end an induced 7-path) and the discharging.
