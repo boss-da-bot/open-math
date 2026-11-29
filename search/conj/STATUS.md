@@ -975,3 +975,16 @@ Details and proofs: search/rgplus/small_cases.md.
   the Mathlib oleans in about 2 s and little RAM (fc/ untouched, nothing written there).
 - Lean cost of the rest: E2-RG+(7), E2-RG+(8) need minimal-counterexample induction with vertex deletion plus
   fractional discharging; estimate thousands of lines. Not started.
+
+## 2026-11-29 03:22 CET checkpoint: n = 18 done; Lean reduction for radius 2; general-l analysis
+- n = 18 EXHAUSTIVE RUNS FINISHED (commit 35a745e): 480,428,214 girth-5 graphs with min degree >= 2 on 18 vertices.
+  G5 (path >= avgdeg + 2) and 133 hold, min slack 0.333 (g5_n18.log); RH has no failure (rh_n18.log).
+- LEAN (commits babc84b, 20aed88, d793ad9; lean/OpenMath/DoubleExt.lean, 270 lines, standard axioms, no sorry):
+  double_extension, single_extension, IndPath.take, radius2_B, radius2_C (Theorem R2 reduction for every l >= 2,
+  E2-RG+(l) at the centre as hypothesis RGAt G l c), min_degree_path (min degree >= k >= 2 gives an induced path
+  on k + 2 vertices, so G5 whenever min degree >= avgdeg). Compiles standalone in about 2 s with little RAM.
+- GENERAL RADIUS 2 (search/rgplus/general_radius2.md, commit fb5669f): the double-extension argument is general in l
+  (conditional theorem above), but its input E2-RG+(l) is proven only for l <= 8. k >= 3 extensions at a radius-2
+  centre need high degree everywhere, where the greedy bound already wins. New parent-rooted reduction (ii):
+  RG+(l - 1) gives E2-RG+(l) when H is connected and b <= (l-3)a^2/(a-2); like class deletion it needs RG+ at a
+  lower level with arbitrary roots, so E2-RG+ does not feed itself. Unconditional coverage stays at Theorem R2.
