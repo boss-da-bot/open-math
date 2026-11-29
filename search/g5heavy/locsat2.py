@@ -116,6 +116,36 @@ if 'LAYERS' in spec:
 import itertools
 for a, b, c in itertools.combinations(range(N), 3):
     cl.append([-E(a, b), -E(b, c), -E(a, c)])
+# Lex-leader symmetry breaking on groups of leaf slots of one owner (LEXSB=1). The slots of such a group are
+# interchangeable (same owner, same constraints); for every pair i < j in the group we impose
+# row(i) <=lex row(j) over all vertices except i, j (Codish-Miller-Prosser-Stuckey sb_l, which only uses that the
+# transposition (i j) is a symmetry). The activation-order clauses of these groups are removed (they would be a
+# second, possibly incompatible, symmetry break).
+LEXSB = os.environ.get('LEXSB') == '1'
+if LEXSB:
+    groups = {}
+    for sl, o in owner.items():
+        groups.setdefault(o, []).append(idx[sl])
+    leafgroups = [sorted(g) for o, g in groups.items() if all(names[v] not in mindeg for v in g) and len(g) > 1]
+    drop = set()
+    for g in leafgroups:
+        for v in g:
+            i = int(names[v].rsplit('.', 1)[1])
+            if i > 0:
+                drop.add((-ACT(v), ACT(idx[names[v].rsplit('.', 1)[0] + '.' + str(i - 1)])))
+    cl = [c for c in cl if not (len(c) == 2 and (c[0], c[1]) in drop)]
+    nlex = 0
+    for g in leafgroups:
+        for i, j in itertools.combinations(g, 2):
+            cols = [c for c in range(N) if c != i and c != j]
+            q = pool.id(('lexq', i, j, -1)); cl.append([q])
+            for t, c in enumerate(cols):
+                x, y = E(i, c), E(j, c)
+                qn = pool.id(('lexq', i, j, t))
+                cl.append([-q, -x, y]); cl.append([-q, x, y, qn]); cl.append([-q, -x, -y, qn])
+                q = qn
+            nlex += 1
+    print('lex-leader pairs', nlex, 'groups', len(leafgroups), flush=True)
 never = set()
 for c in cl:
     if len(c) == 1 and c[0] < 0: never.add(-c[0])
