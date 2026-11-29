@@ -124,3 +124,5 @@ greedy choice may reuse an already chosen y_j. All labelled vertices in the othe
 (C3/C4 or layer arguments, see s7_proof.md section 3 and the spec headers).
 S7 degree-free lemmas (to make S7 independent of "N3 degree 4"): spec_s7_u2.py (u = 2, deg >= 5) is UNSAT
 (6784 rounds, fixed spec, certificate pending); spec_s7_u3.py, spec_s7_u1.py running.
+- 13:35: spec_s7_u2.py certified: UNSAT (7146 rounds), check_loc.py UNSAT, drat-trim s VERIFIED (cert_s7_u2.json.gz).
+  spec_s7_u1.py (u = 1, deg >= 6): UNSAT after 11239 rounds, certificate running.
