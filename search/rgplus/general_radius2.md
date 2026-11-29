@@ -65,3 +65,10 @@ The radius-2 hypothesis is only used to apply E2-RG+(l) at c. Two ways to drop i
      For radius 2 (B = G) this is Theorem R2. In general it needs a 2-ball at least as dense as G "minus one".
  Lean: radius2_B / radius2_C take the rooted bound at c in G as hypothesis; (a) is radius2_C with l = 6 plus
  RG+(6) (paper). The ball restriction in (b) is not formalised.
+
+## 6. Small root degree is free (03:25 CET)
+In the E2 setting each N2 vertex has at most one H-neighbour per class and none in its own class (C4 through the
+parent, triangle), so s <= a - 1 and X <= (a - 1) b. Hence E2-RG+(l) holds outright when a = deg(r) <= l - 2
+(X <= (l - 3) b). Any minimal counterexample to E2-RG+(l) has deg(r) >= l - 1; the radius-2 application uses
+deg(c) >= l anyway, so this does not enlarge Theorem R2, but it removes the low-root case from any future
+E2-RG+(l) proof for general l.
