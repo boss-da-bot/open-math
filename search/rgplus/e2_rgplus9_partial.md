@@ -94,6 +94,18 @@ Two high vertices with a common neighbour must both have s in {7, 8} with not bo
 s = 8 vertex has s <= 7). So the remaining work is all at s = 7: a low-vertex count in V2(w), and a bound for
 receivers next to two high vertices of types (7, 7) or (8, 7).
 
+## Where l = 9 stands (03:50 CET)
+Without vertices of s = 7 the proof closes: high vertices have s in {8, 9}; two of them never share a neighbour
+(V2 of an s = 9 vertex is low, V2 of an s = 8 vertex has s <= 7), so a low vertex receives <= 1/5 through each of
+its <= 5 neighbours, total <= 1 <= 6 - s. All the remaining difficulty is s(w) = 7:
+ - donor side: need >= 5 low vertices in V2(w);
+ - receiver side: a low vertex next to two high vertices of types (7, 7) or (8, 7).
+Why s = 7 is harder than the s = 6 case of l = 8: a chain from w has 7 blocking conditions and only 6 other
+indices, so U = 0 never needs all conditions to hold (U >= sigma - 8 = -1; at l = 8, s = 6 had U >= 0 with five
+conditions on five indices, which is what made the index counting there rigid). The (a)-(c) arguments above all
+use "U = 1 means every condition holds", which is gone at s = 7.
+Unconditional consequence of this file: none yet beyond structure (E2-RG+(9) still open).
+
 ## Open for l = 9
 s(w) in {7, 8}: chains with U = 0 (all seven conditions used) give no bound on the end, the same difficulty as
 s = 6 at l = 8, but now two values. If both were shown to make V2(w) low with no shared neighbours between high
