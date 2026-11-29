@@ -12,5 +12,10 @@ for f in sorted(glob.glob('t_*.txt')):
     ok = nx.girth(G) >= 5 and min(d for _, d in G.degree()) >= 2 and cs
     thm = None
     if ok: thm = 'RG+(D), D <= 6' if D <= 6 else ('E2-RG+(7)' if D == 7 else ('E2-RG+(8)' if D == 8 else None))
+    # double extension (double_extension.md): E2-RG+(8), 7 < avgdeg <= 9, deg(c) >= 8, neighbours of c of degree >= 9
+    if not thm and 7 < avg <= 9 and nx.girth(G) >= 5:
+        for c in G:
+            if ecc[c] == 2 and G.degree(c) >= 8 and min(G.degree(z) for z in G[c]) >= 9:
+                thm = 'E2-RG+(8) + double extension'; break
     print(f"{f:12s} n {n:3d} avgdeg {avg:.3f} D {D} rad {min(ecc.values())} girth {nx.girth(G)} triangles {tri} "
           f"good centres {len(cs)}  covered by: {thm or 'NOT COVERED'}")
