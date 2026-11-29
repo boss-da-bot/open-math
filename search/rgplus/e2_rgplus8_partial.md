@@ -34,3 +34,23 @@ Lemma C. Let U = number of unblocked j (U >= s - 6).
      (two high neighbours w', w'' of x: w'' is in V2(w')), and the discharging "w sends (s(w) - 5)/|V2(w)| to
      each vertex of V2(w)" gives each receiver at most s(v)/7 <= 4/7 < its deficit, so sum s <= 5|N2|.
 OPEN: s(w) = 6, where chains with U = 0 (all five blocks used, v, b, c all in V2(w)) give no bound on s(c).
+
+## s(w) = 6 (02:53 CET)
+(R4) If s(w) = 6, every v in V2(w) has s(v) <= 5, and s(v) = 5 forces a rigid shape (R5):
+     pi(v) = q_j1 for some j1 != i, and the 4 vertices of S(v) - {u_i} are in V2(w), adjacent to u_t for
+     t in [6] - {i, j1} (one each).
+  Proof sketch. Let s(v) >= 5. A chain ending at v with U >= 1 would give s(v) <= 4, so every chain ending at v
+  has U = 0. (a) Every b in S(v) - {u_i} is in V2(w): otherwise every c in S(b) - {v} is outside V2(w) (else
+  (k, c, b, v) is a chain ending at v with at most 4 blocks), so chain (i, v, b, c) has U = 1 exactly, s(c) = 3,
+  c ~ x in S(u_i) - {v}, and then chain (i, x, c, b) has at most 3 blocks, so U >= 2 and Lemma C puts b in V2(w).
+  (b) The u-neighbours of the b's are distinct (C4 at v), differ from u_i (triangle) and from u_j1 when
+  pi(v) = q_j1 (C4). (c) pi(v) is some q_j1: take b_t and y in S(b_t) - {v, u_t}; if y is in V2(w) the chain
+  (k, y, b_t, v) has U = 0, which needs pi(v) to block an index; if not, chain (i, v, b_t, y) has U = 1, again
+  with pi(v) blocking an index. Hence s(v) - 1 <= 4.
+  Further: for v with s(v) = 5 and its neighbour b_t, either every c in S(b_t) - {v, u_t} is in V2(w) (with an
+  index-perfect U = 0 pattern), or s(b_t) <= 4 and some c there has s(c) = 3.
+OPEN: the "perfect" case, where V2(w) has only s = 5 vertices with all neighbours inside V2(w) and S(w)
+(locally like the Hoffman-Singleton graph rooted at a vertex). Hoffman-Singleton itself has L(r) = 14 or more,
+so L(r) <= 8 must kill it through longer paths, e.g. r q_j1 v b_t u_t w u_k y (8 vertices, end y): each of
+the 4 other neighbours of y touches exactly one of q_j1, v, b_t, u_t. A counting argument over the many valid
+(v, t) looks plausible but is not done.

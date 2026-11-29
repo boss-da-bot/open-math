@@ -929,3 +929,9 @@ Details and proofs: search/rgplus/small_cases.md.
 - Next: E2-RG+(8). Started: minimal counterexample has s >= 3, no two adjacent s = 3 vertices, and s <= 7
   (sketch: s >= 8 forces s = 3 on both ends of an edge). Open: discharging for s = 6, 7.
 - Background: g5_n18 and rh_n18 still running.
+
+## 2026-11-29 02:53 CET checkpoint: E2-RG+(8) partial
+- search/rgplus/e2_rgplus8_partial.md: minimal counterexample has s in [3, 7]; s = 7 vertices have all of V2(w)
+  low (s <= 4); s = 6 vertices have V2(w) with s <= 5 and a rigid shape for s = 5. With "V2(w) low" for all high
+  w, the discharging closes (each vertex has <= 1 high neighbour). OPEN: s = 6 with a Hoffman-Singleton-like
+  neighbourhood. So E2-RG+(8) is NOT proven; t_8_12, t_15_6, t_20_5 stay uncovered.
