@@ -43,7 +43,7 @@ Goal X <= k(a + b).
  RG+ at a lower level; the hard instances have large classes.
 
 ## 4. What would finish radius 2
- - E2-RG+(l) for all l by a direct argument (minimal counterexample: s >= l - 5 forced; the l = 7, 8 proofs
+ - E2-RG+(l) for all l by a direct argument (minimal counterexample; the l = 7, 8 proofs
    use reducibility of adjacent low vertices, which fails from l = 9 on: two adjacent s = 4 vertices carry 9 > 8
    edges); or
  - full RG+(l) for all l (then (i) or (ii) gives E2-RG+ under the size conditions, and RG+ at a max-degree root
