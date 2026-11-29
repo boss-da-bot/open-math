@@ -1036,3 +1036,12 @@ Details and proofs: search/rgplus/small_cases.md.
   ecc(r) <= 3. So the RG+(7) MC has only layers N1..N3. RG+(7) now reduces to the N3 inequality (N3) in k4_n4.md.
 - Lemma 13 of Aravind-Cambie et al. checked (paper fetched): linear only (induced cycle >= d + 3), nothing new.
 - Direction (a) (sigma = 7 at l = 9): not advanced this round.
+
+## Checkpoint 04:56 CET
+- Lemma U6 (eff90a6): in the RG+(7) MC every N3 vertex has |U| <= 6 (<= 5 if it has N3 neighbours). The path-counting
+  method stops there (two valid indices give only deg <= 5 at the end vertex).
+- Tested a "strong rooted form" 2m <= (l - 1)(n - 1) - c deg(r) (strong_check.py): consistent on random graphs
+  (l = 5: Petersen gives c = 2 exactly), but plugging it into rooted class deletion does not help when a component
+  attaches to several children of P. Not pursued.
+- Open: the N3 inequality sum_{N3}(2|U| + |S| - 6) <= 4|N1|. Needs control of N3 laterals and of |U| in 3..6;
+  an RG+(6)-style Lemma A/B plus discharging looks like the right shape but is several hours of case work.
