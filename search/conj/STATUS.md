@@ -1008,3 +1008,10 @@ Details and proofs: search/rgplus/small_cases.md.
 - RG+(7) any root (search/rgplus/rgplus7_partial.md, commits 7243790, 3764fb9): MC has min degree >= 4, degree-4
   vertices acyclic, ecc(r) <= 4 (for every l >= 7: ecc <= l - 3), G[N4] a matching, each N3 vertex has <= 1 N4
   neighbour, Lemma A7: N4 degrees <= 5. Open: N3 and N2 lemmas and the discharging.
+
+## 2026-11-29 03:57 CET checkpoint: rooted class deletion (any radius)
+- search/rgplus/rooted_class_deletion.md (commit 21e6378, paper, numerically checked on 13,782 rooted cases):
+  RG+(l - 2) gives RG+(l) at a root r with G - N[r] connected and |N2| <= a(a-2) + 2(a-l+1)|N3+|/(l-3).
+  With RG+(5), RG+(6): RG+(7), RG+(8) at such roots. Corollary: G5 for any girth-5 graph (any radius) with
+  avgdeg <= 8 having a vertex c with deg(c) >= ceil(avgdeg), average neighbour degree <= deg(c) - 1 and G - N[c]
+  connected; and for 8 < avgdeg <= 9 with the double-extension degree condition at c.
