@@ -24,7 +24,7 @@ for n, E in states(sys.argv[1]):
         if len(S[w]) < l - 2: continue
         us = sorted(S[w]); q = {u: pi[u] for u in us}
         def ext(path):
-            if len(path) == t + 2:
+            if len(path) == t + 1:
                 yield path; return
             for y in S[path[-1]]:
                 if y == w or y in path: continue

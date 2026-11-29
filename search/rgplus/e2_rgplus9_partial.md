@@ -49,6 +49,30 @@ and (k; d, c, b, v) is a chain with U >= 1, giving s(v) <= t + 1 = 5. Every v in
 Also: two vertices with s = 9 never share a neighbour (one would be in V2 of the other).
 |V2(w)| = sum_i (s(u_i) - 1) >= 27.
 
+## Computer check of Lemma C_l (03:46 CET)
+search/e2s/lemmaC.py on states of the local search e2s.c (root degree 11, 4 children per parent, two hub vertices
+kept at high s; every state has L(r) <= l). All chains from vertices with s >= l - 2, both claims (U >= 2 and
+U = 1): l = 7: 13,349 chains, l = 8: 51,990, l = 9: 24,722; no violation (lemmaC_summary.md).
+Control: the same check on states with only L(r) <= 12 fails in about half the chains, so the test has teeth.
+The states are sparse (average s about 2.3), so this tests the chord bookkeeping, not the dense regime.
+
+## l = 9, s(w) = 8 (partial)
+Notation: iota(x) = index of the S(w)-neighbour of x, rho(x) = index with pi(x) = q_rho(x) (when defined).
+Let v in V2(w), v ~ u_i, s(v) >= 6. Every chain ending at v has U = 0 (else s(v) <= 5).
+(a) Every b in S(v) - u_i has iota(b) defined. Else pick c in S(b) - v and d in S(c) - b outside S(w) and S(u_i)
+    (possible: s(c) >= 4, at most one neighbour of c in each). The chain (i; v, b, c, d) has at most 6 blocking
+    conditions for 7 indices, so U >= 1, and in both cases (U >= 2: forced shape; U = 1: all six conditions hold)
+    d ~ u_k with k != i. Then (k; d, c, b, v) is a chain ending at v whose conditions miss iota(b): U >= 1,
+    contradiction.
+(b) The iota(b) are distinct (C4 at v), differ from i (triangle) and from rho(v) (C4 q v b u).
+(c) rho(v) is defined: take b, c in S(b) - {v, u_iota(b)}, d as in (a). If iota(d) = k is defined, (k; d, c, b, v) is a
+    chain ending at v, U = 0 forces rho(v). If not, (i; v, b, c, d) misses the condition on d, so U >= 1; U >= 2 is
+    impossible (it forces d ~ u_k), so U = 1 and all six other conditions hold, rho(v) among them.
+So s(v) - 1 <= |[8] - {i, rho(v)}| = 6: every vertex of V2(w) has s <= 7, and s >= 6 forces the rigid shape
+(all non-u_i neighbours attached to distinct u's, parent among the q's).
+Still needed: s(v) <= 6 on V2(w) and at least 10 low vertices in V2(w) (|V2(w)| >= 24).
+For s(w) = 7 already (a) fails: 7 blocking conditions on 6 indices leave U = 0 possible everywhere.
+
 ## Open for l = 9
 s(w) in {7, 8}: chains with U = 0 (all seven conditions used) give no bound on the end, the same difficulty as
 s = 6 at l = 8, but now two values. If both were shown to make V2(w) low with no shared neighbours between high
