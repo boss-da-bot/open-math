@@ -101,5 +101,6 @@ S = Glucose4(bootstrap_with=F, with_proof=True)
 r = S.solve()
 print('clauses', len(F), 'paths', nP, 'c4', nC, 'result', 'SAT' if r else 'UNSAT', flush=True)
 if not r:
-    with open(sys.argv[4], 'w') as fh:
-        for l in S.get_proof(): fh.write(l + '\n')
+    import shutil
+    S.prfile.flush(); S.prfile.seek(0)   # stream the DRUP proof instead of reading it into memory
+    with open(sys.argv[4], 'wb') as fh: shutil.copyfileobj(S.prfile, fh, 1 << 24)
