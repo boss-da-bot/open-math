@@ -247,3 +247,20 @@ Lemma B7 continued (proved, 02:34 CET). x in N3 with deg(x) >= 7 (so |U(x)| = t 
 So every N3 vertex has degree <= 7, and degree 7 forces |U| = 5, |S| = 2, no children, ups with laterals only.
 "Type I-IV" = the four ways a 7-path can reach x through an up e_i (lateral-lateral-lateral, lateral-child-up,
 child-up-lateral, child-lateral-up); each forces its third vertex into U(x) or into C(pi(e_i)).
+
+## Where the method stands (02:50 CET)
+- The l = 6 proof works because a vertex at position l of an induced l-path has only l - 3 "slots" (path vertices
+  its other neighbours may touch), a minimal counterexample has non-root degree >= floor((l - 1)/2) + 1, and each
+  "never at position l" fact kills one slot. Slack = slots - (min degree - 1): l = 6: 3 - 2 = 1, l = 7: 4 - 3 = 1,
+  l = 8: 5 - 3 = 2, l = 9: 6 - 4 = 2, l = 10: 7 - 4 = 3. So l = 7 is the last case where the same local argument
+  has slack 1; from l = 8 on each lemma needs more killed slots, and a uniform proof needs a new idea.
+- Slots also shrink with depth: a vertex at depth k only touches path vertices of depth k - 2 .. k + 2, which is
+  why the bottom-layer lemmas (N3 for l = 6, N4 for l = 7) are short for every l.
+- l = 7 status: N4 degrees <= 5 (proved), N3 degrees <= 7 with a rigid degree-7 shape (proved). Missing: an N2
+  lemma (degree >= 6) and the discharging. The l = 6 child lemma used "no two adjacent degree-3 vertices"; for
+  l = 7 there is no such reduction (two adjacent degree-4 vertices carry 7 > 6 edges), so the N2 lemma probably
+  needs compensation instead of a contradiction.
+- Radius-2 shortcut (root at the centre): if some centre has degree >= ceil(avgdeg), G5 for that graph follows
+  from RG+ restricted to roots of eccentricity 2 (extend at the centre). Every member of the rad-2 family has this
+  property (centre degree D = 6..20 > avgdeg). RG+ for ecc(r) <= 2 is a cleaner target (one layer N2 below N1,
+  reductions with X inside N2 keep the class), but it still needs average-degree control of G[N2].
