@@ -945,3 +945,12 @@ Details and proofs: search/rgplus/small_cases.md.
   (E2-RG+(7)), t_15_6, t_20_5 (Theorem B, l = 8). Open: t_8_12 (classes too big for Theorem B; E2-RG+(8)
   unconditional is partial) and t_12_10 (Theorem B with l = 9 would need full RG+(7)).
 - Sanity check: ballcheck.py, 2225 random rooted graphs, no failures.
+
+## 2026-11-29 03:06 CET checkpoint: E2-RG+(8) proven on paper; 6 of 7 rad-2 family members covered
+- NEW (paper, search/rgplus/e2_rgplus8_proof.md): RG+(8) for roots of eccentricity <= 2, no size condition.
+  The open s = 6 case closed by an index-counting lemma: inside V2(w) a vertex with s = 5 has <= 2 such
+  neighbours, so at least 2/5 of V2(w) is low, and the discharging goes through.
+- Family coverage by theorem (centre shortcut): t_6_5, t_8_6 (RG+(6)), t_10_8 (E2-RG+(7)), t_8_12, t_15_6,
+  t_20_5 (E2-RG+(8)). Open: t_12_10 (avgdeg 8.11, needs E2-RG+(9) or full RG+(7) via class deletion).
+- Random search (e2sa.c) for E2 instances with L(r) <= 7, 8: best margins -134 .. -195, far from tight.
+- Next: E2-RG+(9) (min s is 4 there and adjacent low pairs are not reducible; 5-cycles of s = 4 vertices are).
