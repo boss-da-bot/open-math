@@ -997,3 +997,14 @@ Details and proofs: search/rgplus/small_cases.md.
 - E2-RG+(9) not attempted in full: minimum s is 4, s = 4 vertices only induce a forest (cycles reducible), and the
   chain lemma would need 9-vertex chains; judged too long to do reliably tonight. This is the next step for
   avgdeg in (8, 10].
+
+## 2026-11-29 03:55 CET checkpoint: E2-RG+(9) and RG+(7) rounds
+- E2-RG+(9) (search/rgplus/e2_rgplus9_partial.md, commits 442d606 .. 46f526a): strong form E2S(l) with reducible
+  sets; general Lemma C_l for all l (chain ends from a vertex of s >= 2l - 8 have s <= l - 5), computer-checked on
+  89,061 chains with L(r) <= l (0 violations; control with L(r) <= 12 fails in about half). l = 9 MC: s >= 4,
+  s = 4 vertices acyclic, s <= 9 (5-cycle argument), s = 9 makes V2 low, s = 8 donor side done. Open: s = 7
+  (7 blocking conditions on 6 indices), which is harder than the l = 8 hard case. Chain existence fails for l >= 10,
+  so this method is l <= 9 only.
+- RG+(7) any root (search/rgplus/rgplus7_partial.md, commits 7243790, 3764fb9): MC has min degree >= 4, degree-4
+  vertices acyclic, ecc(r) <= 4 (for every l >= 7: ecc <= l - 3), G[N4] a matching, each N3 vertex has <= 1 N4
+  neighbour, Lemma A7: N4 degrees <= 5. Open: N3 and N2 lemmas and the discharging.

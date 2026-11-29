@@ -39,8 +39,9 @@ Step 1: no x_i has an N3-neighbour. Let u in S(x_i). For j != i and a in U(x_j) 
   r pi(a) a x_j y x_i u is induced (u ~ x_j is a C4 through y), so u's other neighbours touch distinct vertices among
   pi(a), a, x_j (r is out of reach from N3): deg(u) = 4 and some neighbour of u touches x_j. Call j valid if such
   an a exists. For invalid j every N2-neighbour of x_j is adjacent to u, so x_j has exactly one, a_j, and u ~ a_j.
-  The vertices touching x_j (valid j) and the a_j (invalid j) are 2k - 2 distinct... precisely, they are k - 1
-  distinct neighbours of u (two of them coinciding gives a C4 through y), so a valid j gives deg(u) >= k >= 5 > 4.
+  The vertices touching x_j (one for each valid j) and the a_j (one for each invalid j) are k - 1 distinct
+  neighbours of u other than x_i (one vertex adjacent to x_j and x_j' gives a C4 through y), so a valid j gives
+  deg(u) >= k >= 5 > 4.
   Hence all j != i are invalid. For distinct j, j' != i the path r pi(a_j) a_j u x_i y x_j' is induced; x_j' has
   neighbours y, a_j' (adjacent to u) and N3-neighbours, which can only touch a_j (u is already touched by a_j', and
   pi(a_j) is out of reach from N3): deg(x_j') <= 3. Contradiction.
@@ -55,6 +56,15 @@ Step 2: so each x_i has U(x_i) = N(x_i) - y, of size >= 3. Fix u in U(x_i).
   N3-neighbour by Step 1); by (ii) an N2-neighbour of u touches pi(a) or x_j but not a. With deg(u) >= 4, u has
   exactly two neighbours besides x_i and pi(u): one in C(pi(a)) and one in U(x_j). That holds for each of the
   k - 1 >= 4 indices j, and the U(x_j)-neighbours differ for different j (C4 through y): contradiction. QED.
+
+## Pattern for general l (RG+(l), l >= 7)
+The MC has non-root degrees >= 4 (peeling degree <= 3 costs <= 3 <= (l - 1)/2 per vertex), and the depth argument
+above works verbatim one level lower each time: a vertex at depth l - 1 has degree 1; at depth l - 2 it has no
+same-depth neighbour (that neighbour would reach one slot only) and each of its >= 4 up-neighbours x_i, as the end
+of (shortest path to x_j) y x_i, reaches only two slots (the path vertices at depths l - 5, l - 4), so deg(x_i) <= 3.
+Hence ecc(r) <= l - 3 in a minimal counterexample to RG+(l) for every l >= 7 (l = 6: ecc <= 3, rgplus6_proof.md).
+Whether Lemma A7 generalises (last layer N_{l-3} has degree <= l - 2) is open; its proof uses the slot count of
+7-paths specifically.
 
 ## Degree form
 Sum over N1 of degrees = |N1| + |N2|, so 2m <= 6(n - 1) iff
