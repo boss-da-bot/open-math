@@ -268,9 +268,45 @@ theorem radius2_C (htri : ∀ a b d, G.Adj a b → G.Adj b d → ¬ G.Adj a d)
   rw [this, Nat.add_mul]
   omega
 
+/-- Greedy bound: a C3/C4-free graph with minimum degree `≥ k ≥ 2` has an induced path on `k + 2` vertices.
+So G5 (an induced path on `≥ avgdeg + 2` vertices) holds whenever the minimum degree is `≥ avgdeg`. -/
+theorem min_degree_path [Nonempty α] (htri : ∀ a b d, G.Adj a b → G.Adj b d → ¬ G.Adj a d)
+    (hc4 : ∀ a b, a ≠ b → #(G.neighborFinset a ∩ G.neighborFinset b) ≤ 1)
+    (k : ℕ) (hk : 2 ≤ k) (hdeg : ∀ v, k ≤ G.degree v) :
+    ∃ P : List α, IndPath G P ∧ P.length = k + 2 := by
+  have step : ∀ t, t + 1 ≤ k → ∃ c p a rest, IndPath G (c :: p :: a :: rest) ∧ rest.length = t := by
+    intro t
+    induction t with
+    | zero =>
+      intro _
+      obtain ⟨v⟩ := ‹Nonempty α›
+      have hv : 0 < #(G.neighborFinset v) := by rw [card_neighborFinset_eq_degree]; have := hdeg v; omega
+      obtain ⟨y, hy⟩ := Finset.card_pos.mp hv
+      rw [mem_neighborFinset] at hy
+      have hy2 : 0 < #((G.neighborFinset y).erase v) := by
+        rw [card_erase_of_mem (by simpa using hy.symm), card_neighborFinset_eq_degree]
+        have := hdeg y; omega
+      obtain ⟨z, hz⟩ := Finset.card_pos.mp hy2
+      rw [mem_erase, mem_neighborFinset] at hz
+      refine ⟨z, y, v, [], ?_, rfl⟩
+      refine ⟨⟨trivial, ?_, hy.symm, by simp⟩, ?_, hz.2.symm, ?_⟩
+      · simpa using (G.ne_of_adj hy).symm
+      · simp only [List.mem_cons, List.not_mem_nil, or_false, not_or]
+        exact ⟨(G.ne_of_adj hz.2).symm, hz.1⟩
+      · simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq]
+        exact htri z y v hz.2.symm hy.symm
+    | succ t ih =>
+      intro ht
+      obtain ⟨c, p, a, rest, hP, hr⟩ := ih (by omega)
+      obtain ⟨z, hz⟩ := single_extension htri hc4 hP (by have := hdeg c; omega)
+      exact ⟨z, c, p, a :: rest, hz, by simp [hr]⟩
+  obtain ⟨c, p, a, rest, hP, hr⟩ := step (k - 1) (by omega)
+  exact ⟨_, hP, by simp [hr]; omega⟩
+
 #print axioms double_extension
 #print axioms single_extension
 #print axioms radius2_B
 #print axioms radius2_C
+#print axioms min_degree_path
 
 end OpenMath.DoubleExt
