@@ -202,3 +202,25 @@ are very rare for n <= 16: 8 in total), so the check is by careful reading only;
 lemma statements on what data exists, with no failures. l6local.c tests local forms (deg >= 5 at depth 3, or at
 depth 2 without the (2,2) shape, forces a low-degree vertex or adjacent degree-3 pair within distance 2) on all rooted
 graphs n <= 15: 116 + 753 premises, no failures, but every premise had such an escape, so this is weak evidence.
+
+## l = 7 in progress (paper, 2026-11-29 ~02:45 CET)
+Minimal counterexample: non-root degrees >= 4, ecc <= 4 (N1..N4). Position-7 vertices have degree <= 5.
+Degree form target: Phi7 = sum_{N2}(deg - 5) + sum_{N3}(deg - 6) + sum_{N4}(deg - 6) <= 4|N1|.
+Lemma A7 (proved). Every y in N4 has degree <= 5.
+If deg(y) >= 6, y is never at position 7, i.e. no induced 6-path from r ends at a neighbour of y (y cannot be
+adjacent to its first 4 vertices without a 4-cycle or a depth jump). Notation as for l = 6, one layer down.
+- s(y) >= 1, z in S(y): S(z) = {y} [r pi(e) e c z' z y]; for c in U(z): S(c) empty [r pi(e') e' b' c z y] and every
+  e in U(c) has S(e) empty [r pi(f) f e c z y]. Fix x in U(y), a in U(x), p = pi(a). For c in U(z) not a child of
+  a, r p a x y z c is induced, and c's other neighbours fit only the slots p (a child of p) and x (an up-neighbour
+  or child of x): deg(c) <= 3. So U(z) lies in D(a), |U(z)| <= 1, deg(z) <= 2. Contradiction, so S(y) is empty.
+- s(y) = 0, t = deg(y) >= 6, U(y) = {x_1..x_t}. For x in U(y): other children of x have U = {x}
+  [r pi(x') ... x' y' x y]; for e in U(x): its laterals f have S(f) = {e} and its other children c have U(c) = {e}
+  [r pi(g) g f e x y, r pi(q) q c e x y]; for b in S(x): S(b) = {x} and the up-neighbours of b have no laterals.
+  Using the path r p_j a_j x_j y x_i u (a_j any up-neighbour of x_j): D(x_i) = {y} (a child u would have degree
+  <= 2), S(x_i) is empty (a lateral u would need every a_j as an up-neighbour, against the rule for x_j), so
+  |U(x_i)| >= 3 for every i. For e in U(x_i), if for some j and a in U(x_j) e is neither a child of pi(a) nor
+  adjacent to a, the path puts e at position 7 and its neighbours fit only pi(e), one child of pi(a) and one
+  member of U(x_j), and the second forces s(e) = 1: deg(e) <= 3. So for every j and every a in U(x_j), e is a
+  child of pi(a) or adjacent to a; e is adjacent to at most one a in U(x_j) (4-cycle), so two a, a' in U(x_j)
+  share e's parent: 4-cycle. Contradiction.
+Still open for l = 7: the N3 and N2 lemmas and the discharging.
