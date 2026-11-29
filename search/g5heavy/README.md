@@ -147,4 +147,4 @@ S7 degree-free lemmas (to make S7 independent of "N3 degree 4"): spec_s7_u2.py (
   not genuine obstructions (leaves violate delta >= 4). Depth-0 local balls are too small for P10.
   Next: deeper slot trees (spec_s8_a4x, spec_s8_a4xs), model2.py parent chains.
 - Depth-1 slots on the x's (spec_s8_a4x, spec_s8_u4x): pathprop UNSAT for both (L1, u >= 4).
-  Independent check (check_loc2 + drat-trim) in progress; see chk_s8_*.log.
+  a4x: check_loc2 + Glucose4 DRUP + drat-trim s VERIFIED (blk/chk_s8_a4x.txt). u4x check in progress.
