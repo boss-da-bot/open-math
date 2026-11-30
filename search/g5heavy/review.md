@@ -168,3 +168,5 @@ P10, no induced 9-path from h; the validator itself rejects a planted 9-path fro
        review/validate_sat.py (girth >= 5, degrees, no 9-path from h). So L1 genuinely needs paths avoiding the
        rooted form: the rooted bound alone (an RG+(8)-type statement) does not exclude u = 4. Together with the
        global-only UNSAT above: the global P10 condition is the essential one. Same as at k = 7.
+     - ctl_u2_deg5 and ctl_u1_deg6 (boundary controls, u = 2 / deg 5 and u = 1 / deg 6, both allowed by the count):
+       UNRESOLVED at the 1 h cap (1.63M and 1.61M path clauses). No information either way; not needed.

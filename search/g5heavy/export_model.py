@@ -36,6 +36,9 @@ for v, d in spec['MINDEG'].items():
     if k > 0:
         make_slots(v, spec.get('SLOTDEPTH', {}).get(v, 0), k)
 N = len(names); idx = {v: i for i, v in enumerate(names)}
+if 'UBALL' in spec:   # every vertex (labelled and slot) has distance <= UBALL from h (e.g. 2 for a radius-2 ball)
+    spec.setdefault('UB', {})
+    for s in names: spec['UB'].setdefault(s, spec['UBALL'])
 pool = IDPool()
 def E(a, b):
     if a > b: a, b = b, a
