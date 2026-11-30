@@ -8,9 +8,9 @@ even if every SAT run below comes back UNSAT.
 ## Minimal counterexample (proved, same arguments as proof.md section 1 with k = 9)
 G girth >= 5, 2m > 8n, no induced P11, n minimal. Then connected; delta >= 5 (deg v <= 4: 2(m - deg v) > 8(n - 1));
 some h has deg h >= 9; L(h) <= 9 (single extension: >= 8 other neighbours, v2 blocks none, v3..v9 block <= 7).
-Deletable sets: an induced tree X with sum_X (5 - deg) + ... (e_inc(X) <= 4|X|) is deletable; in particular no two
-adjacent degree-5 vertices (e_inc = 9 = 4.5 * 2 > 8: NOT deletable, unlike k = 8). [At k = 9 the edge rule fails:
-two adjacent degree-5 vertices have e_inc = 9 > 8 = 4 * 2. Only sets with e_inc(X) <= 4|X| delete.]
+Deletable sets: X is deletable iff e_inc(X) <= 4|X| (then 2(m - e_inc) > 8(n - |X|)). Unlike k = 8 (two adjacent
+degree-4 vertices: e_inc = 7 <= 3.5 * 2), two adjacent degree-5 vertices are NOT deletable at k = 9 (e_inc = 9 > 8).
+So the minimum-degree layer is less constrained at odd k.
 
 ## Layer count (proved identity, proof.md section 2)
 Assume N4(h) empty (L0_9). B = {h} u N1 u N2. 2m = 2e(B) + sum_{N3} (deg + u).
