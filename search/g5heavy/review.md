@@ -157,3 +157,6 @@ P10, no induced 9-path from h; the validator itself rejects a planted 9-path fro
      - u4x with only rooted paths (LP = 99), u4x with only global paths (LH = 99), u = 2 / deg 5 and u = 1 / deg 6
        boundary controls: see the lines appended below when they finish.
      - validate_sat.py accepts the old genuine SAT witness of 6_p6 (depth-0 model) and rejects a planted 9-path.
+     - ctl_u4x_global (u4x with every rooted clause disabled, LH = 99, only induced P10s): UNSAT (535k path
+       clauses). L1 does not need the L(h) <= 8 bound: rooted 9-paths are recovered from global P10s by single
+       extension through a neighbour of h (R4), as expected. Not certified, not used.
