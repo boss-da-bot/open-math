@@ -163,3 +163,8 @@ P10, no induced 9-path from h; the validator itself rejects a planted 9-path fro
      - Still running at 07:43 CET (1 h caps): ctl_u4x_rooted (rooted clauses only), ctl_u2_deg5, ctl_u1_deg6. None
        of them affects the verdict: they probe slack, not soundness. Any SAT witness will be checked with
        review/validate_sat.py before it is recorded here.
+     - ctl_u4x_rooted (u4x with every global P10 clause disabled, LP = 99, only "no 9-path from h"): SAT after
+       343k path clauses; the witness (review/controls/ctl_u4x_rooted.pblk.sat, 90 vertices) is VALID under
+       review/validate_sat.py (girth >= 5, degrees, no 9-path from h). So L1 genuinely needs paths avoiding the
+       rooted form: the rooted bound alone (an RG+(8)-type statement) does not exclude u = 4. Together with the
+       global-only UNSAT above: the global P10 condition is the essential one. Same as at k = 7.
