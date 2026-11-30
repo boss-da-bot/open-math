@@ -22,7 +22,7 @@ Sk (G5 for average degree <= k, target induced P_{k+2}):
 | 8 | L2 | u = 3, deg >= 5 | depth-1 slots on the x's (u3x), drat-trim pending |
 | 8 | L3 | u = 2, deg >= 6 | depth-1 slots on p's and y's (u2y), drat-trim pending |
 | 8 | L4 | u = 1, deg >= 7 | 30-case split on the parents of the y_j, 30/30 UNSAT |
-| 8 | L0 | N4 nonempty | 60-case split on distances of z's and y's further neighbours (running) |
+| 8 | L0 | N4 nonempty | 60-case split on distances of z's and y's further neighbours; 53 direct UNSAT, the 7 cases with two or three of y's neighbours at distance 3 closed by labelling those neighbours' N2 parents and splitting on their N1 parents (43 subcases) |
 
 ## 3. What repeated (propagation features that mattered)
 - (P1) Two kinds of long paths are needed together: global induced P_{k+2} and rooted induced paths from h on
@@ -39,9 +39,26 @@ Sk (G5 for average degree <= k, target induced P_{k+2}):
 - (P4) Girth-5 distinctness does most of the bookkeeping: all labelled vertices of the configurations are forced
   distinct by "no C3, no C4", which is why fixed labelled skeletons + anonymous degree slots are sound.
 
+- (P5) The same split closed both hard lemmas. In L4 (fan of f_j with up-neighbours y_j) and in L0 (y with
+  neighbours v_i at distance 3) the decisive step was identical: label the route back to h (N2 parent, then N1
+  parent), observe that girth 5 forces these parents to be distinct up to one level, and split on which of them
+  share an N1 parent, and whether that parent is the configuration's own N1 vertex (p1 / p). Every subcase then
+  closed in seconds to minutes. Without the labelled routes, 4-hour runs did not finish.
+- (P6) Hard cases are the "pulled-back" ones: the most expensive configurations always had as many vertices as
+  possible as close to h as allowed (all v_i at distance 3, all y_j on p1). Configurations that point outward
+  (neighbours at distance 4 or 5) die immediately, because they create long induced paths away from h.
+
 ## 4. Candidate general statements (conjectural, unproved)
 - (C1) Local lemma family: in a minimal counterexample to Sk with heavy root h, every t in N3 has
   deg t + u t <= k, and N4 = {}. Verified for k = 7, and for k = 8 except L0 (pending) and pending certificates.
-- (C2) Discharging rule suggested by (P3): charge deg - (k + ...) ... [to be filled after S8 closes].
+- (C2) Route lemma (suggested by P5, P6): in a minimal counterexample with heavy root h, if a vertex t at distance
+  >= 2 has r neighbours whose shortest routes to h are pairwise internally disjoint, then t lies on an induced
+  path of about 2 * dist(t, h) + r vertices through h. Taking r and dist large enough relative to k gives the
+  local lemmas uniformly. This is the shape of a general argument but is unproved: the SAT runs only show it at
+  k = 7, 8, and the shared-parent cases (P3, 6_p6) are exactly where disjointness fails and a second heavy vertex
+  appears.
+- (C2') Discharging version: give each N3 vertex charge deg + u - k and move charge along its routes to N1; the
+  E2-RG+(k) slack (5|N1| + 6) is what must absorb it. The splits suggest each N1 vertex receives charge from at
+  most a bounded number of routes before it becomes heavy itself (then recurse at the new heavy vertex).
 - (C3) A uniform version of P2: "an N3 vertex with deg + u > k forces an induced P_{k+2} within distance
   ceil(k/2) - 1 of t". If true with a uniform proof, it would replace the SAT lemmas.
