@@ -1,3 +1,4 @@
 N 272 vars 155752 clauses 3834691
 external 5000 searches 49526 88.9s
 external 10000 searches 88870 208.5s
+external 15000 searches 145609 937.0s
