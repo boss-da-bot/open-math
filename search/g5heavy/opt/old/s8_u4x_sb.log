@@ -1,0 +1,31 @@
+N 90 vars 33232 clauses 255574
+external 5000 searches 62688 15.5s
+external 10000 searches 101542 22.7s
+external 15000 searches 151610 31.9s
+external 20000 searches 180763 34.5s
+external 25000 searches 206947 36.8s
+external 30000 searches 239649 40.1s
+external 35000 searches 285647 44.7s
+external 40000 searches 339115 51.1s
+external 45000 searches 377666 54.8s
+external 50000 searches 416814 58.6s
+external 55000 searches 471698 64.6s
+external 60000 searches 545066 71.7s
+external 65000 searches 599491 76.9s
+external 70000 searches 646399 82.6s
+external 75000 searches 719688 89.7s
+external 80000 searches 802855 100.1s
+external 85000 searches 883938 109.6s
+external 90000 searches 960980 116.9s
+external 95000 searches 1033556 124.8s
+external 100000 searches 1152858 136.6s
+external 105000 searches 1257720 146.6s
+external 110000 searches 1348842 155.0s
+external 115000 searches 1448923 164.4s
+external 120000 searches 1566257 177.4s
+external 125000 searches 1691268 188.7s
+external 130000 searches 1819679 201.3s
+external 135000 searches 1943712 212.6s
+external 140000 searches 2142909 232.9s
+UNSAT external 142943 searches 2242606
+WALL 260.3 s rc=0

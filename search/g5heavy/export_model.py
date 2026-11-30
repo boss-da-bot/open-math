@@ -42,10 +42,67 @@ if spec.get('PARENTS'):   # E2 balls: every vertex at distance 2 has a neighbour
     for v in list(names):
         if v == 'h' or v in spec.get('NOPARENT', ()) or spec.get('LAYERS', {}).get(v) == 1: continue
         p = f'{v}.p'; names.append(p); owner[p] = v; pslots[p] = v
+chainv = set()
+if spec.get('PCHAIN'):   # PCHAIN = {v: L}: v's real distance to h is at most L + 1 (its UB) and is witnessed by a parent chain
+    # v.p, v.p.p, ... (L depth-0 slots, each owned by the previous one). Sound: the greedy mapping assigns the real
+    # parent of each chain vertex to the next chain slot exactly when that parent is not already chosen.
+    for v, L in spec['PCHAIN'].items():
+        chainv.add(v); cur = v
+        for _ in range(L):
+            p = f'{cur}.p'; names.append(p); owner[p] = cur; pslots[p] = cur; chainv.add(p); cur = p
 N = len(names); idx = {v: i for i, v in enumerate(names)}
 if 'UBALL' in spec:   # every vertex (labelled and slot) has distance <= UBALL from h (e.g. 2 for a radius-2 ball)
     spec.setdefault('UB', {})
     for s in names: spec['UB'].setdefault(s, spec['UBALL'])
+# ---- optional symmetry breaking (SB = True): consecutive sibling slots o.i, o.(i+1) whose whole slot subtrees have
+# identical attributes are interchangeable; the prefix-swap pi is a symmetry of the complete formula (all girth and
+# path clauses, which are invariant under vertex permutations fixing h), once the activation-order clause between
+# them is dropped. Lex-leader on the edge variables (fixed global order) is then sound for the group they generate.
+sbpairs = []      # (tag, pi) with pi a dict index -> index
+sbskip = set()
+if spec.get('SB'):
+    nameset = set(names)
+    def extend(m):   # name map on roots -> map on all names by prefix renaming (slot subtrees move with their root)
+        out = {}
+        for v in names:
+            r = next((x for x in m if v == x or v.startswith(x + '.')), None)
+            out[v] = v if r is None else m[r] + v[len(r):]
+        return out
+    def invariant(p):   # pi is a symmetry of the whole formula: check every spec datum the encoding reads
+        if set(p.values()) != nameset or p.get('h', 'h') != 'h': return False
+        if set(p[v] for v in spec['LABELLED']) != set(spec['LABELLED']): return False
+        E1 = set(frozenset(e) for e in spec['EDGES']); N1 = set(frozenset(e) for e in spec.get('NONEDGES', []))
+        if set(frozenset(p[x] for x in e) for e in E1) != E1 or set(frozenset(p[x] for x in e) for e in N1) != N1: return False
+        O = {v: frozenset(L) for v, L in spec.get('ONLY', {}).items()}
+        if {p[v]: frozenset(p[x] for x in L) for v, L in O.items()} != O: return False
+        for D in (mindeg, spec.get('LB', {}), spec.get('UB', {}), spec.get('LAYERS', {})):
+            if any(D.get(p[v]) != D.get(v) for v in names): return False
+        if any((p[v] in pslots) != (v in pslots) for v in names): return False
+        if set(p[v] for v in chainv) != chainv: return False
+        if any((p[v] in spec.get('NOPARENT', ())) != (v in spec.get('NOPARENT', ())) for v in names): return False
+        if any(p[s] in owner and owner[p[s]] != p[owner[s]] for s in owner): return False
+        oc = set((t, f'{owner[t]}.{int(t.rsplit(".", 1)[1]) - 1}') for t in owner
+                 if t not in pslots and t not in sbskip and int(t.rsplit('.', 1)[1]) > 0)
+        if set((p[x], p[y]) for x, y in oc) != oc: return False   # remaining slot-order clauses invariant
+        return True
+    # sibling groups: all consecutive swaps must be symmetries (with every order clause of the group dropped,
+    # since a swap does not preserve the chain act(o.i+1) => act(o.i)); otherwise the group keeps its order clauses
+    cand = []
+    for o in sorted(set(owner.values())):
+        sib = sorted((t for t in owner if owner[t] == o and t not in pslots), key=lambda t: int(t.rsplit('.', 1)[1]))
+        ps = [(x, extend({x: y, y: x})) for x, y in zip(sib, sib[1:])]
+        if ps and all(not any(p[v] in spec['LABELLED'] for v in names if v not in spec['LABELLED']) for _, p in ps):
+            cand.append((sib, ps))
+    for sib, ps in cand: sbskip |= set(sib[1:])
+    while True:   # fixpoint: discard groups whose swaps are not invariant w.r.t. the current sbskip
+        bad = [(sib, ps) for sib, ps in cand if not all(invariant(p) for _, p in ps)]
+        if not bad: break
+        for sib, ps in bad: sbskip -= set(sib[1:]); cand.remove((sib, ps))
+    for sib, ps in cand: sbpairs.extend(ps)
+    for gi, g in enumerate(spec.get('SYMGEN', [])):
+        p = extend(g)
+        if invariant(p): sbpairs.append((f'gen{gi}', p))
+        else: print('SYMGEN', gi, 'rejected (not a symmetry of the encoding)')
 pool = IDPool()
 def E(a, b):
     if a > b: a, b = b, a
@@ -69,7 +126,7 @@ for s, o in owner.items():
     for b in range(N):
         if b != a: cl.append([ACT(a), -E(a, b)])
 for s, o in owner.items():   # order slots of one owner
-    if s in pslots: continue
+    if s in pslots or s in sbskip: continue
     i = int(s.rsplit('.', 1)[1])
     if i > 0:
         cl.append([-ACT(idx[s]), ACT(idx[f'{o}.{i-1}'])])
@@ -132,6 +189,49 @@ if spec.get('PARENTS'):
             y = pool.id(('par', a, b)); ys.append(y)
             cl.append([-y, E(a, b)]); cl.append([-y, -G(b, 2)])
         cl.append(A + [-G(a, 2), G(a, 3)] + ys)                    # claimed distance 2 => a neighbour at distance 1
+if chainv:   # claimed distance d(v) = d >= 2 => a neighbour with claimed distance <= d - 1; d(v) <= 1 => adjacent to h
+    assert 'LAYERS' in spec
+    hi_ = idx['h']
+    for v in sorted(chainv):
+        a = idx[v]
+        A = [] if v in spec['LABELLED'] else [-ACT(a)]
+        cl.append(A + [G(a, 2), E(a, hi_)])
+        for d in range(2, K):
+            ys = []
+            for b in range(N):
+                if b == a or b == hi_: continue
+                y = pool.id(('chp', a, b, d)); ys.append(y)
+                cl.append([-y, E(a, b)]); cl.append([-y, -G(b, d)])
+            cl.append(A + [-G(a, d), G(a, d + 1)] + ys)
+if sbpairs:
+    # canonical lex order (shared convention with check_loc2.py, which implements it separately): vertex key =
+    # (position of the labelled root in LABELLED, slot path with 'p' -> -1); edge {u, w} with key(u) < key(w) is
+    # ordered by (key(u), key(w))
+    def ckey(v):
+        r, *rest = v.split('.')
+        return (spec['LABELLED'].index(r), tuple(-1 if c == 'p' else int(c) for c in rest))
+    vs = sorted(range(N), key=lambda i: ckey(names[i]))
+    order = [(min(vs[i], vs[j]), max(vs[i], vs[j])) for i in range(N) for j in range(i + 1, N)]
+    nsb = 0
+    for sa, pn in sbpairs:
+        pi = {i: idx[pn[names[i]]] for i in range(N)}
+        A, B = [], []
+        for a, b in order:
+            pa, pb = pi[a], pi[b]
+            if (min(pa, pb), max(pa, pb)) != (a, b):
+                A.append(E(a, b)); B.append(E(pa, pb))
+        # lex constraint  A >=_lex B  (rows of the earlier slot dominate): e_0 true; e_t => (A_t >= B_t);
+        # e_t and A_t = B_t => e_{t+1}
+        e = None
+        for t in range(len(A)):
+            pre = [] if e is None else [-e]
+            cl.append(pre + [A[t], -B[t]])
+            if t + 1 < len(A):
+                e2 = pool.id(('lex', sa, t))
+                cl.append(pre + [A[t], B[t], e2]); cl.append(pre + [-A[t], -B[t], e2])
+                e = e2
+        nsb += 1
+    print('symmetry breaking: pairs', nsb)
 # export the base model for pathprop (C++): eager triangles; edge-variable map; names
 import itertools
 for a, b, c in itertools.combinations(range(N), 3):

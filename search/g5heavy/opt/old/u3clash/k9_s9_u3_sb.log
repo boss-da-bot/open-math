@@ -1,0 +1,3 @@
+N 143 vars 90450 clauses 848811
+external 5000 searches 68347 84.1s
+external 10000 searches 119777 100.3s

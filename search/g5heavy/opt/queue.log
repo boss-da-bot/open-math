@@ -1,0 +1,19 @@
+12:56 start k9_s9_u4_sb cap 21600s
+13:04 start k9_s9_u3_sb cap 21600s
+13:04 restart: k9 specs now carry labelled SYMGEN; earlier k9_s9_u4_sb run (no SYMGEN, 8 min) discarded -> opt/old
+13:04 start k9_s9_u4_sb cap 21600s
+13:05 start k9_s9_u3_sb cap 21600s
+13:05 done k9_s9_u3_sb: SAT external 29 searches 100
+13:06 start k9_s9_u2_sb cap 21600s
+13:06 start s8_u1y_sb cap 14400s
+13:06 start e2_d9gP_sb cap 14400s
+13:07 done k9_s9_u2_sb: no result (cap)
+13:08 start e2_s10gP_sb cap 14400s
+13:08 done e2_s10gP_sb: SAT external 9 searches 61
+13:08 start s8_n4b_sb cap 14400s
+13:08 start e2_r2gP_sb cap 14400s
+13:09 start k9_s9_u2_sb cap 21600s
+13:09 start k9_s9_u3_sb cap 21600s
+13:09 done k9_s9_u3_sb: SAT external 50 searches 137
+13:10 start e2_s10gPd1_sb cap 14400s
+13:15 start k9_s9_u3d_sb cap 21600s

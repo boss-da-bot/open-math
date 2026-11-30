@@ -1,0 +1,94 @@
+h pw q1 q2 q3 q4 q5 q6 q7 q8 q9 q10 u1.0.p u1.1.p u1.2.p u2.0.p u2.1.p u2.2.p u3.0.p u3.1.p u3.2.p u4.0.p u4.1.p u4.2.p u5.0.p u5.1.p u5.2.p u6.0.p u6.1.p u6.2.p u7.0.p u7.1.p u7.2.p u8.0.p u8.1.p u8.2.p u9.0.p u9.1.p u9.2.p u10.0.p u10.1.p u10.2.p
+pw h w
+w pw u1 u2 u3 u4 u5 u6 u7 u8 u9 u10
+u1 w q1 u1.0 u1.1 u1.2
+u2 w q2 u2.0 u2.1 u2.2
+u3 w q3 u3.0 u3.1 u3.2
+u4 w q4 u4.0 u4.1 u4.2
+u5 w q5 u5.0 u5.1 u5.2
+u6 w q6 u6.0 u6.1 u6.2
+u7 w q7 u7.0 u7.1 u7.2
+u8 w q8 u8.0 u8.1 u8.2
+u9 w q9 u9.0 u9.1 u9.2
+u10 w q10 u10.0 u10.1 u10.2
+q1 h u1
+q2 h u2
+q3 h u3
+q4 h u4
+q5 h u5
+q6 h u6
+q7 h u7
+q8 h u8
+q9 h u9
+q10 h u10
+u1.0 u1 u1.0.p
+u1.1 u1 u1.1.p
+u1.2 u1 u1.2.p
+u2.0 u2 u2.0.p
+u2.1 u2 u2.1.p
+u2.2 u2 u2.2.p
+u3.0 u3 u3.0.p
+u3.1 u3 u3.1.p
+u3.2 u3 u3.2.p
+u4.0 u4 u4.0.p
+u4.1 u4 u4.1.p
+u4.2 u4 u4.2.p
+u5.0 u5 u5.0.p
+u5.1 u5 u5.1.p
+u5.2 u5 u5.2.p
+u6.0 u6 u6.0.p
+u6.1 u6 u6.1.p
+u6.2 u6 u6.2.p
+u7.0 u7 u7.0.p
+u7.1 u7 u7.1.p
+u7.2 u7 u7.2.p
+u8.0 u8 u8.0.p
+u8.1 u8 u8.1.p
+u8.2 u8 u8.2.p
+u9.0 u9 u9.0.p
+u9.1 u9 u9.1.p
+u9.2 u9 u9.2.p
+u10.0 u10 u10.0.p
+u10.1 u10 u10.1.p
+u10.2 u10 u10.2.p
+w.p
+u1.p
+u2.p
+u3.p
+u4.p
+u5.p
+u6.p
+u7.p
+u8.p
+u9.p
+u10.p
+u1.0.p h u1.0
+u1.1.p h u1.1
+u1.2.p h u1.2
+u2.0.p h u2.0
+u2.1.p h u2.1
+u2.2.p h u2.2
+u3.0.p h u3.0
+u3.1.p h u3.1
+u3.2.p h u3.2
+u4.0.p h u4.0
+u4.1.p h u4.1
+u4.2.p h u4.2
+u5.0.p h u5.0
+u5.1.p h u5.1
+u5.2.p h u5.2
+u6.0.p h u6.0
+u6.1.p h u6.1
+u6.2.p h u6.2
+u7.0.p h u7.0
+u7.1.p h u7.1
+u7.2.p h u7.2
+u8.0.p h u8.0
+u8.1.p h u8.1
+u8.2.p h u8.2
+u9.0.p h u9.0
+u9.1.p h u9.1
+u9.2.p h u9.2
+u10.0.p h u10.0
+u10.1.p h u10.1
+u10.2.p h u10.2

@@ -16,7 +16,7 @@ general/ck_search.c builds random girth-5 graphs with min degree 4-6 and 1-3 hub
 some k satisfies L - 1 <= k <= min(2 delta, Delta) (L = longest induced path). In ~340 graphs, none did: random
 graphs always had induced paths of at least min(2 delta, Delta) + 2 vertices. Members of C_k are rare (possibly
 none exist for some k), so G1-G3 cannot be sanity-checked on real graphs this way; only the SAT relaxations test
-them (k = 7, 8 certified; k = 9 runs in progress, checked at 12:10).
+them (k = 7, 8 certified; k = 9: see section 3 and opt/NOTES.md).
 
 ## 3. Where a hand proof fails (exact step)
 - Step 0 already fails: there is no human-readable proof of G1, G2 or G3 even at k = 8. The k = 8 proofs are SAT
@@ -29,8 +29,13 @@ them (k = 7, 8 certified; k = 9 runs in progress, checked at 12:10).
   (the "main risk" of proof.md section 5).
 - G1 rests on two data points (ecc <= 2 at k = 7, <= 3 at k = 8). Nothing forces ecc <= k - 5 rather than, e.g.,
   a bound that stops growing.
-- G2 is supported at k = 8 by L1, L2 (certified) and the u = 3, degree-4 control (UNSAT, not certified); at k = 9
-  by nothing yet (the u3d5 control is running).
+- G2 is supported at k = 8 by L1, L2 (certified) and the u = 3, degree-4 control (UNSAT, not certified). At k = 9
+  it is supported by nothing. Update 13:20 CET (opt/NOTES.md): with symmetry breaking and parent chains, the k = 9
+  local relaxation for u = 3 (L2_9) is SAT. The witness is valid (girth >= 5, no induced P11, no rooted 10-path,
+  correct layers), but its slot leaves have degree 1. So at the S8 slot depth the local method cannot prove G2 for
+  k = 9. This is not a counterexample to G2 (a real MC has min degree >= 5 everywhere). It does show that the k = 9
+  proof needs deeper neighbourhoods. A depth+1 run (N = 437) is going, cap 19:15 CET. The earlier 4 h "blowup" runs
+  were on a satisfiable relaxation.
 
 ## 4. Proved in this round (all k)
 Lemma E (end rule), Theorem R (E2*(k) reduces to balls with a rooted k-path, given E2-RG+(k - 1)), Lemma K

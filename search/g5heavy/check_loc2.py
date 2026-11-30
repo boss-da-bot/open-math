@@ -27,6 +27,11 @@ if sp.get('PARENTS'):   # E2 balls: extra parent slot v.p for every vertex that 
     for v in list(V):
         if v == 'h' or v in sp.get('NOPARENT', ()) or sp.get('LAYERS', {}).get(v) == 1: continue
         V.append(v + '.p'); par[v + '.p'] = v
+CHV = set()
+for v, L in sp.get('PCHAIN', {}).items():   # parent chain v.p, v.p.p, ... witnessing d(v) <= L + 1
+    CHV.add(v); u = v
+    for _ in range(L):
+        V.append(u + '.p'); par[u + '.p'] = u; CHV.add(u + '.p'); u = u + '.p'
 if 'UBALL' in sp:
     sp.setdefault('UB', {})
     for v in V: sp['UB'].setdefault(v, sp['UBALL'])
@@ -34,6 +39,7 @@ pool = IDPool()
 def e(u, v): return pool.id(('E',) + tuple(sorted((u, v))))
 def act(v): return pool.id(('A', v))
 F = [[act(v)] for v in sp['LABELLED']]
+CARD = set()   # indices of cardinality clauses (auxiliary variables)
 F += [[e(u, v)] for u, v in sp['EDGES']] + [[-e(u, v)] for u, v in sp.get('NONEDGES', [])]
 for v, al in sp.get('ONLY', {}).items():
     F += [[-e(v, w)] for w in V if w != v and w not in al]
@@ -41,14 +47,15 @@ for s, o in par.items():
     F.append([-act(s), act(o)]); F.append([-act(s), e(s, o)])
     F += [[act(s), -e(s, w)] for w in V if w != s]
     i = int(s.rsplit('.', 1)[1]) if not s.endswith('.p') else 0
-    if i > 0: F.append([-act(s), act(o + '.' + str(i - 1))])
+    if i > 0 and not sp.get('SB'): F.append([-act(s), act(o + '.' + str(i - 1))])
 for v, d in md.items():
     lits = [e(v, w) for w in V if w != v]
     if v not in sp['LABELLED']:
         g = [pool.id(('G', v, j)) for j in range(d)]
         for x in g: F += [[x, act(v)], [-x, -act(v)]]
         lits = lits + g
-    F += CardEnc.atleast(lits=lits, bound=d, vpool=pool, encoding=EncType.totalizer).clauses
+    cc = CardEnc.atleast(lits=lits, bound=d, vpool=pool, encoding=EncType.totalizer).clauses
+    CARD.update(range(len(F), len(F) + len(cc))); F += cc
 if 'LAYERS' in sp:
     lo, hi = {}, {}
     for v in sp['LABELLED']:
@@ -86,6 +93,71 @@ if sp.get('PARENTS'):   # claimed distance 1 => edge to h; claimed distance 2 =>
             if w in (v, 'h'): continue
             y = pool.id(('PAR', v, w)); ys.append(y); F += [[-y, e(v, w)], [-y, -dg(w, 2)]]
         F.append(G0 + [-dg(v, 2), dg(v, 3)] + ys)
+if CHV:   # parent chains: d(v) <= 1 => edge to h; d(v) = d in [2, K) => a neighbour w with d(w) <= d - 1
+    for v in CHV:
+        G0 = [] if v in sp['LABELLED'] else [-act(v)]
+        F.append(G0 + [dg(v, 2), e(v, 'h')])
+        for d in range(2, K):
+            ys = []
+            for w in V:
+                if w in (v, 'h'): continue
+                y = pool.id(('CHP', v, w, d)); ys.append(y); F += [[-y, e(v, w)], [-y, -dg(w, d)]]
+            F.append(G0 + [-dg(v, d), dg(v, d + 1)] + ys)
+# ---- symmetry breaking (SB = True), checked here by brute force: every generator pi (a vertex permutation fixing h)
+# must map the non-cardinality part of F onto itself literally (variables are keyed by vertex names) and preserve the
+# degree bounds md; the lazy girth/path clause families are invariant under any permutation fixing h. Then the
+# lex-leader constraints  x >=_lex pi(x)  on the edge variables (one fixed order for all generators) keep at least one
+# model in every orbit, so UNSAT of F + SB + (valid) path clauses still refutes every real configuration.
+if sp.get('SB'):
+    def ren(m):   # prefix renaming: a slot subtree moves with its root
+        def f(v):
+            for a, b in m.items():
+                if v == a or v.startswith(a + '.'): return b + v[len(a):]
+            return v
+        return {v: f(v) for v in V}
+    gens = []
+    kids = {}
+    for s_ in par:
+        if not s_.endswith('.p'): kids.setdefault(par[s_], []).append(s_)
+    for o, ks in kids.items():
+        ks.sort(key=lambda t: int(t.rsplit('.', 1)[1]))
+        gens += [ren({a: b, b: a}) for a, b in zip(ks, ks[1:])]
+    gens += [ren(g) for g in sp.get('SYMGEN', [])]
+    def key(l):
+        o = pool.obj(abs(l)); return o if l > 0 else ('-',) + o
+    base = set(frozenset(key(l) for l in c) for i, c in enumerate(F) if i not in CARD)
+    def mapkey(k, p):
+        neg = k[0] == '-'; k = k[1:] if neg else k
+        t = k[0]
+        if t == 'E': k = ('E',) + tuple(sorted((p[k[1]], p[k[2]])))
+        elif t in ('A',): k = (t, p[k[1]])
+        elif t in ('G', 'D'): k = (t, p[k[1]], k[2])
+        elif t == 'PAR': k = (t, p[k[1]], p[k[2]])
+        elif t == 'CHP': k = (t, p[k[1]], p[k[2]], k[3])
+        else: raise ValueError(k)
+        return ('-',) + k if neg else k
+    good = []
+    for p in gens:
+        ok = sorted(p.values()) == sorted(V) and p['h'] == 'h' and all(md.get(p[v]) == md.get(v) for v in V)
+        ok = ok and set(frozenset(mapkey(k, p) for k in c) for c in base) == base
+        if ok: good.append(p)
+    print('SB generators', len(gens), 'verified', len(good), flush=True)
+    assert len(good) == len(gens), 'a declared symmetry is not a symmetry of the checker CNF'
+    def vkey(v):   # canonical vertex order, same convention as export_model.py (labelled-root position, slot path, p = -1)
+        parts = v.split('.')
+        return [sp['LABELLED'].index(parts[0])] + [(-1 if x == 'p' else int(x)) for x in parts[1:]]
+    Vs = sorted(V, key=lambda v: (vkey(v)[0], vkey(v)[1:]))
+    pairs = [(Vs[i], Vs[j]) for i in range(len(Vs)) for j in range(i + 1, len(Vs))]
+    for gi, p in enumerate(good):
+        X = [(u, w) for u, w in pairs if {p[u], p[w]} != {u, w}]
+        prev = None
+        for t, (u, w) in enumerate(X):
+            a, b = e(u, w), e(p[u], p[w])
+            hyp = [] if prev is None else [-prev]
+            F.append(hyp + [a, -b])                    # equal so far => a >= b
+            if t < len(X) - 1:
+                q = pool.id(('LEX', gi, t))
+                F.append(hyp + [-a, -b, q]); F.append(hyp + [a, b, q]); prev = q
 # ---- locsat2 certificates: eager triangles, C4 lines, short path clauses ----
 import itertools
 Vset = set(V)
