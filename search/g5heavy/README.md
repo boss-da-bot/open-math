@@ -142,10 +142,10 @@ S7 degree-free lemmas (to make S7 independent of "N3 degree 4"): spec_s7_u2.py (
 
 | lemma | statement | instance | solver | proof check |
 |---|---|---|---|---|
-| L0 | N4 empty | split: 60 cases (gen_n4t), 7 refined (gen_n4u); 96 leaves | 96/96 UNSAT | 41/96 drat-trim VERIFIED |
-| L1 | no N3 vertex with u >= 4 | spec_s8_u4x (a4x: degree-4 subcase) | UNSAT | VERIFIED |
-| L2 | no N3 vertex, u = 3, deg >= 5 | spec_s8_u3x (b5x: degree-5 subcase, subsumed) | UNSAT (CaDiCaL on rebuilt CNF) | drat-trim pending |
-| L3 | no N3 vertex, u = 2, deg >= 6 | spec_s8_u2y | UNSAT (CaDiCaL on rebuilt CNF) | drat-trim pending |
+| L0 | N4 empty | split: 60 cases (gen_n4t), 7 refined (gen_n4u); 96 leaves | 96/96 UNSAT | 95/96 drat-trim VERIFIED |
+| L1 | no N3 vertex with u >= 4 | spec_s8_u4x (a4x: degree-4 subcase) | UNSAT | drat-trim VERIFIED |
+| L2 | no N3 vertex, u = 3, deg >= 5 | spec_s8_u3x (b5x: degree-5 subcase, subsumed) | UNSAT (CaDiCaL on rebuilt CNF) | proof check running |
+| L3 | no N3 vertex, u = 2, deg >= 6 | spec_s8_u2y | UNSAT (CaDiCaL on rebuilt CNF) | proof check running |
 | L4 | no N3 vertex, u = 1, deg >= 7 | split: 30 cases (gen_u1split; 6_p6 via deeper 6_p6_d) | 30/30 UNSAT | 30/30 drat-trim VERIFIED |
 
 S8 (G5 for avgdeg <= 8), given s8_reduction.md: not yet fully certified (solver-only rows above are not proofs yet).
@@ -194,3 +194,7 @@ S8 (G5 for avgdeg <= 8), given s8_reduction.md: not yet fully certified (solver-
 - 02:05 CET: L4 6_p6_d drat-trim s VERIFIED (8832 s): L4 CLOSED, all 30 split cases drat-trim VERIFIED.
   L0 leaf certification switched to cert_leaf.sh (check2 NOSOLVE rebuild, standalone CaDiCaL DRAT, drat-trim; lock dir
   per case, 3 workers, 3 GB memory gate); leaf list split/L0_leaves.txt (96). Status table above via status.py.
+- 02:25 CET: L0 leaves 95/96 drat-trim VERIFIED (cert_leaf.sh, CaDiCaL path; n4t_22_334 drat-trim on its Glucose DRUP
+  still running). L3 u2y: second certificate path started (cert_lrat.sh: same independently rebuilt CNF, CaDiCaL
+  --lrat, lrat-check from the drat-trim repo; tested on a leaf: VERIFIED, and a truncated proof gives NOT VERIFIED).
+  u3x drat-trim (L2) still running. patterns.md refined (deg + u <= k - 1 fix, cost growth, route to general proof).

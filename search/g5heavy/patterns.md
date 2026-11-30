@@ -1,4 +1,4 @@
-# Patterns from S7 and S8 (draft, 2026-11-29; to be finalised when S8 closes)
+# Patterns from S7 and S8 (2026-11-30; numbers final once the status table in README.md is all VERIFIED)
 
 Status labels: SAT-verified = pathprop UNSAT, CNF rebuilt by an independent checker, DRUP/DRAT proof checked by
 drat-trim. Everything about "why" below is our reading of which features the models needed, not a proof.
@@ -9,20 +9,23 @@ Sk (G5 for average degree <= k, target induced P_{k+2}):
 2. Heavy root h with deg h >= k (exists since avg > k - 1), and the single-extension bound L(h) <= k
    (no induced path on k + 1 vertices starting at h): one extra neighbour of h always extends a long h-path.
 3. Layers N_i from h. B = {h} + N1 + N2 is a rooted ecc-2 graph, bounded by E2-RG+(k) (paper, refereed for 7, 8).
-4. The excess must come from N3: 2m = 2e(B) + sum_{N3}(deg t + u t). So it suffices that every t in N3 has
-   deg t + u t <= k (u = number of N2 neighbours), plus N4 empty.
+4. The excess must come from N3: 2m = 2e(B) + sum_{N3}(deg t + u t), and E2-RG+(k) gives 2e(B) <= (k - 1)(|B| - 1) - c|N1| (c = 5 for k = 8). So it
+   suffices that every t in N3 has deg t + u t <= k - 1 (u = number of N2 neighbours), plus N4 empty.
+   Equivalently the forbidden configurations are exactly "t in N3 with deg t + u t >= k" (with deg t >= 4).
 5. Each forbidden local pattern is a finite configuration around h, killed by SAT.
 
 ## 2. The reducible configurations (what got killed)
 | degree | lemma | configuration (t in N3) | how it closed |
 |---|---|---|---|
 | 7 | main | u >= 3 | 1 model, UNSAT (refereed) |
-| 7 | N4, u = 2, u = 1 | deg + u >= 8 | 1 model each, UNSAT |
+| 7 | N4; u = 2, deg >= 5; u = 1, deg >= 6 | deg + u >= 7 | 1 model each, UNSAT, drat-trim VERIFIED |
 | 8 | L1 | u >= 4 | depth-1 slots on the x's (u4x), VERIFIED |
-| 8 | L2 | u = 3, deg >= 5 | depth-1 slots on the x's (u3x), drat-trim pending |
-| 8 | L3 | u = 2, deg >= 6 | depth-1 slots on p's and y's (u2y), drat-trim pending |
-| 8 | L4 | u = 1, deg >= 7 | 30-case split on the parents of the y_j, 30/30 UNSAT |
-| 8 | L0 | N4 nonempty | 60-case split on distances of z's and y's further neighbours; 53 direct UNSAT, the 7 cases with two or three of y's neighbours at distance 3 closed by labelling those neighbours' N2 parents and splitting on their N1 parents (43 subcases) |
+| 8 | L2 | u = 3, deg >= 5 | depth-1 slots on the x's (u3x), 14.6M-clause CNF |
+| 8 | L3 | u = 2, deg >= 6 | depth-1 slots on p's and y's (u2y), 12.7M-clause CNF |
+| 8 | L4 | u = 1, deg >= 7 | 30-case split on the parents of the y_j; 30/30 UNSAT and drat-trim VERIFIED; the hard case 6_p6 (all y_j on p1) needed depth-1 slots, 23 min solve, 2.5 h drat-trim |
+| 8 | L0 | N4 nonempty | 60-case split on distances of z's and y's further neighbours; 53 direct UNSAT, the 7 cases with two or three of y's neighbours at distance 3 closed by labelling those neighbours' N2 parents and splitting on their N1 parents (43 subcases); 96 leaves, largest 3.7M clauses / 11 min solve; median leaf under 1 min |
+
+Proof-check status per lemma is the table at the top of README.md (status.py); that table, not this file, is authoritative.
 
 ## 3. What repeated (propagation features that mattered)
 - (P1) Two kinds of long paths are needed together: global induced P_{k+2} and rooted induced paths from h on
@@ -50,7 +53,7 @@ Sk (G5 for average degree <= k, target induced P_{k+2}):
 
 ## 4. Candidate general statements (conjectural, unproved)
 - (C1) Local lemma family: in a minimal counterexample to Sk with heavy root h, every t in N3 has
-  deg t + u t <= k, and N4 = {}. Verified for k = 7, and for k = 8 except L0 (pending) and pending certificates.
+  deg t + u t <= k - 1, and N4 = {}. SAT-verified for k = 7; for k = 8 see the README status table.
 - (C2) Route lemma (suggested by P5, P6): in a minimal counterexample with heavy root h, if a vertex t at distance
   >= 2 has r neighbours whose shortest routes to h are pairwise internally disjoint, then t lies on an induced
   path of about 2 * dist(t, h) + r vertices through h. Taking r and dist large enough relative to k gives the
@@ -62,3 +65,24 @@ Sk (G5 for average degree <= k, target induced P_{k+2}):
   most a bounded number of routes before it becomes heavy itself (then recurse at the new heavy vertex).
 - (C3) A uniform version of P2: "an N3 vertex with deg + u > k forces an induced P_{k+2} within distance
   ceil(k/2) - 1 of t". If true with a uniform proof, it would replace the SAT lemmas.
+
+## 5. Cost growth, and what it says about k = 9, 10
+- S7: four single models, each solved in seconds to minutes. S8: two single models of 13 to 15M clauses (hours of
+  CaDiCaL, multi-GB proofs) plus 126 split leaves. The number of labelled vertices needed grew by about one layer
+  (P2) and the case splits appeared exactly where shared parents occur (P3, P5).
+- Extrapolating: k = 9 adds the configurations deg + u >= 9 with delta still 4 or 5 (delta >= ceil((k+1)/2) = 5 for
+  k = 9, which removes all degree-4 cases and may make S9 easier in places, not only harder). A degree-by-degree
+  route therefore probably reaches 9 and maybe 10, but every k needs its own E2-RG+(k) bound and its own local
+  lemmas, so it can never give all n.
+
+## 6. The most promising route to a general proof
+1. The local lemmas never used the E2 slack 5|N1| + 6 (s8_reduction.md). A discharging rule that sends the charge
+   deg t + u t - (k - 1) of each N3 vertex along its route to N1 (C2') only needs the weaker statement
+   sum_{N3}(deg + u - k + 1) <= 5|N1| + 6, which is uniform in k in shape.
+2. What must be proved uniformly is the route lemma C2: disjoint routes to h from the neighbourhood of a far vertex
+   give an induced path of length about 2 dist + r through h, and the only obstruction is a shared N1 parent, which
+   makes that parent heavy (degree >= k) so that one can re-root there. All hard SAT cases at k = 8 were exactly
+   these shared-parent configurations (6_p6, the 333 cases of L0).
+3. Concrete next experiment: state C2 as a finite lemma for small (dist, r) and SAT-check it independently of k;
+   if it holds with the same constants at k = 7, 8, 9, that is evidence for a uniform proof, and it isolates the
+   re-rooting step as the one piece that needs a human argument (an induction on the number of heavy vertices).
