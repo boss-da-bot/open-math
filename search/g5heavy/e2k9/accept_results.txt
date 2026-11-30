@@ -1,0 +1,17 @@
+r2gP seed 1: ball 121 vertices; mapped 62 ; RESULT SAT (accepted) | mutate: none
+r2gP seed 2: ball 121 vertices; mapped 65 ; RESULT SAT (accepted) | mutate: none
+r2gP seed 3: ball 121 vertices; mapped 67 ; RESULT SAT (accepted) | mutate: none
+r2gP seed 1 edge_hw: ball 121 vertices; mapped 65 ; RESULT UNSAT (OVER-CONSTRAINED) | mutate: edge_hw
+d9gP seed 1: ball 121 vertices; mapped 54 ; RESULT SAT (accepted) | mutate: none
+d9gP seed 2: ball 121 vertices; mapped 55 ; RESULT SAT (accepted) | mutate: none
+d9gP seed 3: ball 121 vertices; mapped 54 ; RESULT SAT (accepted) | mutate: none
+d9gP seed 1 edge_hw: ball 121 vertices; mapped 53 ; RESULT UNSAT (OVER-CONSTRAINED) | mutate: edge_hw
+s10gP seed 1: ball 121 vertices; mapped 54 ; RESULT SAT (accepted) | mutate: none
+s10gP seed 2: ball 121 vertices; mapped 54 ; RESULT SAT (accepted) | mutate: none
+s10gP seed 3: ball 121 vertices; mapped 54 ; RESULT SAT (accepted) | mutate: none
+s10gP seed 1 edge_hw: ball 121 vertices; mapped 54 ; RESULT UNSAT (OVER-CONSTRAINED) | mutate: edge_hw
+d7gP seed 1: ball 151 vertices; mapped 106 ; RESULT SAT (accepted) | mutate: none
+d7gP seed 2: ball 151 vertices; mapped 97 ; RESULT SAT (accepted) | mutate: none
+d7gP seed 3: ball 151 vertices; mapped 94 ; RESULT SAT (accepted) | mutate: none
+d7gP seed 1 edge_hw: ball 151 vertices; mapped 106 ; RESULT UNSAT (OVER-CONSTRAINED) | mutate: edge_hw
+DONE

@@ -1,3 +1,9 @@
 N 156 vars 50762 clauses 790098
 external 5000 searches 61683 77.5s
 external 10000 searches 147282 205.6s
+external 15000 searches 271922 584.3s
+external 20000 searches 349803 655.3s
+external 25000 searches 446467 767.0s
+external 30000 searches 506682 811.8s
+external 35000 searches 580442 882.7s
+external 40000 searches 648599 951.3s
