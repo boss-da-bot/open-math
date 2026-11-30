@@ -1,4 +1,4 @@
-# Patterns from S7 and S8 (2026-11-30; numbers final once the status table in README.md is all VERIFIED)
+# Patterns from S7 and S8 (2026-11-30, final for k = 8: all local lemmas proof-checked)
 
 Status labels: SAT-verified = pathprop UNSAT, CNF rebuilt by an independent checker, DRUP/DRAT proof checked by
 drat-trim. Everything about "why" below is our reading of which features the models needed, not a proof.
@@ -21,7 +21,7 @@ Sk (G5 for average degree <= k, target induced P_{k+2}):
 | 7 | N4; u = 2, deg >= 5; u = 1, deg >= 6 | deg + u >= 7 | 1 model each, UNSAT, drat-trim VERIFIED |
 | 8 | L1 | u >= 4 | depth-1 slots on the x's (u4x), drat-trim VERIFIED |
 | 8 | L2 | u = 3, deg >= 5 | depth-1 slots on the x's (u3x), 14.6M-clause CNF; drat-trim VERIFIED (4.7 h) |
-| 8 | L3 | u = 2, deg >= 6 | depth-1 slots on p's and y's (u2y), 12.7M-clause CNF |
+| 8 | L3 | u = 2, deg >= 6 | depth-1 slots on p's and y's (u2y), 12.7M-clause CNF; CaDiCaL LRAT (7.6 GB) lrat-check VERIFIED in 111 s |
 | 8 | L4 | u = 1, deg >= 7 | 30-case split on the parents of the y_j; 30/30 UNSAT and drat-trim VERIFIED; the hard case 6_p6 (all y_j on p1) needed depth-1 slots, 23 min solve, 2.5 h drat-trim |
 | 8 | L0 | N4 nonempty | 60-case split on distances of z's and y's further neighbours; 53 direct UNSAT, the 7 cases with two or three of y's neighbours at distance 3 closed by labelling those neighbours' N2 parents and splitting on their N1 parents (43 subcases); 96 leaves, all drat-trim VERIFIED; largest 3.7M clauses / 11 min solve / 48 min drat-trim; most leaves under 1 min |
 
@@ -53,7 +53,7 @@ Proof-check status per lemma is the table at the top of README.md (status.py); t
 
 ## 4. Candidate general statements (conjectural, unproved)
 - (C1) Local lemma family: in a minimal counterexample to Sk with heavy root h, every t in N3 has
-  deg t + u t <= k - 1, and N4 = {}. SAT-verified for k = 7; for k = 8 see the README status table.
+  deg t + u t <= k - 1, and N4 = {}. SAT-verified for k = 7 and k = 8 (all certificates checked; the reductions are PAPER).
 - (C2) Route lemma (suggested by P5, P6): in a minimal counterexample with heavy root h, if a vertex t at distance
   >= 2 has r neighbours whose shortest routes to h are pairwise internally disjoint, then t lies on an induced
   path of about 2 * dist(t, h) + r vertices through h. Taking r and dist large enough relative to k gives the
@@ -86,3 +86,9 @@ Proof-check status per lemma is the table at the top of README.md (status.py); t
 3. Concrete next experiment: state C2 as a finite lemma for small (dist, r) and SAT-check it independently of k;
    if it holds with the same constants at k = 7, 8, 9, that is evidence for a uniform proof, and it isolates the
    re-rooting step as the one piece that needs a human argument (an induction on the number of heavy vertices).
+
+## 7. Practical lessons for the next k
+- Certify with LRAT, not DRAT: the L3 LRAT proof (7.6 GB) checked in 2 minutes with lrat-check, while drat-trim on
+  comparable DRAT proofs took 2.5 to 4.7 hours and needed up to 7 GB of memory.
+- Split early on route structure (P5) instead of waiting for monolithic runs: every split leaf at k = 8 solved in
+  under 11 minutes, while the unsplit L0 and L4 models timed out at 4 hours.

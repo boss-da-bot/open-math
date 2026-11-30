@@ -2,7 +2,9 @@
 
 S8: every graph of girth >= 5 with 2m > 7n has an induced path on 10 vertices. With S7 this would give G5 for
 average degree <= 8. STATUS: the reduction below is PAPER (same pattern as s7_proof.md, which was refereed
-CORRECT in REVIEW_S7.md); the local lemmas L0-L4 are OPEN (SAT runs unresolved, see README.md).
+CORRECT in REVIEW_S7.md); the local lemmas L0-L4 are SAT-VERIFIED as of 2026-11-30 03:26 CET (every certificate
+checked by drat-trim or lrat-check; table and reproduction commands in README.md). So S8 holds provided this
+reduction and the local encodings (spec files, check_loc2.py / check2.py) are correct; neither is refereed yet.
 
 ## Minimal counterexample
 G girth >= 5, 2m > 7n, no induced P10, n minimal. Then
@@ -27,7 +29,7 @@ E2-RG+(8) (e2_rgplus8_proof.md, referee CORRECT; it proves sum_{N2} s <= 5|N2|) 
 - L4 (spec_s8_u1.py): no t in N3 with u = 1 and deg >= 7.
 L0-L4 => S8. Weaker sufficient condition: sum_{N3} (deg + u - 7) <= 5|N1| + 6 (the E2 slack is unused so far).
 
-## Evidence so far
+## Evidence before the grind-8 round (historical, superseded by README.md)
 - Every S8 spec is UNRESOLVED after 10^4 to 5 * 10^4 CEGAR rounds (memory-limited). Small relaxations of L1
   (deg 4) and L2 (deg 5) with leaf slots are SAT; their witnesses use degree-1 leaves, so they only show the radius
   is too small, not that the lemmas fail.

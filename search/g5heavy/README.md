@@ -145,10 +145,10 @@ S7 degree-free lemmas (to make S7 independent of "N3 degree 4"): spec_s7_u2.py (
 | L0 | N4 empty | split: 60 cases (gen_n4t), 7 refined (gen_n4u); 96 leaves | 96/96 UNSAT | 96/96 drat-trim VERIFIED |
 | L1 | no N3 vertex with u >= 4 | spec_s8_u4x (a4x: degree-4 subcase) | UNSAT | drat-trim VERIFIED |
 | L2 | no N3 vertex, u = 3, deg >= 5 | spec_s8_u3x (b5x: degree-5 subcase, subsumed) | UNSAT (CaDiCaL on rebuilt CNF) | drat-trim VERIFIED |
-| L3 | no N3 vertex, u = 2, deg >= 6 | spec_s8_u2y | UNSAT (CaDiCaL on rebuilt CNF) | proof check running |
+| L3 | no N3 vertex, u = 2, deg >= 6 | spec_s8_u2y | UNSAT (CaDiCaL on rebuilt CNF) | lrat-check VERIFIED (CaDiCaL LRAT) |
 | L4 | no N3 vertex, u = 1, deg >= 7 | split: 30 cases (gen_u1split; 6_p6 via deeper 6_p6_d) | 30/30 UNSAT | 30/30 drat-trim VERIFIED |
 
-S8 (G5 for avgdeg <= 8), given s8_reduction.md: not yet fully certified (solver-only rows above are not proofs yet).
+S8 (G5 for avgdeg <= 8), given s8_reduction.md: ALL LEMMAS proof-checked (drat-trim / lrat-check VERIFIED).
 <!-- /STATUS -->
 
 <!-- REPRO -->
@@ -232,3 +232,7 @@ a_i), checked by audit_l0.py. Logs: chk_s8_*.log, chk_s8_u2y.lrat.log, split/*.c
 - 03:30 CET: L3 u2y: CaDiCaL LRAT solve finished (s UNSATISFIABLE, 7.6 GB LRAT); lrat-check running (lrat_finish.sh,
   retries with more memory, keeps files on failure). Added certs/ (all .pblk inputs, 46 MB xz) and the
   reproduction table above. split/L0_leaves.txt and audit_l0.txt were gitignored (*.txt); now force-added.
+- 03:26 CET: L3 CLOSED: u2y LRAT proof (CaDiCaL --lrat on the independently rebuilt 12.7M-clause CNF) lrat-check
+  c VERIFIED in 111 s (chk_s8_u2y.lrat.log). ALL FIVE S8 LOCAL LEMMAS L0-L4 NOW PROOF-CHECKED. S8 (G5 for average
+  degree <= 8) follows given the PAPER reduction s8_reduction.md (E2-RG+(8) refereed, the reduction itself not yet)
+  and the correctness of the spec encodings / checkers. Next: referee s8_reduction.md and the encodings.
