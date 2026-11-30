@@ -5,8 +5,8 @@ def unsat(n):
     p = f'split/spec_{n}.log'
     return os.path.exists(p) and open(p).read().lstrip().startswith('UNSAT') or any(l.startswith('UNSAT') for l in open(p)) if os.path.exists(p) else False
 def verified(n):
-    p = f'split/spec_{n}.chk'
-    return os.path.exists(p) and any(re.match(r'^.?s VERIFIED', l) for l in open(p))
+    ps = [f'split/spec_{n}.chk', f'split/spec_{n}.chkc']   # .chk: Glucose DRUP path, .chkc: CaDiCaL DRAT path
+    return any(os.path.exists(p) and any(re.match(r'^.?s VERIFIED', l) for l in open(p, errors='ignore')) for p in ps)
 def parts(n, mx=None):
     mx = mx or n
     if n == 0: yield []; return
@@ -27,3 +27,5 @@ for r in rows:
     if r[1] != 'direct': print(*r)
 print('leaf cases', len(leaves), 'verified', sum(verified(l) for l in leaves))
 print('L0 pathprop-closed:', ok_all)
+assert sorted(leaves) == sorted(open('split/L0_leaves.txt').read().split()), 'leaf list mismatch'
+print('leaf list matches split/L0_leaves.txt')
