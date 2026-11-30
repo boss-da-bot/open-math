@@ -1,0 +1,5 @@
+vertices 66 clauses 41147
+it 500 36.6 s
+it 1000 105.9 s
+it 1500 167.4 s
+it 2000 243.0 s

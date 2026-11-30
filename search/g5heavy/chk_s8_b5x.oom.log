@@ -1,0 +1,9 @@
+clauses 5471099 paths 683240 c4 45428 result UNSAT
+Traceback (most recent call last):
+  File "/workspace/open-math/search/g5heavy/check_loc2.py", line 105, in <module>
+    for l in S.get_proof(): fh.write(l + '\n')
+             ~~~~~~~~~~~^^
+  File "/home/box/.local/lib/python3.13/site-packages/pysat/solvers.py", line 5627, in get_proof
+    return [line.rstrip().decode('ascii') for line in self.prfile.readlines()]
+                                                      ~~~~~~~~~~~~~~~~~~~~~^^
+MemoryError

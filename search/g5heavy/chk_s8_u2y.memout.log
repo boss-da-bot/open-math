@@ -1,0 +1,4 @@
+clauses 12718735 paths 1598028 c4 103448 cnf written
+s UNSATISFIABLE
+c parsing input formula with 34427 variables and 12718735 clauses
+c MEMOUT: reallocation of clause database failed

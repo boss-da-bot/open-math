@@ -137,6 +137,20 @@ S7 degree-free lemmas (to make S7 independent of "N3 degree 4"): spec_s7_u2.py (
   caps, no images) unresolved. spec_s7_u3d5 (S7 u >= 3, deg >= 5) unresolved after 15k-20k rounds, solves now
   minutes each. S8 lemmas L0-L4 remain OPEN.
 
+<!-- STATUS -->
+## S8 status: verified vs solver-only (auto: status.py)
+
+| lemma | statement | instance | solver | proof check |
+|---|---|---|---|---|
+| L0 | N4 empty | split: 60 cases (gen_n4t), 7 refined (gen_n4u); 96 leaves | 96/96 UNSAT | 41/96 drat-trim VERIFIED |
+| L1 | no N3 vertex with u >= 4 | spec_s8_u4x (a4x: degree-4 subcase) | UNSAT | VERIFIED |
+| L2 | no N3 vertex, u = 3, deg >= 5 | spec_s8_u3x (b5x: degree-5 subcase, subsumed) | UNSAT (CaDiCaL on rebuilt CNF) | drat-trim pending |
+| L3 | no N3 vertex, u = 2, deg >= 6 | spec_s8_u2y | UNSAT (CaDiCaL on rebuilt CNF) | drat-trim pending |
+| L4 | no N3 vertex, u = 1, deg >= 7 | split: 30 cases (gen_u1split; 6_p6 via deeper 6_p6_d) | 30/30 UNSAT | 30/30 drat-trim VERIFIED |
+
+S8 (G5 for avgdeg <= 8), given s8_reduction.md: not yet fully certified (solver-only rows above are not proofs yet).
+<!-- /STATUS -->
+
 ## Round "grind 8" (2026-11-29)
 - pathprop.cpp: CaDiCaL + IPASIR-UP propagator (lazy C4 / induced-path clauses, every clause logged to .pblk;
   re-verified independently by check_loc2.py + Glucose4 DRUP + drat-trim). Up to 256 vertices (std::bitset).
@@ -177,3 +191,6 @@ S7 degree-free lemmas (to make S7 independent of "N3 degree 4"): spec_s7_u2.py (
 - 00:25 CET: L0: 28 of 31 started n4t cases UNSAT; the hard ones have all three v's at distance 3 (vc = 333). Refinement v3 (gen_n4u.py): label the v_i's N2 parents a_i (distinct by girth) and split on their N1 parents (partition + whether p), 7 subcases per 333 case, 35 total, running.
 - 00:40 CET: all 35 v3 refinement cases UNSAT within minutes, so the five 333 cases are covered (44_333 was UNSAT directly). Remaining: the n4t cases not yet run (queue continues). Note: overwriting run_split.sh in place made running bash workers re-execute; workers restarted.
 - 01:10 CET: L0: 24_334 and 33_334 closed by v3 refinement (8/8 UNSAT). 46 of 52 started n4t cases UNSAT directly; 7 cases covered by refinement.
+- 02:05 CET: L4 6_p6_d drat-trim s VERIFIED (8832 s): L4 CLOSED, all 30 split cases drat-trim VERIFIED.
+  L0 leaf certification switched to cert_leaf.sh (check2 NOSOLVE rebuild, standalone CaDiCaL DRAT, drat-trim; lock dir
+  per case, 3 workers, 3 GB memory gate); leaf list split/L0_leaves.txt (96). Status table above via status.py.

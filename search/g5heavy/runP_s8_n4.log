@@ -1,0 +1,3 @@
+vertices 131 base clauses 542684
+external clauses 2000 calls 76277 88.5 s
+external clauses 4000 calls 119795 158.9 s

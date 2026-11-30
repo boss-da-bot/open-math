@@ -1,0 +1,7 @@
+vertices 54 clauses 980473
+it 500 2.3 s
+it 1000 4.6 s
+it 1500 8.0 s
+it 2000 15.0 s
+it 2500 26.0 s
+UNSAT after 2945 iterations 39.2 s

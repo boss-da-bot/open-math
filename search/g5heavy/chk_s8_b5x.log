@@ -1,0 +1,3 @@
+clauses 5471099 paths 683240 c4 45428 result UNSAT
+c parsing input formula with 16786 variables and 5471099 clauses
+b5x drat-trim stopped 22:30 CET after 3 h to keep drat-trim checks one at a time (b5x is subsumed by u3x); files kept in /tmp.

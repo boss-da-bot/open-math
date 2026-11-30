@@ -1,0 +1,4 @@
+UNSAT after 7146 iterations 80.3 s
+clauses 1041354 paths 718343 cycles 238366 result UNSAT
+c detected empty clause; start verification via backward checking
+c verification time: 27.800 seconds

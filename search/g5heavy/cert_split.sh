@@ -9,7 +9,7 @@ while true; do
     grep -q '^UNSAT' $log || continue
     grep -qE '^.?s (VERIFIED|NOT VERIFIED)' $c 2>/dev/null && continue
     [ -f $c.fail ] && continue
-    while pgrep -f "drat-trim /tmp/sc" >/dev/null || [ $(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo) -lt 3000 ]; do sleep 60; done
+    while [ $(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo) -lt 3000 ]; do sleep 60; done
     grep -qE '^.?s (VERIFIED|NOT VERIFIED)' $c 2>/dev/null && continue
     chk=check_loc2.py; [[ $n == *n4* ]] && chk=check2.py
     ( ulimit -v 3000000

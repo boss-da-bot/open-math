@@ -1,0 +1,6 @@
+Terminated
+./run_split.sh: line 8: -s: command not found
+Terminated
+./run_split.sh: line 8: -s: command not found
+xargs: ./run_split.sh: terminated by signal 15
+xargs: ./run_split.sh: terminated by signal 15
