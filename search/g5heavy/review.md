@@ -140,4 +140,20 @@ P10, no induced 9-path from h; the validator itself rejects a planted 9-path fro
 - No HIGH gap. No fix to any certificate was needed, so no check was rerun.
 
 ## 7. Test results
-(filled in below by the test runs)
+(T1) real-graph acceptance: 130 certified instances x 3 random graphs = 390 runs, ALL SAT (real configuration
+     accepted), 0 failures. Each run also reports how many certificate path clauses the random G falsifies (1 to
+     90 per run): those are genuine induced P10s / 9-paths from h of that G, as they must be. Also SAT on the
+     boundary control ctl_u3_deg4 below (3/3).
+(T2) teeth: u4x with a forced wrong edge h t: UNSAT; u4x with one owner's degree forced above its real degree: UNSAT.
+     So T1 does detect over-constraining.
+(T3) audit_splits.py: L4 877 real parent patterns, L0 391 real situations, 0 uncovered, all covering leaves
+     certified.
+(T4) controls (pathprop, 1 h caps):
+     - ctl_u3_deg4 (u = 3, deg t = 4: deg + u = 7, ALLOWED by the reduction): UNSAT (637k path clauses). Not a
+       contradiction: the lemma statements are one-sided (a minimal counterexample is not expected to exist at
+       all), and T1 shows this CNF accepts real configurations, so the UNSAT comes from valid path clauses only.
+       It is a stronger true statement than L2 (pattern P7 in patterns.md: at k = 8, as at k = 7, an N3 vertex
+       with three up-neighbours is already impossible). Not certified, not used.
+     - u4x with only rooted paths (LP = 99), u4x with only global paths (LH = 99), u = 2 / deg 5 and u = 1 / deg 6
+       boundary controls: see the lines appended below when they finish.
+     - validate_sat.py accepts the old genuine SAT witness of 6_p6 (depth-0 model) and rejects a planted 9-path.

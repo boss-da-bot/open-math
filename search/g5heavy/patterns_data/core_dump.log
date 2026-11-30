@@ -1,0 +1,3 @@
+clauses 505510 paths 5856 c4 3345 cnf written
+spec_u1s_33_p3.py paths 5856 core 2042 {'Gh': 337, 'R': 939, 'G': 766} Gh arms {(2, 7): 241, (3, 6): 96} max slot depth in path {1: 1851, 2: 191} labelled kinds {'y': 5627, 'f': 4007, 't': 1767, 'p': 1339, 'r': 1290, 'h': 1276, 'q': 830, 'x': 159}
+clauses 1553860 paths 130730 c4 17231 cnf written

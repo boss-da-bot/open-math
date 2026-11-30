@@ -1,0 +1,5 @@
+N 67 vars 7606 clauses 91402
+external 5000 searches 43125 2.7s
+external 10000 searches 81575 4.9s
+external 15000 searches 129244 6.5s
+UNSAT external 17531 searches 154611
