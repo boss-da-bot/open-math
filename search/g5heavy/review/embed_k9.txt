@@ -1,0 +1,17 @@
+spec_s8_u4x.py seed 1 real: RESULT SAT (real configuration accepted) | path clauses falsified by G (genuine induced long paths in this random G): 60 | mutate: none
+spec_s9_u4.py seed 1 real: RESULT SAT (real configuration accepted) | path clauses falsified by G (genuine induced long paths in this random G): 12 | mutate: none
+spec_s9_u4.py seed 2 real: RESULT SAT (real configuration accepted) | path clauses falsified by G (genuine induced long paths in this random G): 11 | mutate: none
+spec_s9_u4.py seed 3 real: RESULT SAT (real configuration accepted) | path clauses falsified by G (genuine induced long paths in this random G): 33 | mutate: none
+spec_s9_u4.py seed 1 edge_ht: RESULT UNSAT (OVER-CONSTRAINED: real configuration rejected) | path clauses falsified by G (genuine induced long paths in this random G): 12 | mutate: edge_ht
+spec_s9_u4.py seed 1 deg5: RESULT UNSAT (OVER-CONSTRAINED: real configuration rejected) | path clauses falsified by G (genuine induced long paths in this random G): 12 | mutate: deg5
+spec_s9_u3.py seed 1 real: RESULT SAT (real configuration accepted) | path clauses falsified by G (genuine induced long paths in this random G): 0 | mutate: none
+spec_s9_u3.py seed 2 real: RESULT SAT (real configuration accepted) | path clauses falsified by G (genuine induced long paths in this random G): 0 | mutate: none
+spec_s9_u3.py seed 3 real: RESULT SAT (real configuration accepted) | path clauses falsified by G (genuine induced long paths in this random G): 0 | mutate: none
+spec_s9_u3.py seed 1 edge_ht: RESULT UNSAT (OVER-CONSTRAINED: real configuration rejected) | path clauses falsified by G (genuine induced long paths in this random G): 0 | mutate: edge_ht
+spec_s9_u3.py seed 1 deg5: RESULT UNSAT (OVER-CONSTRAINED: real configuration rejected) | path clauses falsified by G (genuine induced long paths in this random G): 0 | mutate: deg5
+spec_s9_u2.py seed 1 real: RESULT SAT (real configuration accepted) | path clauses falsified by G (genuine induced long paths in this random G): 0 | mutate: none
+spec_s9_u2.py seed 2 real: RESULT SAT (real configuration accepted) | path clauses falsified by G (genuine induced long paths in this random G): 0 | mutate: none
+spec_s9_u2.py seed 3 real: RESULT SAT (real configuration accepted) | path clauses falsified by G (genuine induced long paths in this random G): 0 | mutate: none
+spec_s9_u2.py seed 1 edge_ht: RESULT UNSAT (OVER-CONSTRAINED: real configuration rejected) | path clauses falsified by G (genuine induced long paths in this random G): 0 | mutate: edge_ht
+spec_s9_u2.py seed 1 deg5: RESULT UNSAT (OVER-CONSTRAINED: real configuration rejected) | path clauses falsified by G (genuine induced long paths in this random G): 0 | mutate: deg5
+DONE
