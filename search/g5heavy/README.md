@@ -202,3 +202,7 @@ S8 (G5 for avgdeg <= 8), given s8_reduction.md: not yet fully certified (solver-
   n4t_22_334 via cert_split.sh / Glucose DRUP, split/spec_n4t_22_334.chk, 2908 s; its partial .chkc is a killed
   duplicate). Coverage: audit_l0.py (60 n4t cases, 7 refined into 43 n4u subcases, leaf list = split/L0_leaves.txt).
   Remaining proof checks: L2 u3x (drat-trim running; LRAT path queued after L3), L3 u2y (CaDiCaL LRAT solve running).
+- 02:50 CET: L2 CLOSED: u3x drat-trim s VERIFIED (16745 s) on the independently rebuilt 14.6M-clause CNF
+  (chk_s8_u3x.log). b5x (degree-5 subcase of L2) needs no separate certificate; its drat-trim was abandoned and
+  /tmp files removed. drat_queue.sh stopped. L3 u2y: certificate via cert_lrat.sh (CaDiCaL LRAT + lrat-check) in
+  progress; drat-trim on its DRAT proof is the fallback.
