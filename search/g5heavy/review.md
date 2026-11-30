@@ -160,3 +160,6 @@ P10, no induced 9-path from h; the validator itself rejects a planted 9-path fro
      - ctl_u4x_global (u4x with every rooted clause disabled, LH = 99, only induced P10s): UNSAT (535k path
        clauses). L1 does not need the L(h) <= 8 bound: rooted 9-paths are recovered from global P10s by single
        extension through a neighbour of h (R4), as expected. Not certified, not used.
+     - Still running at 07:43 CET (1 h caps): ctl_u4x_rooted (rooted clauses only), ctl_u2_deg5, ctl_u1_deg6. None
+       of them affects the verdict: they probe slack, not soundness. Any SAT witness will be checked with
+       review/validate_sat.py before it is recorded here.

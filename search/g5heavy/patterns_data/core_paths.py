@@ -7,7 +7,7 @@ Also reports arm lengths of Gh paths, how deep into slot trees the core reaches,
 usage: python3 core_paths.py spec.py blk checker.py"""
 import sys, os, collections, re
 from pysat.solvers import Cadical153
-specf, blkf, checker = sys.argv[1:4]
+ARGV = list(sys.argv); specf, blkf, checker = sys.argv[1:4]
 sp = {}; exec(open(specf).read(), sp)
 os.environ['NOSOLVE'] = '1'
 ns = {'__name__': 'chk'}; sys.argv = [checker, specf, blkf, '/tmp/core.cnf', '/tmp/core.x']
@@ -40,7 +40,7 @@ for _ in range(3):
     core = c2
 inv = {v: i for i, v in sel.items()}
 CP = [paths[inv[x]] for x in core]
-if len(sys.argv) > 4: open(sys.argv[4], 'w').write('\n'.join(' '.join(P) for P in CP) + '\n')
+if len(ARGV) > 4: open(ARGV[4], 'w').write('\n'.join(' '.join(P) for P in CP) + '\n')
 LH = sp['LH']
 kind = collections.Counter(); arms = collections.Counter(); depth = collections.Counter(); lab = collections.Counter()
 for P in CP:
