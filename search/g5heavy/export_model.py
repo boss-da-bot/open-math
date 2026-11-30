@@ -35,6 +35,13 @@ for v, d in spec['MINDEG'].items():
     k = d - len(fixedadj[v])
     if k > 0:
         make_slots(v, spec.get('SLOTDEPTH', {}).get(v, 0), k)
+pslots = {}
+if spec.get('PARENTS'):   # E2 balls: every vertex at distance 2 has a neighbour at distance 1 (its parent), which may be
+    # an already chosen vertex or the extra depth-0 slot v.p (sound: greedy mapping assigns the real parent to v.p
+    # exactly when it is not chosen yet)
+    for v in list(names):
+        if v == 'h' or v in spec.get('NOPARENT', ()) or spec.get('LAYERS', {}).get(v) == 1: continue
+        p = f'{v}.p'; names.append(p); owner[p] = v; pslots[p] = v
 N = len(names); idx = {v: i for i, v in enumerate(names)}
 if 'UBALL' in spec:   # every vertex (labelled and slot) has distance <= UBALL from h (e.g. 2 for a radius-2 ball)
     spec.setdefault('UB', {})
@@ -62,6 +69,7 @@ for s, o in owner.items():
     for b in range(N):
         if b != a: cl.append([ACT(a), -E(a, b)])
 for s, o in owner.items():   # order slots of one owner
+    if s in pslots: continue
     i = int(s.rsplit('.', 1)[1])
     if i > 0:
         cl.append([-ACT(idx[s]), ACT(idx[f'{o}.{i-1}'])])
@@ -112,6 +120,18 @@ if 'LAYERS' in spec:
         for b in range(N):
             if a != b:
                 for k in range(2, K + 1): cl.append([-E(a, b), -G(a, k), G(b, k - 1)])
+if spec.get('PARENTS'):
+    hi_ = idx['h']
+    for a in range(N):
+        if a == hi_: continue
+        A = [] if names[a] in spec['LABELLED'] else [-ACT(a)]
+        cl.append(A + [G(a, 2), E(a, hi_)])                       # claimed distance 1 => adjacent to h
+        ys = []
+        for b in range(N):
+            if b == a or b == hi_: continue
+            y = pool.id(('par', a, b)); ys.append(y)
+            cl.append([-y, E(a, b)]); cl.append([-y, -G(b, 2)])
+        cl.append(A + [-G(a, 2), G(a, 3)] + ys)                    # claimed distance 2 => a neighbour at distance 1
 # export the base model for pathprop (C++): eager triangles; edge-variable map; names
 import itertools
 for a, b, c in itertools.combinations(range(N), 3):
