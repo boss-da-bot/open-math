@@ -3,3 +3,15 @@ external 5000 searches 48099 38.4s
 external 10000 searches 101379 84.6s
 external 15000 searches 145680 115.4s
 external 20000 searches 175099 129.0s
+external 25000 searches 203293 142.7s
+external 30000 searches 232583 155.1s
+external 35000 searches 284895 190.3s
+external 40000 searches 341021 234.6s
+external 45000 searches 392482 280.3s
+external 50000 searches 433536 302.3s
+external 55000 searches 463669 314.6s
+external 60000 searches 493285 330.3s
+external 65000 searches 525099 349.2s
+external 70000 searches 555799 365.5s
+external 75000 searches 581511 376.1s
+external 80000 searches 615171 394.4s

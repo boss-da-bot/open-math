@@ -1,2 +1,3 @@
 N 156 vars 50762 clauses 790098
 external 5000 searches 61683 77.5s
+external 10000 searches 147282 205.6s
