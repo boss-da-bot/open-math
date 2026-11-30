@@ -92,3 +92,83 @@ Proof-check status per lemma is the table at the top of README.md (status.py); t
   comparable DRAT proofs took 2.5 to 4.7 hours and needed up to 7 GB of memory.
 - Split early on route structure (P5) instead of waiting for monolithic runs: every split leaf at k = 8 solved in
   under 11 minutes, while the unsplit L0 and L4 models timed out at 4 hours.
+
+## 8. Toward all k (review round, 2026-11-30)
+
+### 8.1 What the certificates actually use (patterns_data/core_paths.py)
+For each instance: rebuild the checker CNF, put a selector on every path clause, extract and shrink an UNSAT core,
+classify the core paths. R = induced (k+1)-vertex path from h (the bound L(h) <= k); Gh(a, b) = induced P_{k+2}
+through h with arms of a and b vertices; G = induced P_{k+2} avoiding h.
+
+Share of the shrunk core made of R + Gh(2, k - 1) paths (percentages from the review-round runs; the full
+count line is kept only for u1s_33_p3 in patterns_data/core_dump.log, the others were printed to the terminal):
+
+| instance | k | R + Gh(2, k-1) share | G (avoids h) share |
+|---|---|---|---|
+| S7 main (spec_s7_n3) | 7 | 56% | 36% |
+| S7 u = 2 | 7 | 89% | small |
+| S7 u = 1 | 7 | 86% | small |
+| L0 leaf n4u_22_333_111n | 8 | 81% | small |
+| L0 leaf n4u_34_333_21p1 | 8 | 81% | small |
+| L0 leaf n4t_22_455 | 8 | 98% | small |
+| L0 leaf n4t_44_555 | 8 | 92% | small |
+| L4 leaf u1s_111111_n (six distinct parents) | 8 | 90% | small |
+| L4 leaf u1s_2211_p1 | 8 | 85% | small |
+| L4 leaf u1s_6_n (one shared parent) | 8 | 64% | 32% |
+| L4 leaf u1s_33_p3 (two shared parents) | 8 | 58% (939 R + 241 Gh(2,7) of 2042) | 38% (766) |
+
+(P8) Rooted paths and their "double extension" through h (an N1 vertex z and one of its children y prepended to
+a k-vertex rooted path: arms (2, k - 1)) make up 56-98% of every core, at both k = 7 and k = 8. Paths avoiding h
+are a minority except where several y_j share an N1 parent.
+(P9) Re-rooting is visible in the data: in u1s_33_p3 (y1..y3 on p1, y4..y6 on r1), 763 of the 766 core paths that
+avoid h pass through p1 or r1; 586 contain a segment y_i - r1 - y_j and 550 a segment y_i - p1 - y_j (the
+hub between two of its own children). The shared parent plays exactly the role of h: a vertex with many children whose
+rooted paths and double extensions do the work.
+(P7) Boundary control (review.md T4): an N3 vertex with u = 3 and degree 4 (deg + u = 7, which the counting
+allows) is ALSO impossible in the k = 8 local model, as u >= 3 was at k = 7. So the S8 lemmas have slack, and the
+E2 slack (5|N1|) is unused too: the method is not at its limit at k = 8.
+(P10) Global-only control: L1 (u4x) stays UNSAT with every rooted clause removed (only induced P10s), consistent
+with R being derivable from global paths by single extension (R4) when h's neighbours are present.
+
+### 8.2 The blocking lemma (paper, new, needs a re-read)
+Lemma B. Let G have girth >= 5 and no induced P_{k+2}, h a vertex, N_i the layers from h, and P = h v1 .. v_{k-1}
+an induced path from h on k vertices. Call z in N(h) - v1 free if z has no neighbour on P other than h. Then for
+every free z, the children of z (its neighbours other than h) are pairwise adjacent to DISTINCT vertices of
+P n (N2 u N3), and every child is adjacent to one of them. Consequently
+  (i)  deg z - 1 <= |P n (N2 u N3)| for every free z, and
+  (ii) sum over free z of (deg z - 1) <= sum_{v in P n N2} s(v) + sum_{v in P n N3} u(v),
+where s(v) = number of N2 neighbours of v and u(v) = number of N2 neighbours of an N3 vertex v.
+Moreover at most |P n N2| - 1 neighbours of h other than v1 are not free: if z in N(h) - v1 is adjacent to
+some v_j (j >= 2), then j = 2 gives the C4 h v1 v2 z, vertices of N3 or deeper have no N1 neighbour, and N1 is
+independent (triangle-free); so v_j is in N2 - v2 and z is its unique N1 neighbour (two would give a C4 via h).
+Proof. y a child of z: y is in N2 (y ~ h is a triangle, y in N1 is a triangle). y != v_j (else z is v_j's parent,
+not free). y not ~ v1 (v1 and z would be two N1 neighbours of y: C4 through h). If y has no neighbour on P - h,
+then y z h v1 .. v_{k-1} is an induced path on k + 2 vertices (z is free, y is not adjacent to h or to P - h):
+contradiction. A vertex v_j adjacent to two children y, y' of z gives the C4 v_j y z y'. N2 neighbours of v_j that
+are children of z are counted in s(v_j) or u(v_j). QED.
+Corollary B'. With deg h >= k and minimum degree delta: if h starts an induced path P on k vertices, then
+  (delta - 1)(k - |P n N2|) <= sum_{P n N2} s + sum_{P n N3} u.
+Reading: every long rooted path must run through a region whose N2 / N3 vertices have many up-edges. This is the
+k-uniform core of the Gh(2, k - 1) clauses in P8, and the same "end rule" drives the E2 proofs (F1 / F2 and
+Lemma C_l in search/rgplus/e2_rgplus8_proof.md and e2_rgplus9_partial.md). So the whole program, the E2 bound and
+the local lemmas alike, runs on one mechanism: rooted paths plus blocking counts.
+
+### 8.3 Proposed general argument (program, not a proof)
+Target: for every k >= 7, the S_k minimal counterexample (delta >= ceil(k/2), heavy h with L(h) <= k) has
+N4 = {} and deg + u <= k - 1 on N3 (then E2-RG+(k) finishes, as in R5-R7 of review.md).
+1. E2-RG+(k) for all k. Lemma C_l is already stated for every l >= 7 (e2_rgplus9_partial.md); what is open is the
+   small-s range (s = 7, 8 at l = 9). Needed: a uniform discharging for the low-s vertices.
+2. Local lemmas via Lemma B + re-rooting. For t in N3 with u up-neighbours x_i (distinct parents p_i) and further
+   neighbours f_j: build rooted paths h p_i x_i t f_j ... (and h p_j' y_j f_j t ...) and apply Corollary B' to each;
+   each application charges the blocking to up-edges of N2 / N3 vertices on the path. A configuration survives
+   only if those up-edges are concentrated on a few N1 vertices (shared parents), and then such an N1 vertex r has
+   degree >= (number of children used) + 1; once that reaches k it is itself heavy, L(r) <= k, and the same lemma
+   applies at r (P9). The induction parameter would be the number of heavy vertices within distance 3 of t.
+3. Potential function for the induction: Phi = sum over N3 vertices of (deg + u - (k - 1))^+ minus the E2 slack
+   sum_{N1} (deg - 1)... ; the claim to prove is that every unit of Phi is charged by Corollary B' to an up-edge at
+   a vertex whose own budget is still unused (discharging along the routes to N1, C2' above).
+Evidence: P8 (rooted + double extension carry most of every certificate, at both k), P9 (the remaining global
+paths are rooted at a shared parent), P7 / E2 slack (the k = 8 instance is not tight), and the k = 9 run in 8.4.
+Main risk: Corollary B' needs a rooted path on exactly k vertices; whether long rooted paths exist through a
+given t is itself what L(h) <= k limits, so step 2 needs a two-sided argument (long enough to apply B', short enough
+for L(h) <= k). Both appear in every core (R and Gh), which is encouraging but not a proof.
