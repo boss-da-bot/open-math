@@ -16,6 +16,7 @@ random.seed(seed)
 sp = {}; exec(open(specf).read(), sp)
 LAB = list(sp['LABELLED']); LAY = sp.get('LAYERS', {}); LB = sp.get('LB', {}); UB = sp.get('UB', {})
 ONLY = sp.get('ONLY', {})
+DMIN = sp.get('SLOTMIN', 4); HDEG = sp.get('LH', 9) - 1   # k = 8: 4, 8; k = 9: 5, 9
 adj = collections.defaultdict(set); nv = [0]
 def new():
     nv[0] += 1; v = ('n', nv[0]); adj[v]; return v
@@ -62,7 +63,7 @@ def girth5():
 dist = bfs('h')
 assert layers_ok(dist), ('skeleton layers', {v: dist.get(v) for v in LAB})
 assert girth5(), 'skeleton girth'
-target = lambda v: 8 if v == 'h' else max(4, sp['MINDEG'].get(v, 4))
+target = lambda v: HDEG if v == 'h' else max(DMIN, sp['MINDEG'].get(v, DMIN))
 # phase A: random extra edges inside the core (girth kept, layers kept, ONLY respected)
 core = list(adj)
 for _ in range(400):
@@ -72,11 +73,11 @@ for _ in range(400):
     if da is None or db is None or abs(da - db) > 1: continue
     add(a, b)
 # phase B: every vertex still below its degree target gets bridges to fresh copies of a 4-regular girth-5 gadget
-def gadget(n=40):
+def gadget(n=40 if DMIN == 4 else 90):
     while True:
         g = collections.defaultdict(set)
         for _ in range(4000):
-            lowg = [v for v in range(n) if len(g[v]) < 4]
+            lowg = [v for v in range(n) if len(g[v]) < DMIN]
             if not lowg: return g
             v = random.choice(lowg)
             d = {v: 0}; q = [v]
@@ -99,7 +100,7 @@ for v in core:
 dist = bfs('h')
 assert layers_ok(dist), 'layers changed'
 assert girth5(), 'girth'
-assert all(len(adj[v]) >= 4 for v in adj if v not in ONLY) and len(adj['h']) >= 8
+assert all(len(adj[v]) >= DMIN for v in adj if v not in ONLY) and len(adj['h']) >= HDEG
 for v, al in ONLY.items(): assert adj[v] == set(al), ('ONLY', v)
 print('G:', len(adj), 'vertices, girth >= 5, min degree', min(len(a) for a in adj.values()), 'deg h', len(adj['h']))
 # ---- run the checker code to get F, V, pool (no solving)
