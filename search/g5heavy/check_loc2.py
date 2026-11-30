@@ -23,7 +23,13 @@ while stack:
         s = v + '.' + str(a); V.append(s); par[s] = v
         if dep > 0:
             md[s] = SLOTMIN; stack.append((s, dep - 1, SLOTMIN - 1))
-pass
+if sp.get('PARENTS'):   # E2 balls: extra parent slot v.p for every vertex that may sit at distance 2
+    for v in list(V):
+        if v == 'h' or v in sp.get('NOPARENT', ()) or sp.get('LAYERS', {}).get(v) == 1: continue
+        V.append(v + '.p'); par[v + '.p'] = v
+if 'UBALL' in sp:
+    sp.setdefault('UB', {})
+    for v in V: sp['UB'].setdefault(v, sp['UBALL'])
 pool = IDPool()
 def e(u, v): return pool.id(('E',) + tuple(sorted((u, v))))
 def act(v): return pool.id(('A', v))
@@ -34,7 +40,7 @@ for v, al in sp.get('ONLY', {}).items():
 for s, o in par.items():
     F.append([-act(s), act(o)]); F.append([-act(s), e(s, o)])
     F += [[act(s), -e(s, w)] for w in V if w != s]
-    i = int(s.rsplit('.', 1)[1])
+    i = int(s.rsplit('.', 1)[1]) if not s.endswith('.p') else 0
     if i > 0: F.append([-act(s), act(o + '.' + str(i - 1))])
 for v, d in md.items():
     lits = [e(v, w) for w in V if w != v]
@@ -70,6 +76,16 @@ if 'LAYERS' in sp:
     for u in V:
         for w in V:
             if u != w: F += [[-e(u, w), -dg(u, k), dg(w, k - 1)] for k in range(2, K + 1)]
+if sp.get('PARENTS'):   # claimed distance 1 => edge to h; claimed distance 2 => a neighbour at claimed distance 1
+    for v in V:
+        if v == 'h': continue
+        G0 = [] if v in sp['LABELLED'] else [-act(v)]
+        F.append(G0 + [dg(v, 2), e(v, 'h')])
+        ys = []
+        for w in V:
+            if w in (v, 'h'): continue
+            y = pool.id(('PAR', v, w)); ys.append(y); F += [[-y, e(v, w)], [-y, -dg(w, 2)]]
+        F.append(G0 + [-dg(v, 2), dg(v, 3)] + ys)
 # ---- locsat2 certificates: eager triangles, C4 lines, short path clauses ----
 import itertools
 Vset = set(V)

@@ -7,6 +7,7 @@ usage: python3 accept_ball.py spec.py seed [mutate]"""
 import sys, random, collections, os
 from pysat.solvers import Cadical153
 specf, seed = sys.argv[1], int(sys.argv[2]); mutate = sys.argv[3] if len(sys.argv) > 3 else ''
+CHK = os.environ.get('CHECKER')   # path to check_loc2.py: test the checker's CNF instead (path clauses from BLK)
 random.seed(seed)
 ns = {'__name__': 'em'}; old = sys.argv; sys.argv = ['export_model.py', specf]
 os.environ['MODEL_OUT'] = '/tmp/accept_ball.model'
@@ -97,6 +98,27 @@ for a in range(Nn):
         assume.append(E(a, b) if (u in real and v in real and real[v] in adj[real[u]]) else -E(a, b))
 extra = []
 if mutate == 'edge_hw': extra.append([E(idx['h'], idx[N2[0]])])
-S = Cadical153(bootstrap_with=cl + extra)
+if CHK:
+    cns = {'__name__': 'chk'}; old = sys.argv
+    sys.argv = [CHK, specf, os.environ.get('BLK', '/dev/null'), '/tmp/acc_chk.cnf', '/tmp/acc_chk.x']; os.environ['NOSOLVE'] = '1'
+    try: exec(open(CHK).read(), cns)
+    except SystemExit: pass
+    sys.argv = old; cp = cns['pool']; K2 = cns['sp'].get('KMAX', 8)
+    assume = []
+    for v in cns['V']:
+        assume.append(cp.id(('A', v)) if v in real else -cp.id(('A', v)))
+        if v in real:
+            for k in range(1, K2 + 1): assume.append(cp.id(('D', v, k)) if dist[real[v]] >= k else -cp.id(('D', v, k)))
+    VV = cns['V']
+    for i, u in enumerate(VV):
+        for v in VV[i + 1:]:
+            x = cp.id(('E',) + tuple(sorted((u, v))))
+            assume.append(x if (u in real and v in real and real[v] in adj[real[u]]) else -x)
+    assume = [a for a in assume if abs(a) <= cp.top]
+    F = cns['F']
+    if mutate == 'edge_hw': F = F + [[cp.id(('E',) + tuple(sorted(('h', N2[0]))))]]
+    S = Cadical153(bootstrap_with=F)
+else:
+    S = Cadical153(bootstrap_with=cl + extra)
 r = S.solve(assumptions=assume)
 print('ball', len(adj), 'vertices; mapped', len(real), '; RESULT', 'SAT (accepted)' if r else 'UNSAT (OVER-CONSTRAINED)', '| mutate:', mutate or 'none')
