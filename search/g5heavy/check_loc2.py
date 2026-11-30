@@ -161,8 +161,9 @@ if sp.get('SB'):
 # ---- locsat2 certificates: eager triangles, C4 lines, short path clauses ----
 import itertools
 Vset = set(V)
-for a, b, c in itertools.combinations(V, 3):
-    F.append([-e(a, b), -e(b, c), -e(a, c)])
+if not sp.get('LAZYTRI'):
+    for a, b, c in itertools.combinations(V, 3):
+        F.append([-e(a, b), -e(b, c), -e(a, c)])
 never = set(-c[0] for c in F if len(c) == 1 and c[0] < 0)
 nP = nC = 0
 for line in open(BLKF):
@@ -170,6 +171,9 @@ for line in open(BLKF):
     if not w: continue
     P = w[1:]
     assert all(v in Vset for v in P) and len(set(P)) == len(P), line
+    if w[0] == 'T':   # triangle (girth >= 5), logged by pathprop under LAZYTRI
+        assert len(P) == 3
+        F.append([-e(P[0], P[1]), -e(P[1], P[2]), -e(P[0], P[2])]); continue
     if w[0] == 'C':
         assert len(P) == 4
         F.append([-e(P[i], P[(i + 1) % 4]) for i in range(4)]); nC += 1

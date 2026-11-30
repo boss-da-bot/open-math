@@ -234,8 +234,9 @@ if sbpairs:
     print('symmetry breaking: pairs', nsb)
 # export the base model for pathprop (C++): eager triangles; edge-variable map; names
 import itertools
-for a, b, c in itertools.combinations(range(N), 3):
-    cl.append([-E(a, b), -E(b, c), -E(a, c)])
+if not spec.get('LAZYTRI'):   # LAZYTRI: triangles are added lazily by pathprop (T lines in the clause log)
+    for a, b, c in itertools.combinations(range(N), 3):
+        cl.append([-E(a, b), -E(b, c), -E(a, c)])
 out = sys.argv[1].replace('.py', '.model') if len(sys.argv) < 3 or not sys.argv[2].endswith('.model') else sys.argv[2]
 out = os.environ.get('MODEL_OUT', out)
 emap = [(a, b, E(a, b)) for a in range(N) for b in range(a + 1, N)]

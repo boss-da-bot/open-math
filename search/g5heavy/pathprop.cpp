@@ -4,11 +4,43 @@
 // path on LP vertices, where "induced" means path edges true and all chords at path distance >= 4 false
 // (distance 2/3 chords are excluded by girth). Logs each clause as a C/P line with vertex names.
 #include "cadical.hpp"
-#include <bits/stdc++.h>
+#include <cstdio>
+#include <cstdlib>
+#include <ctime>
+#include <cstdint>
+#include <cstring>
+#include <vector>
+#include <string>
+#include <fstream>
+#include <utility>
 using namespace std;
-#include <bitset>
-static const int MAXN = 256;
-typedef std::bitset<MAXN> B;
+#include <algorithm>
+#ifndef MAXN_
+#define MAXN_ 256
+#endif
+static const int MAXN = MAXN_;
+// portable fixed-size bitset (libc++ on macOS has no _Find_first/_Find_next)
+struct B {
+  static const int W = (MAXN + 63) / 64; uint64_t w[W];
+  B() { memset(w, 0, sizeof w); }
+  B(int) { memset(w, 0, sizeof w); }
+  void set(int i) { w[i >> 6] |= 1ULL << (i & 63); }
+  void reset(int i) { w[i >> 6] &= ~(1ULL << (i & 63)); }
+  void reset() { memset(w, 0, sizeof w); }
+  bool any() const { for (int i = 0; i < W; i++) if (w[i]) return true; return false; }
+  bool none() const { return !any(); }
+  B operator&(const B &o) const { B r; for (int i = 0; i < W; i++) r.w[i] = w[i] & o.w[i]; return r; }
+  B operator~() const { B r; for (int i = 0; i < W; i++) r.w[i] = ~w[i]; return r; }
+  bool operator==(const B &o) const { return memcmp(w, o.w, sizeof w) == 0; }
+  bool operator!=(const B &o) const { return !(*this == o); }
+  int _Find_next(int i) const {   // first set bit > i, or MAXN
+    i++; if (i >= MAXN) return MAXN;
+    int k = i >> 6; uint64_t x = w[k] & (~0ULL << (i & 63));
+    while (true) { if (x) { int r = (k << 6) + __builtin_ctzll(x); return r < MAXN ? r : MAXN; }
+      if (++k >= W) return MAXN; x = w[k]; }
+  }
+  int _Find_first() const { return (w[0] & 1ULL) ? 0 : _Find_next(0); }
+};
 static int N, LP, LH, H, NV, NC;
 static vector<string> names;
 static vector<vector<int>> ev;           // ev[a][b] = var
@@ -69,6 +101,13 @@ struct Prop : CaDiCaL::ExternalPropagator {
   }
   bool search() {
     nsearch++;
+    // C3 (lazy triangles; the model may omit the eager triangle clauses)
+    for (int a = 0; a < N; a++) for (int b = T[a]._Find_next(a); b < MAXN; b = T[a]._Find_next(b)) {
+      B d = T[a] & T[b];
+      if (d.any()) { int c = d._Find_first(); clause.clear();
+        clause.push_back(-ev[a][b]); clause.push_back(-ev[b][c]); clause.push_back(-ev[a][c]);
+        fprintf(fo, "T %s %s %s\n", names[a].c_str(), names[b].c_str(), names[c].c_str());
+        return true; } }
     // C4
     for (int a = 0; a < N; a++) for (int b = T[a]._Find_first(); b < MAXN; b = T[a]._Find_next(b))
       for (int c = T[b]._Find_first(); c < MAXN; c = T[b]._Find_next(c))

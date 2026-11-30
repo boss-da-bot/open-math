@@ -1,0 +1,6 @@
+SB generators 28 verified 28
+clauses 371904 paths 33841 c4 8073 cnf written
+s UNSATISFIABLE
+c 0 RAT lemmas in core; 46747 redundant literals in core lemmas
+s VERIFIED
+c verification time: 33.607 seconds

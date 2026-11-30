@@ -17,3 +17,25 @@
 13:09 done k9_s9_u3_sb: SAT external 50 searches 137
 13:10 start e2_s10gPd1_sb cap 14400s
 13:15 start k9_s9_u3d_sb cap 21600s
+13:43 done k9_s9_u3d_sb: no result (cap)
+14:08 done s8_u1y_sb: SAT external 916545 searches 18045349
+14:08 start e2_d8_31P_sb cap 14400s
+17:07 done e2_d9gP_sb: no result (cap)
+17:07 start e2_d7gP_sb cap 14400s
+17:08 done s8_n4b_sb: no result (cap)
+17:09 done e2_r2gP_sb: no result (cap)
+17:10 done e2_s10gPd1_sb: no result (cap)
+18:19 done e2_d8_31P_sb: no result (cap)
+18:54 start s8_u4x_lt cap 3600s
+18:59 start k9_s9_u3d_lt cap 21600s
+19:01 start e2_s10gPd1_lt cap 14400s
+19:01 start s8_u1yd_lt cap 14400s
+19:02 start uni_r2_k7 cap 7200s
+19:02 start uni_r2_k8 cap 7200s
+s VERIFIED
+c verification time: 33.607 seconds
+19:04 done uni_r2_k7: UNSAT external 43218 searches 519833
+19:10 start uni_r2_k7_bt cap 1800s
+s VERIFIED
+c verification time: 62.452 seconds
+19:12 done uni_r2_k7_bt: UNSAT external 43218 searches 519833

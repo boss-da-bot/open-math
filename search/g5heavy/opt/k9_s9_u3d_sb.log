@@ -1,1 +1,4 @@
 N 437 vars 1091131 clauses 18014519
+terminate called after throwing an instance of 'std::bad_alloc'
+  what():  std::bad_alloc
+WALL 1726.0 s rc=134

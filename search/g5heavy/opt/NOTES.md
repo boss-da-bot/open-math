@@ -110,3 +110,19 @@ The speedup is about 3x on u4x and 6 to 7x on u3x and u2y. Every result is the s
   encoding is too weak, not solver time. Cubes would only make a SAT relaxation fail faster.
 * Lazy triangles: pathprop has no triangle propagator, so N(N-1)(N-2)/6 eager triangle clauses dominate the big
   models (13.8M of 18M for N = 437). Adding one would shrink them a lot. This is the next encoding-size lever.
+
+## 7. Round 2 (18:55 to 19:20 CET)
+* Lazy triangles (spec flag LAZYTRI). pathprop now finds triangles on partial assignments and logs them as T
+  lines. check_loc2.py adds the logged triangles instead of all N^3/6 of them (each is a genuine girth clause).
+  - L2_9 deep: 18.0M -> 4.2M clauses. s8_u4x: 117k fewer clauses, but the run is slower (985 s vs 316 s with eager
+    triangles, UNSAT). So LAZYTRI is only for big models.
+* pathprop uses its own portable bitset (libc++ has no _Find_first). It is rebuilt as opt/pp256/512/1024.
+  Regression check: R2 at k = 7 gives the identical search (43218 external clauses) and certifies.
+* Witness-guided deepening (opt/lowdeg.py lists below-minimum-degree vertices of a SAT witness by slot class):
+  - u1y (k = 8): low vertices are f, q and x slots and y's second level -> s8_u1yd_lt (N = 405), cap 23:01.
+  - S10: low vertices are the u-slots (N2, so M1 applies) -> S10gPd1 with LAZYTRI, cap 23:01.
+  - L2_9: low vertices are f, s and q slots and x's second level -> L2_9 deep with LAZYTRI, 6 GB, cap 00:59.
+* Uniform rule data (opt/uni): R2 at k = 7, i.e. (B_7), is UNSAT and CERTIFIED (drat-trim VERIFIED, twice:
+  old and new pathprop). R2 at k = 8 is running. See opt/uni/theoremR_case.md for the all-k discharging reduction.
+* Mac bundle: /workspace/g5-mac-bundle.tar.gz (copy of the scripts in opt/mac/). It was tested end to end on the box
+  on R2_k7: generate, solve, certify, delete the proof.
