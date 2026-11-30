@@ -1,0 +1,10 @@
+cases 60 open 0
+n4t_22_333 refined 7
+n4t_23_333 refined 7
+n4t_24_333 refined 7
+n4t_24_334 refined 4
+n4t_33_333 refined 7
+n4t_33_334 refined 4
+n4t_34_333 refined 7
+leaf cases 96 verified 0
+L0 pathprop-closed: True
