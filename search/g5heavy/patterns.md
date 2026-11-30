@@ -197,3 +197,19 @@ root of the MC" is consistent but unsupported; it would make the last layer N_{k
 for every k >= 8. If U holds, deg + u <= k - 1 reduces to deg <= k - 3 for u = 2 and deg <= k - 2 for u = 1.
 (Q3) The same two clause families (rooted paths and double extensions through h, i.e. Lemma B) carry most of every
 certificate; the rest goes through a high-degree shared parent (re-rooting). Nothing new appears from k = 7 to 8.
+(Q4) Rooted vs global (S8 review controls): u4x with only global P10 clauses is UNSAT; with only rooted 9-path
+clauses it is SAT (validated 90-vertex witness). So the k = 8 local lemmas are statements about the global
+P_{k+2} condition, not RG+(8)-type rooted statements; Lemma B (a global double extension) is the right kind of tool.
+(Q5) k = 9 status at 08:08 CET: L1_9 (u >= 4) unresolved after 500k path clauses / 34 min CPU (S8 u4x closed at
+468k); L2_9, L3_9 and the u3d5 control (Conjecture U at k = 9) are in their first hour. Encodings pass the same
+adversarial controls as S8 (real-graph acceptance 9/9 SAT, planted errors 6/6 UNSAT, review/embed_k9.txt).
+Caps: L1_9 2 h (until ~09:33), the others 4 h (until ~12:00). Results get appended here.
+
+### Conjectured general rule (from k = 7, 8; k = 9 pending)
+At a heavy root h of the S_k minimal counterexample:
+ (G1) depth: ecc(h) <= k - 5;
+ (G2) up-degree: every vertex of the last layer has u <= 2 (Conjecture U);
+ (G3) budget: deg + u <= k - 1 on the last layer, and E2-type bounds on the inner layers;
+ (G4) mechanism: every obstruction is a rooted path, a double extension through h (Lemma B), or the same at a
+      shared parent that has become a hub (re-rooting).
+Status: G1-G3 hold at k = 7, 8 (proved / certified); G4 is what every core shows. None is proved for general k.
