@@ -151,6 +151,29 @@ S7 degree-free lemmas (to make S7 independent of "N3 degree 4"): spec_s7_u2.py (
 S8 (G5 for avgdeg <= 8), given s8_reduction.md: not yet fully certified (solver-only rows above are not proofs yet).
 <!-- /STATUS -->
 
+<!-- REPRO -->
+## Reproducing the S8 certificates (run in search/g5heavy)
+
+Tools: CaDiCaL 3.1.0 (github.com/arminbiere/cadical, commit e4d9bd9), drat-trim and lrat-check (github.com/marijnheule/drat-trim,
+commit 2e3b2dc; `gcc -O2 -o lrat-check lrat-check.c`), python3 with python-sat 1.9.dev25. The solver runs (pathprop) only
+produce the blocking-clause files `*.pblk`; packed in `certs/<lemma>_pblk.tar.xz` (unpack in this folder, see
+certs/make_certs.py). The checkers below do not trust pathprop: they rebuild the CNF from the spec file (statement
+re-encoded independently), re-derive every blocking clause from its vertex list alone (shape and length
+checked; the clause says "this sequence is not an induced path / C4", valid in every model of the statement), and hand the CNF to a solver whose proof is checked.
+
+| lemma | certificate | commands |
+|---|---|---|
+| L0 | 96 leaves, split/L0_leaves.txt; coverage `python3 audit_l0.py` | per leaf n: `NOSOLVE=1 python3 check2.py split/spec_$n.py split/spec_$n.pblk $n.cnf x`; `cadical --binary=false $n.cnf $n.drat`; `drat-trim $n.cnf $n.drat` (cert_leaf.sh; n4t_22_334 via cert_split.sh: `python3 check2.py ... $n.cnf $n.drup` with Glucose4 DRUP, then drat-trim) |
+| L1 | spec_s8_u4x (and a4x) | `python3 check_loc2.py spec_s8_u4x.py blk/s8_u4x.pblk u4x.cnf u4x.drup`; `drat-trim u4x.cnf u4x.drup` (autocert.sh / by hand) |
+| L2 | spec_s8_u3x | `NOSOLVE=1 python3 check_loc2.py spec_s8_u3x.py blk/s8_u3x.pblk u3x.cnf x`; `cadical --binary=false u3x.cnf u3x.drat`; `drat-trim u3x.cnf u3x.drat -t 40000` (cert_cadical.sh, ~7 GB) |
+| L3 | spec_s8_u2y | `NOSOLVE=1 python3 check_loc2.py spec_s8_u2y.py blk/s8_u2y.pblk u2y.cnf x`; `cadical --lrat --binary=false u2y.cnf u2y.lrat`; `lrat-check u2y.cnf u2y.lrat` (cert_lrat.sh + lrat_finish.sh) |
+| L4 | 30 split cases split/spec_u1s_* (6_p6 replaced by 6_p6_d; 6_p6 and 6_p6_dq are not leaves) | per case: `python3 check_loc2.py split/spec_$c.py split/spec_$c.pblk $c.cnf $c.drup`; `drat-trim $c.cnf $c.drup` (cert_split.sh) |
+
+Exhaustiveness of the splits: L4 by gen_u1split.py (partitions of the six y_j by N1 parent, and whether p1 is one of the
+parents); L0 by gen_n4t.py (distances of z's two and y's three further neighbours) and gen_n4u.py (N1 parents of the
+a_i), checked by audit_l0.py. Logs: chk_s8_*.log, chk_s8_u2y.lrat.log, split/*.chk, split/*.chkc.
+<!-- /REPRO -->
+
 ## Round "grind 8" (2026-11-29)
 - pathprop.cpp: CaDiCaL + IPASIR-UP propagator (lazy C4 / induced-path clauses, every clause logged to .pblk;
   re-verified independently by check_loc2.py + Glucose4 DRUP + drat-trim). Up to 256 vertices (std::bitset).
@@ -206,3 +229,6 @@ S8 (G5 for avgdeg <= 8), given s8_reduction.md: not yet fully certified (solver-
   (chk_s8_u3x.log). b5x (degree-5 subcase of L2) needs no separate certificate; its drat-trim was abandoned and
   /tmp files removed. drat_queue.sh stopped. L3 u2y: certificate via cert_lrat.sh (CaDiCaL LRAT + lrat-check) in
   progress; drat-trim on its DRAT proof is the fallback.
+- 03:30 CET: L3 u2y: CaDiCaL LRAT solve finished (s UNSATISFIABLE, 7.6 GB LRAT); lrat-check running (lrat_finish.sh,
+  retries with more memory, keeps files on failure). Added certs/ (all .pblk inputs, 46 MB xz) and the
+  reproduction table above. split/L0_leaves.txt and audit_l0.txt were gitignored (*.txt); now force-added.
