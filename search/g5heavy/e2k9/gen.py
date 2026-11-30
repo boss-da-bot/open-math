@@ -55,3 +55,21 @@ def hub(var, sw, vhigh):
     s += "SLOTDEPTH = {}\n"
     return s
 write('spec_d9g.py', hub('g', 9, True)); write('spec_s10g.py', hub('g', 10, False))
+# ---------- check D8(a,b): s(w) >= 8 (u1..u8, each with three chosen further neighbours v_ij); a groups with all three
+# v's of s >= 6 and b further groups with two v's of s >= 6.  Fewer than 10 low vertices among the 24 forces
+# 2a + b >= 7 (a = #groups with 3 non-low, b = #groups with exactly 2), so the cases (0,7),(1,5),(2,3),(3,1),(4,0) cover it.
+def d8(a, b):
+    s = f"# D8_{a}{b}: E2S**(9) MC, s(w) >= 8; u1..u{a} have all three chosen v's with s >= 6, u{a+1}..u{a+b} two each.\n"
+    s += "# UNSAT for all five (a, b) => |Lambda(w)| >= 10 when s(w) = 8 (P3).\n"
+    s += "LP, LH = 11, 10\n" + COMMON + "PARENTS = True\nI = range(1, 9)\n"
+    hi = [(i, j) for i in range(1, a + 1) for j in (1, 2, 3)] + [(i, j) for i in range(a + 1, a + b + 1) for j in (1, 2)]
+    s += f"HI = {hi!r}\n"
+    s += "LABELLED = ['h', 'pw', 'w'] + [f'u{i}' for i in I] + [f'q{i}' for i in I] + [f'v{i}{j}' for i, j in HI]\n"
+    s += "EDGES = [('h', 'pw'), ('pw', 'w')] + [('h', f'q{i}') for i in I] + [(f'q{i}', f'u{i}') for i in I] + [('w', f'u{i}') for i in I]\n"
+    s += "EDGES += [(f'u{i}', f'v{i}{j}') for i, j in HI]\n"
+    s += "MINDEG = {'w': 9}\nfor i in I: MINDEG[f'u{i}'] = 5\nfor i, j in HI: MINDEG[f'v{i}{j}'] = 7\n"
+    s += "LAYERS = {'h': 0, 'pw': 1, 'w': 2}\nfor i in I: LAYERS[f'q{i}'] = 1; LAYERS[f'u{i}'] = 2\nfor i, j in HI: LAYERS[f'v{i}{j}'] = 2\n"
+    s += "SLOTDEPTH = {}\n"
+    return s
+for a, b in ((0, 7), (1, 5), (2, 3), (3, 1), (4, 0)):
+    write(f'spec_d8_{a}{b}P.py', d8(a, b))
