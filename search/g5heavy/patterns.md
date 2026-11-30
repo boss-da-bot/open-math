@@ -172,3 +172,28 @@ paths are rooted at a shared parent), P7 / E2 slack (the k = 8 instance is not t
 Main risk: Corollary B' needs a rooted path on exactly k vertices; whether long rooted paths exist through a
 given t is itself what L(h) <= k limits, so step 2 needs a two-sided argument (long enough to apply B', short enough
 for L(h) <= k). Both appear in every core (R and Gh), which is encouraging but not a proof.
+
+## 9. S7 / S8 / S9 side by side (2026-11-30; k = 9 column is evidence, see s9_reduction.md)
+
+| | k = 7 | k = 8 | k = 9 |
+|---|---|---|---|
+| target | induced P9 | induced P10 | induced P11 |
+| delta of MC | 4 | 4 | 5 |
+| adjacent min-degree pair deletable | no (e_inc 7 > 6) | yes (7 <= 7) | no (9 > 8) |
+| heavy root | deg >= 7, L(h) <= 7 | deg >= 8, L(h) <= 8 | deg >= 9, L(h) <= 9 |
+| proved depth at h | ecc <= 2 (N3 empty) | ecc <= 3 (N4 empty, 96 leaves) | unknown; N4 empty not attempted (infeasible here) |
+| ball bound | E2-RG+(7), slack 4 per N1 | E2-RG+(8), slack 5 per N1 (unused) | E2-RG+(9) OPEN (s = 7, 8) |
+| last-layer bound needed | (none: layer empty) | deg + u <= 7 | deg + u <= 8 |
+| max u actually possible on last layer | (layer empty) | <= 2 (u = 3 impossible even at deg 4, control) | see L1_9 / u3d5 runs below |
+| path clauses, u >= 4 lemma | - | 468k (u4x) | see below |
+| core: R + Gh(2, k-1) share | 56-89% | 58-98% | see below |
+| core: paths avoiding h | 36% (main), small (u-lemmas) | small, except shared-parent cases 32-38%, 92-99% of them through the shared parent | see below |
+
+Observations so far:
+(Q1) The depth grows by one from k = 7 to k = 8. With two data points the guess "ecc(h) <= k - 5 at a heavy
+root of the MC" is consistent but unsupported; it would make the last layer N_{k-4}.
+(Q2) The up-degree on the last layer is far below the counting threshold: the counting allows u = 3 at k = 8
+(deg 4) but it is impossible. Conjecture U: at a heavy root of the S_k MC every last-layer vertex has u <= 2,
+for every k >= 8. If U holds, deg + u <= k - 1 reduces to deg <= k - 3 for u = 2 and deg <= k - 2 for u = 1.
+(Q3) The same two clause families (rooted paths and double extensions through h, i.e. Lemma B) carry most of every
+certificate; the rest goes through a high-degree shared parent (re-rooting). Nothing new appears from k = 7 to 8.
