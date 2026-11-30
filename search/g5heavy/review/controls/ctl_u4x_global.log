@@ -1,0 +1,19 @@
+N 90 vars 13135 clauses 195276
+external 5000 searches 39870 8.9s
+external 10000 searches 94253 25.1s
+external 15000 searches 125461 30.4s
+external 20000 searches 151567 34.9s
+external 25000 searches 188248 39.4s
+external 30000 searches 244922 50.6s
+external 35000 searches 326788 64.7s
+external 40000 searches 370467 69.6s
+external 45000 searches 407299 73.9s
+external 50000 searches 452616 80.0s
+external 55000 searches 499413 85.8s
+external 60000 searches 554162 92.0s
+external 65000 searches 616407 99.1s
+external 70000 searches 701298 108.6s
+external 75000 searches 752554 114.6s
+external 80000 searches 803186 120.7s
+external 85000 searches 848999 125.4s
+external 90000 searches 894338 131.0s
